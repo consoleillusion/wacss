@@ -98,6 +98,7 @@
 - [x] Component tokens use CSS property names: a part named `text` uses `--<component>-color`, not a made-up `text-color`, and Footer links are Links styled by `--link-color` rather than Footer-owned link tokens.
 - [x] Every schema declares a level (primitive, composite or block) and a function (display, input or action); the vocabulary defines both, the generator validates them, and the book lists them. A card is a composite display, a form a composite action, and NavBar, Footer, Hero, Section and Page are blocks.
 - [x] The demo component grid has two single-choice chip rows, level and function, each with All; they combine with AND, and a pressed chip is filled with the accent in the demo's stylesheet.
+- [x] The book's Components part groups chapters under display, input and action, each with primitive, composite and block subsections, read from the vocabulary and the schemas.
 
 ## Next
 

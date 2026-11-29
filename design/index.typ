@@ -29,9 +29,20 @@
 #import "palette-pages.typ": palette-pages
 
 // Each component's chapter is laid out by components/component.typ from its evaluated schema.
-// Typst cannot list a folder, so the components are named here, in the order of their chapters.
-// Every component, in name order, read from what the generator found in src/components.
+// Typst cannot list a folder, so the titles are read from what the generator found in
+// src/components. They are grouped by function and then level, in vocabulary order.
 #let components = data.component-titles
+#let title-case = data.title-case
+#let grouped-components = data.vocabulary.functions.map(f => (
+  name: f.name,
+  levels: data.vocabulary.levels.map(l => (
+    name: l.name,
+    titles: components.filter(t => {
+      let c = data.generated.components.at(t)
+      c.at("function") == f.name and c.at("level") == l.name
+    }),
+  )),
+))
 
 // The data and helpers available to raw Typst expressions inside the Markdown chapters.
 #let markdown-scope = (
@@ -62,12 +73,12 @@
 )
 
 // Each part is a level-1 heading; each file's own headings nest beneath it. An entry
-// "schema:<Title>" is a component chapter, laid out from that component's schema.
+// "groups:components" lays out the component chapters under function and level headings.
 #let parts = (
   ("Introduction", ("introduction/what", "introduction/philosophy", "introduction/usability", "introduction/demo", "demo/component", "demo/component-single", "demo/design", "introduction/glossary")),
   ("Architecture", ("architecture/overview", "architecture/tokens", "architecture/foundations", "architecture/channels", "architecture/variants", "architecture/states", "architecture/schema", "architecture/generation", "architecture/stylesheet", "architecture/helpers", "architecture/customising", "architecture/build", "architecture/reference")),
   ("Aesthetics", ("aesthetics/intent", "aesthetics/palettes", "aesthetics/animation", "aesthetics/form")),
-  ("Components", ("components/using",) + components.map(c => "schema:" + c)),
+  ("Components", ("components/using", "groups:components")),
 )
 
 // ---------------------------------------------------------------------------
@@ -166,7 +177,7 @@
 ]
 
 #show heading.where(level: 5): it => block(above: 6mm, below: 2.5mm, sticky: true)[
-  #label-text(it.body, size: 7.2pt, fill: c.muted)
+  #text(font: serif, size: 10pt, weight: "regular", fill: c.ink)[#heading-number(it)#it.body]
 ]
 
 // ---------------------------------------------------------------------------
@@ -314,7 +325,7 @@
     #v(4.5mm, weak: true)
     #line(length: 100%, stroke: 0.6pt + c.rule)
   ]
-  #outline(title: none, depth: 2, indent: 0pt)
+  #outline(title: none, depth: 3, indent: 0pt)
 ]
 
 // ---------------------------------------------------------------------------
@@ -324,11 +335,24 @@
 #for (part-title, files) in parts {
   heading(level: 1)[#part-title]
   for f in files {
-    if f.starts-with("schema:") {
-      [
-        #set heading(offset: 1)
-        #component-chapter(f.slice(7))
-      ]
+    if f == "groups:components" {
+      for group in grouped-components {
+        heading(level: 2)[#title-case(group.name)]
+        for level in group.levels {
+          heading(level: 3)[#title-case(level.name)]
+          if level.titles.len() == 0 {
+            par[No #group.name components at this level.]
+          } else {
+            for title in level.titles {
+              pagebreak(weak: true)
+              [
+                #set heading(offset: 3)
+                #component-chapter(title)
+              ]
+            }
+          }
+        }
+      }
     } else {
       cmarker.render(
         read(f + ".md"),

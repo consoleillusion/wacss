@@ -3,7 +3,9 @@
 A component is used by passing it data. Every argument it accepts is
 listed in its schema. The chapters that follow are laid out from the
 schemas as this book compiles, so they always match the components' API
-([component chapters](#schema:chapters)).
+([component chapters](#schema:chapters)). They are grouped by function —
+display, input and action — and, within each, by level: primitive,
+composite and block.
 
 ## Categories
 <!--raw-typst <using:categories> -->
