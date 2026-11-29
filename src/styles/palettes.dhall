@@ -58,13 +58,13 @@ in  { palettes =
           [ { name = "base"
             , use = "Least emphasized. The background of the page. Close to neutral, with a trace of the palette's hue."
             , turn = 0
-            , light = { lightness = 0.985, chroma = 0.0015 }
+            , light = { lightness = 0.98, chroma = 0.0015 }
             , dark = { lightness = 0.19, chroma = 0.001 }
             }
           , { name = "surface"
             , use = "Focus areas such as raised surfaces, cards, panels and inputs: a step lighter than the base in both modes. A raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
             , turn = 0
-            , light = { lightness = 0.995, chroma = 0.0015 }
+            , light = { lightness = 0.99, chroma = 0.0015 }
             , dark = { lightness = 0.21, chroma = 0.001 }
             }
           , { name = "accent"
