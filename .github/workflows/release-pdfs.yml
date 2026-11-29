@@ -1,0 +1,142 @@
+name: Release specification PDFs
+
+on:
+  push:
+    tags:
+      - "v[0-9]*.[0-9]*.[0-9]*"
+      - "[0-9]*.[0-9]*.[0-9]*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag and history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Decide whether this is a major or minor release
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          highest_tag=""
+          highest_major=0
+          highest_minor=0
+          highest_patch=0
+
+          finish() {
+            {
+              echo "publish=$1"
+              echo "reason=$2"
+              echo "previous_tag=$highest_tag"
+            } >> "$GITHUB_OUTPUT"
+            {
+              echo "### Release PDFs"
+              if [[ "$1" == "true" ]]; then
+                echo "Publishing PDFs for $TAG ($2)."
+              else
+                echo "Skipping PDF publishing for $TAG ($2)."
+              fi
+              if [[ -n "$highest_tag" ]]; then
+                echo "Previous semantic version: $highest_tag."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          version="${TAG#v}"
+          if [[ ! "$version" =~ $semver ]]; then
+            finish false invalid-tag
+            exit 0
+          fi
+          IFS=. read -r major minor patch <<< "$version"
+
+          declare -a previous_tags=()
+          while IFS= read -r tag; do
+            [[ "$tag" == "$TAG" ]] && continue
+            candidate="${tag#v}"
+            [[ "$candidate" =~ $semver ]] || continue
+            previous_tags+=("$tag")
+          done < <(git tag --list)
+
+          if (( ${#previous_tags[@]} == 0 )); then
+            # An initial 0.0.x tag is a patch version; anything else opens a major
+            # or minor line and is worth publishing.
+            if (( major > 0 || minor > 0 )); then
+              finish true initial
+            else
+              finish false initial-patch
+            fi
+            exit 0
+          fi
+
+          for tag in "${previous_tags[@]}"; do
+            candidate="${tag#v}"
+            IFS=. read -r candidate_major candidate_minor candidate_patch <<< "$candidate"
+            if [[ -z "$highest_tag" ]] || \
+               (( candidate_major > highest_major || \
+                  (candidate_major == highest_major && candidate_minor > highest_minor) || \
+                  (candidate_major == highest_major && candidate_minor == highest_minor && candidate_patch > highest_patch) )); then
+              highest_tag="$tag"
+              highest_major="$candidate_major"
+              highest_minor="$candidate_minor"
+              highest_patch="$candidate_patch"
+            fi
+          done
+
+          if (( major > highest_major )); then
+            finish true major
+          elif (( major == highest_major && minor > highest_minor )); then
+            finish true minor
+          elif (( major == highest_major && minor == highest_minor )); then
+            finish false patch
+          else
+            finish false not-an-increase
+          fi
+
+      - name: Install Bun
+        if: steps.version.outputs.publish == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install Typst
+        if: steps.version.outputs.publish == 'true'
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+          cache-dependency-path: design/index.typ
+
+      - name: Install dependencies
+        if: steps.version.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Compile specification PDFs
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          bun run generate:tokens
+          typst compile --root . --input mode=dark design/index.typ design/wacss-spec.pdf
+          typst compile --root . --input mode=light design/index.typ design/wacss-spec-light.pdf
+
+      - name: Attach PDFs to GitHub release
+        if: steps.version.outputs.publish == 'true' && github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            design/wacss-spec.pdf
+            design/wacss-spec-light.pdf
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          previous_tag: ${{ steps.version.outputs.previous_tag }}
