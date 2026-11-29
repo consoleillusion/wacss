@@ -14,7 +14,6 @@
     "preview": "astro preview",
     "build:book": "bun run generate:tokens && bun run palette-swatches && typst compile --root . --input mode=dark design/index.typ design/wacss-spec.pdf && typst compile --root . --input mode=light design/index.typ design/wacss-spec-light.pdf",
     "palette-swatches": "bun scripts/palette-swatches.ts",
-    "export:tokens": "bun scripts/export-tokens.ts",
     "globe-relief": "bun scripts/globe-relief.ts"
   },
   "devDependencies": {
