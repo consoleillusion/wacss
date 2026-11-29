@@ -1,6 +1,6 @@
 ---
-// /component: every component as one figure in a grid. Above it, one SegmentedControl holds
-// two groups of Chips that filter the grid by the component's level and function.
+// /component: every component as one figure in a grid. Above it, two SegmentedControls,
+// each holding one group of Chips that filters the grid by level or by function.
 import data from "../../dist/tokens.json";
 import SegmentedControl from "../components/SegmentedControl/SegmentedControl.svelte";
 import Instance from "./Instance.astro";
@@ -18,7 +18,11 @@ const groups = [
 ];
 ---
 <div class="stack">
-  <SegmentedControl client:load label="Filter components" data-demo-filters groups={groups} />
+  <div class="cluster demo-filters">
+    {groups.map((group) => (
+      <SegmentedControl client:load label={`Filter components by ${group.label.toLowerCase()}`} data-demo-filters groups={[group]} />
+    ))}
+  </div>
   <div class="grid demo-grid">
     {titles.map((title) => (
       <figure class="frame demo-figure" aria-label={title} data-level={components[title].level} data-function={components[title].function}>
@@ -29,22 +33,35 @@ const groups = [
 </div>
 
 <script>
-  // Each group is a single choice: All or exactly one level/function. A figure is shown only when
-  // both groups allow it, so the filters combine with AND rather than a remembered OR list.
-  const control = document.querySelector<HTMLElement>("[data-demo-filters]");
-  const figures = [...document.querySelectorAll<HTMLElement>(".demo-grid > figure")];
-  const filters: Record<string, string | null> = { level: null, function: null };
-  const apply = () => {
-    // Purpose: show the figures both selected groups allow, and hide the rest
-    for (const figure of figures)
-      figure.hidden =
-        (filters.level !== null && figure.dataset.level !== filters.level) ||
-        (filters.function !== null && figure.dataset.function !== filters.function);
-  };
-
-  control?.addEventListener("segmentedchange", (event) => {
-    const { name, value } = (event as CustomEvent<{ name: string; value: string }>).detail;
-    filters[name] = value === "all" ? null : value;
-    apply();
+  // Each control is single choice: All or exactly one level/function. A figure is shown only when
+  // both controls allow it, so they combine with AND rather than a remembered OR list.
+  type Change = { name: string; value: string };
+  const store = ((window as any).__wacssComponentGrid ??= {
+    figures: [] as HTMLElement[],
+    filters: { level: null, function: null } as Record<string, string | null>,
+    bound: false,
   });
+  const apply = () => {
+    // Purpose: show the figures both selected controls allow, and hide the rest
+    for (const figure of store.figures)
+      figure.hidden =
+        (store.filters.level !== null && figure.dataset.level !== store.filters.level) ||
+        (store.filters.function !== null && figure.dataset.function !== store.filters.function);
+  };
+  if (!store.bound) {
+    store.bound = true;
+    // ClientRouter replaces the body on navigation, so read the figures again on every load.
+    document.addEventListener("astro:page-load", () => {
+      store.figures = [...document.querySelectorAll<HTMLElement>(".demo-grid > figure")];
+      store.filters.level = null;
+      store.filters.function = null;
+      apply();
+    });
+    document.addEventListener("segmentedchange", (event) => {
+      const { name, value } = (event as CustomEvent<Change>).detail;
+      if (!(name in store.filters)) return;
+      store.filters[name] = value === "all" ? null : value;
+      apply();
+    });
+  }
 </script>
