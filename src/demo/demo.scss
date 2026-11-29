@@ -7,7 +7,6 @@
   aspect-ratio: 16 / 10;
   padding: calc(var(--space-page) * 4);
   background: var(--color-surface);
-  border: var(--border-width) solid color-mix(in oklch, currentColor 20%, transparent);
   border-radius: var(--border-radius);
 }
 .demo-grid > figure > astro-island:has(.accordion) { display: block; inline-size: 100%; align-self: start; }
