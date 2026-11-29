@@ -117,7 +117,6 @@ jobs:
         uses: typst-community/setup-typst@v5
         with:
           typst-version: 0.15.1
-          cache-dependency-path: design/index.typ
 
       - name: Install dependencies
         if: steps.version.outputs.publish == 'true'
