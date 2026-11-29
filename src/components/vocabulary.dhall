@@ -7,9 +7,9 @@
 --   interactive — the elements a person can act on
 --   colorProperties — the CSS properties whose values come from the component's own background
 --   derived    — the color properties a component makes from its own background, and how:
---                {background} stands for that background token. Text is the background's lightness
---                inverted; an underline is the text; a border is the background moved 15% of the
---                way to its inverse.
+--                {background} stands for that background token. Text is near-white or near-black,
+--                at 0.9 opacity, whichever reads better on the background; an underline is the
+--                text; a border is the background moved 15% of the way to its inverse.
 --   levels     — how much a component contains, from a leaf to a full-width band
 --   functions  — what a component is for, reduced to display, input and action
 --   categories — the kinds of component a schema's categories are chosen from, each with what
@@ -50,7 +50,7 @@
       , "column-rule-color"
       ]
     , derived =
-      { color = "oklch(from {background} calc(1 - l) c h)"
+      { color = "oklch(from {background} clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9)"
       , `text-decoration-color` = "currentColor"
       , `border-color` = "oklch(from {background} calc(l + (1 - 2 * l) * 0.15) c h)"
       }

@@ -134,7 +134,7 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 
 /* L3: one slot per themable property, no variant or state in the name */
 --button-background-color: var(--tertiary-background-color);
---button-color: oklch(from var(--button-background-color) calc(1 - l) c h);
+--button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
 --button-box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;  /* L2 default */
 
 /* CSS: the base rule reads the slots */

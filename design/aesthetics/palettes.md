@@ -1,5 +1,5 @@
 <!-- This chapter is written from the color configuration, src/styles/palettes.dhall, read through -->
-<!-- the Dhall plugin, and from the template by which a component's text is made from its -->
+<!-- dist/tokens.json, and from the template by which a component's text is made from its -->
 <!-- background, in src/components/vocabulary.dhall. -->
 # Palettes
 <!--raw-typst <palettes> -->
@@ -103,7 +103,7 @@ Page, on the base; text outside any other component is the page's text.
 
 | Property | Made from the component's background as | So that |
 | --- | --- | --- |
-| Text, `color` | <!--raw-typst #raw(derived.color) --> | The background's lightness is inverted, keeping its chroma and hue |
+| Text, `color` | <!--raw-typst #raw(derived.color) --> | Near-black or near-white, at 0.9 opacity: whichever reads better on the background |
 | Underline, `text-decoration-color` | <!--raw-typst #raw(derived.at("text-decoration-color")) --> | An underline is the text's color |
 | Border, `border-color` | <!--raw-typst #raw(derived.at("border-color")) --> | The background is moved part of the way toward its inverse: a little darker on light backgrounds, a little lighter on dark |
 
@@ -114,15 +114,16 @@ derived from the palette:
 | Color | Derived as | Used for |
 | --- | --- | --- |
 | Ring | The accent | The focus outline |
-| Selection | The pop, with text its inverse | Selected text, everywhere |
+| Selection | The pop, with near-black or near-white text | Selected text, everywhere |
 | Intent tint, `--color-<intent>-tint` | The intent color washed into the base by `--tint`: <!--raw-typst #resolved("--tint-base") --> in light mode, and `--tint-step` more in dark | A background a component may choose for itself, such as a Notice's: given in its schema's `values` or by a user's channel. Its text is made from it, as every component's is |
 
 ## Legibility and distinction
 <!--raw-typst <palettes:legibility> -->
-WCAG 2.2 AA asks for 4.5:1 between text and what it sits on. The table
+WCAG 2.2 AAA asks for 7:1 between text and what it sits on. The table
 gives, for each color, the contrast between a fill of it and the text a
 component makes on it, the lowest across the palettes, as the
-stylesheet renders them. A ratio below 4.5:1 fails AA.
+stylesheet renders them. `bun run palette-swatches` fails if any ratio
+falls below 7:1.
 
 <!--raw-typst
 #table(

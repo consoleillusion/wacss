@@ -69,8 +69,8 @@ in  { palettes =
           , { name = "accent"
             , use = "For components that are meant to draw focus. The color the palette is named for. The fill of the default variant, such as a secondary Button, and the focus ring."
             , turn = 0
-            , light = { lightness = 0.6, chroma = 0.07 }
-            , dark = { lightness = 0.55, chroma = 0.06 }
+            , light = { lightness = 0.72, chroma = 0.07 }
+            , dark = { lightness = 0.4, chroma = 0.06 }
             }
           , { name = "pop"
             , use = "For components that are meant to be the primary focus. The second accent, for critical emphasis: the fill of the primary variant, for calls to action, and of selected text."

@@ -11,7 +11,7 @@
   "dev": [Generate, then serve the demo site],
   "build": [Generate, then build the demo site into `demo-dist/`],
   "preview": [Serve the demo site as built in `demo-dist/`, to check it before publishing],
-  "palette-swatches": [Compute every palette and mode with colorjs.io from `dist/tokens.json` and write `design/palettes.json`, each color as the opaque hex it would be drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as its oklch value before rounding, from which the chapter prints it. No browser is needed],
+  "palette-swatches": [Compute every palette and mode with colorjs.io from `dist/tokens.json`, fail if any derived text falls below WCAG AAA on its fill, then write `design/palettes.json`, each color as the opaque hex it would be drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as its oklch value before rounding, from which the chapter prints it. No browser is needed],
   "export:tokens": [After generation, resolve every token with colorjs.io in every palette and mode, and write the Design Tokens Format files to `dist/dtcg/` (#link(<build:dtcg>)[below])],
   "build:book": [Compile this book, in a dark and a light edition. It first runs `generate:tokens` and `palette-swatches`, because the Palettes chapter reads its colors from `dist/tokens.json` and the files `palette-swatches` writes, so a change to `palettes.dhall` reaches the book in one step. Each component chapter is laid out from the component's `schema.dhall` as the book compiles (#link(<schema:chapters>)[component chapters])],
   "globe-relief": [Write `src/components/Globe/relief.webp`, Globe's texture of relief and sea depth, from the Blue Marble image `planet.jpeg` in the npm package `@freetiler/nasa-bluemarble`, which is too large to be a dependency. Run only to change the texture; the file is committed],
@@ -38,8 +38,9 @@
 -->
 
 There is no separate verification step and there are no tests: the
-schema checks run as part of generation, and the token hierarchy is
-verified by inspecting it on the demo site's design page.
+schema checks run as part of generation, `palette-swatches` checks every
+text-and-fill pair against WCAG AAA, and the token hierarchy is verified
+by inspecting it on the demo site's design page.
 
 ## Outputs
 <!--raw-typst <build:outputs> -->
@@ -117,6 +118,5 @@ from it and never edited.
 <!--raw-typst <build:planned> -->
 | Addition | Purpose |
 | --- | --- |
-| Contrast check | Fail the build if any text color on any fill, in any mode of any palette, falls below WCAG 2.2 AA. Today this is checked by hand from `design/palettes.json`. |
 | `dist/wacss.min.css` | A minified stylesheet in which generated L3 names are shortened. L1, L2 and L4 channel names stay readable, so products can still customise them at runtime. |
 | Package exports | Publish the stylesheet, tokens, schemas and components so wacss can be installed and restyled from another project. |

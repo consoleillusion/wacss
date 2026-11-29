@@ -202,7 +202,14 @@ const replaceFunction = (text: string, name: string, fn: (inner: string) => stri
 };
 
 const evaluateNumeric = (expression: string, resolve: Resolve, vars: Record<string, number> = {}): Numeric => {
-  let text = replaceFunction(expression, "calc", (inner) => numericText(numericValue(evaluateNumeric(inner, resolve, vars))));
+  let text = replaceFunction(expression, "clamp", (inner) => {
+    // Purpose: resolve clamp(low, value, high) to one number before the rest is evaluated.
+    const parts = splitTopLevel(inner, "comma").map((part) => evaluateNumeric(part, resolve, vars));
+    if (parts.length !== 3 || new Set(parts.map((p) => p.unit)).size > 1) throw new Error("unsupported clamp");
+    const [low, value, high] = parts as [Numeric, Numeric, Numeric];
+    return numericText(numericValue({ value: Math.min(high.value, Math.max(low.value, value.value)), unit: value.unit }));
+  });
+  text = replaceFunction(text, "calc", (inner) => numericText(numericValue(evaluateNumeric(inner, resolve, vars))));
   text = text.replace(/var\(\s*(--[\w-]+)\s*\)/g, (_, name: string) => numericText(resolve(name)));
   for (const [name, value] of Object.entries(vars)) text = text.replace(new RegExp(`\\b${name}\\b`, "g"), String(value));
   return arithmetic(text);

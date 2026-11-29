@@ -178,9 +178,10 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --scale-active: calc(1 - var(--scale-step));
   --opacity-disabled: calc(var(--opacity-base) - var(--opacity-step) * 2);
   --ring: var(--color-ring);
-  // Selected text: the pop, with text its inverse, as a component's text is its background's.
+  // Selected text: the pop, with the same near-black or near-white text a component makes on
+  // its own background.
   --selection: var(--color-pop);
-  --selection-ink: oklch(from var(--selection) calc(1 - l) c h);
+  --selection-ink: oklch(from var(--selection) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
   --invalid: var(--color-danger);
   --mix-invalid: 85%;
 }

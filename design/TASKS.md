@@ -99,6 +99,7 @@
 - [x] Every schema declares a level (primitive, composite or block) and a function (display, input or action); the vocabulary defines both, the generator validates them, and the book lists them. A card is a composite display, a form a composite action, and NavBar, Footer, Hero, Section and Page are blocks.
 - [x] The demo component grid has two single-choice chip rows, level and function, each with All; they combine with AND, and a pressed chip is filled with the accent in the demo's stylesheet.
 - [x] The book's Components part groups chapters under display, input and action, each with primitive, composite and block subsections, read from the vocabulary and the schemas.
+- [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1. The DTCG exporter resolves CSS `clamp()` too.
 
 ## Next
 

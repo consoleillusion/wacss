@@ -29,5 +29,5 @@
 }))
 #let ratio(x) = {
   let r = str(calc.round(x, digits: 1)) + ":1"
-  if x < 4.5 { [#r, fails] } else { r }
+  if x < 7 { [#r, fails] } else { r }
 }

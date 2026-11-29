@@ -71,14 +71,14 @@ holds them: a text color depends on what the text sits on, which only the
 component knows. A component makes its text, underline and border from its
 own background slot, by the templates under `derived` in `vocabulary.dhall`:
 
-- `color`: <!--raw-typst #raw(vocabulary.derived.color) -->, the background's
-  lightness inverted, with its chroma and hue;
+- `color`: <!--raw-typst #raw(vocabulary.derived.color) -->, near-black or
+  near-white at 0.9 opacity, whichever contrasts more with the background;
 - `text-decoration-color`: <!--raw-typst #raw(vocabulary.derived.at("text-decoration-color")) -->, the text;
 - `border-color`: <!--raw-typst #raw(vocabulary.derived.at("border-color")) -->,
   the background moved part of the way toward its inverse.
 
 The background is the component's own background slot when it has one, such
-as `--card-color: oklch(from var(--card-background-color) calc(1 - l) c h)`,
+as `--card-color: oklch(from var(--card-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9)`,
 and `--color-base` when it is transparent or has none. Because the derived
 token points at the slot rather than at a particular variant's value, a
 variant or state that changes the background changes the text, underline and
@@ -90,9 +90,10 @@ other component is the page's text. A component
 without a text token of its own inherits the text of the component it is
 in. Where an L2 token stands for text (a syntax color, a chart's labels),
 it is `currentColor` or mixed from it, the text of the
-component it is used in, never a color of its own. The same inverse
-makes the text of selected text from the pop. The contrast the text template gives on each fill is
-measured in [legibility](#palettes:legibility).
+component it is used in, never a color of its own. The same choice of
+near-black or near-white makes the text of selected text from the pop. The
+contrast the text template gives on each fill is measured in
+[legibility](#palettes:legibility).
 
 ## Semantic tokens
 <!--raw-typst <foundations:semantic> -->

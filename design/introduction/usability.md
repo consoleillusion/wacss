@@ -5,7 +5,7 @@ wacss. Where they meet an aesthetic preference, they win.
 
 ## Accessibility
 <!--raw-typst <usability:accessibility> -->
-wacss targets WCAG 2.2 at level AA and follows WAI-ARIA. It begins with
+wacss targets WCAG 2.2 at level AAA and follows WAI-ARIA. It begins with
 semantic HTML: native elements before custom widgets, a class only where
 no element fits, and headings, landmarks, lists and labels that mirror the
 structure of the content. bits-ui supplies keyboard handling and ARIA
@@ -13,7 +13,7 @@ state where HTML has none. Every function is reachable from the keyboard
 in a logical order, and focus is always visible. Informative images carry
 alternative text, errors are announced and tied to their fields, and no
 information is carried by color or motion alone. Every text and fill
-pairing in every palette meets the AA contrast ratio. Text can be enlarged
+pairing in every palette meets the AAA contrast ratio. Text can be enlarged
 without breaking layouts, and a reduced-motion preference removes
 animation entirely. Automated checks are a floor, not a finish: components
 are also tested with assistive technology.
