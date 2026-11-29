@@ -1,7 +1,7 @@
 ---
 // /component: every component in a grid of cards. Each card shows the component's default
 // variant in its figure, its title and description, and a button to its own page. Above the
-// grid, a row of Chips filters the cards by the categories their schemas give.
+// grid, two rows of Chips filter it: one by the component's level, one by its function.
 import data from "../../dist/tokens.json";
 import Card from "../components/Card/Card.astro";
 import Chip from "../components/Chip/Chip.svelte";
@@ -11,12 +11,17 @@ import { componentPath } from "../site";
 
 const { titles } = Astro.props as { titles: string[] };
 const components = data.components as Record<string, any>;
-const categories = [...new Set(titles.flatMap((t) => components[t].categories as string[]))].sort();
+const levels = data.vocabulary.levels.map((l) => l.name);
+const functions = data.vocabulary.functions.map((f) => f.name);
 ---
 <div class="stack">
-  <div class="cluster" role="group" aria-label="Filter by category" data-demo-filter>
+  <div class="cluster" role="group" aria-label="Filter by level" data-demo-filter-group="level">
     <Chip label="All" value="all" pressed={true} />
-    {categories.map((c) => <Chip label={c} value={c} pressed={false} />)}
+    {levels.map((l) => <Chip label={l} value={l} pressed={false} />)}
+  </div>
+  <div class="cluster" role="group" aria-label="Filter by function" data-demo-filter-group="function">
+    <Chip label="All" value="all" pressed={true} />
+    {functions.map((f) => <Chip label={f} value={f} pressed={false} />)}
   </div>
   <div class="grid demo-grid">
     {titles.map((title) => (
@@ -24,7 +29,8 @@ const categories = [...new Set(titles.flatMap((t) => components[t].categories as
         header={title}
         text={components[title].description}
         footer={{ component: "Button", data: { label: `View ${title}`, href: componentPath(title) } }}
-        data-categories={components[title].categories.join(" ")}
+        data-level={components[title].level}
+        data-function={components[title].function}
       >
         <Instance slot="figure" title={title} data={samples[title]} />
       </Card>
@@ -33,41 +39,32 @@ const categories = [...new Set(titles.flatMap((t) => components[t].categories as
 </div>
 
 <script>
-  // The filter. "All" shows every card. Pressing a category unselects "All" and shows the cards
-  // in any selected category. Selecting "All" remembers the categories that were selected, and
-  // unselecting it brings them back. When no category is left selected, "All" is selected again.
-  const bar = document.querySelector<HTMLElement>("[data-demo-filter]")!;
-  const all = bar.querySelector<HTMLButtonElement>('button[value="all"]')!;
-  const categories = [...bar.querySelectorAll<HTMLButtonElement>('button:not([value="all"])')];
-  let remembered: string[] = [];
+  // Each group is a single choice: All or exactly one level/function. A card is shown only when
+  // both groups allow it, so the filters combine with AND rather than a remembered OR list.
+  const groups = [...document.querySelectorAll<HTMLElement>("[data-demo-filter-group]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-level][data-function]")];
 
   const isOn = (b: HTMLButtonElement) => b.getAttribute("aria-pressed") === "true";
   const setOn = (b: HTMLButtonElement, on: boolean) => b.setAttribute("aria-pressed", String(on));
-
-  const apply = () => {
-    // Purpose: show the cards the pressed chips allow, and hide the rest
-    const chosen = isOn(all) ? null : categories.filter(isOn).map((b) => b.value);
-    for (const card of document.querySelectorAll<HTMLElement>("[data-categories]"))
-      card.hidden = chosen !== null && !card.dataset.categories!.split(" ").some((c) => chosen.includes(c));
+  const chosen = (group: HTMLElement) => {
+    const chip = [...group.querySelectorAll<HTMLButtonElement>("button")].find(isOn);
+    return chip && chip.value !== "all" ? chip.value : null;
   };
 
-  all.addEventListener("click", () => {
-    if (isOn(all)) {
-      if (remembered.length === 0) return;
-      setOn(all, false);
-      for (const b of categories) setOn(b, remembered.includes(b.value));
-    } else {
-      remembered = categories.filter(isOn).map((b) => b.value);
-      setOn(all, true);
-      for (const b of categories) setOn(b, false);
-    }
-    apply();
-  });
+  const apply = () => {
+    // Purpose: show the cards both selected groups allow, and hide the rest
+    const level = chosen(groups[0]!);
+    const fn = chosen(groups[1]!);
+    for (const card of cards)
+      card.hidden = (level !== null && card.dataset.level !== level) || (fn !== null && card.dataset.function !== fn);
+  };
 
-  for (const b of categories)
-    b.addEventListener("click", () => {
-      setOn(b, !isOn(b));
-      setOn(all, !categories.some(isOn));
-      apply();
-    });
+  for (const group of groups) {
+    const chips = [...group.querySelectorAll<HTMLButtonElement>("button")];
+    for (const chip of chips)
+      chip.addEventListener("click", () => {
+        for (const b of chips) setOn(b, b === chip);
+        apply();
+      });
+  }
 </script>

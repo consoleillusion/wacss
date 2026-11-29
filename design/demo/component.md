@@ -14,20 +14,20 @@ components and layout helpers.
 
 ## The grid
 <!--raw-typst <page-component:grid> -->
-Above the grid, a row of Chips filters it by category, from each
-component's `categories`: an All chip, then one chip for each category,
-in alphabetical order. A selected chip carries `aria-pressed`; it is a
-toggle button whose pressed condition is exposed to assistive technology
-and read by the filter script. There is no `pressed` styling state, so
-selection is not shown by a channel.
+Above the grid, two rows of Chips filter it. The first is the component's
+`level`, from the vocabulary: All, primitive, composite and block. The
+second is its `function`: All, display, input and action. Both rows are
+read from `src/components/vocabulary.dhall`, in vocabulary order. A
+selected chip carries `aria-pressed`, exposed to assistive technology and
+read by the filter script; the demo's own stylesheet also fills it with
+the accent so the choice is visible.
 
-- At first, All is selected and every component is shown.
-- Selecting a category unselects All; the grid then shows the components
-  in any selected category.
-- Selecting All shows every component again, unselects the categories and
-  remembers which were selected. Unselecting All brings them back. With
-  nothing remembered, All stays selected.
-- Unselecting the last selected category selects All.
+- At first, All is selected in both rows and every component is shown.
+- Each row holds exactly one choice. Selecting a chip unselects the other
+  chips in that row; selecting All shows every value of that kind again.
+- The two rows combine with AND: a card is shown only when its level and
+  its function both match the chosen chips. There is no remembered
+  selection and no OR filter.
 
 
 The components are laid out with the `.grid` layout helper, in

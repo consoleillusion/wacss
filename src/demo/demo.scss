@@ -2,6 +2,7 @@
 .demo-main { padding-block: calc(var(--space-page) * 8); }
 .demo-row { align-items: flex-start; }
 .demo-grid { --grid-min: 22rem; }
+[data-demo-filter-group] .chip[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); }
 .demo-grid > .card > figure > astro-island:has(.accordion) { display: block; inline-size: 100%; align-self: start; padding-inline: calc(var(--space-page) * 4); }
 .demo-grid > .card > figure > .card { zoom: 0.42; inline-size: 40%; }
 // A form is taller than a card's figure, so it is drawn smaller there.

@@ -53,6 +53,7 @@ const pseudo = Object.entries((s.pseudoElements ?? {}) as Record<string, any>).f
       ? `It is an element component: its rules select ${words(s.element)}, so every such element on a wacss page is styled as ${title}, whatever rendered it.`
       : `It is a class component: its rules select .${s.name}, the class it sets on its root.`}
   </p>
+  <p>Level: {s.level}. Function: {s.function}.</p>
   <p>Categories: {words(s.categories)}.</p>
 
   <h2>Variants and states</h2>

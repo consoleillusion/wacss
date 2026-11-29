@@ -14,8 +14,8 @@ condition. No card frames the component or any part of the page.
 ## Order
 <!--raw-typst <page-component-single:order> -->
 The page gives, in turn: the description and details; whether it is an
-element or a class component, and what its rules select; its
-categories; its variants and states; its arguments, with the notes that
+element or a class component, and what its rules select; its level and
+function; its categories; its variants and states; its arguments, with the notes that
 follow them and any further sections; its themable properties, with a
 Link to the Design page, where every token can be explored; its examples
 of use, each a CodeBlock, highlighted and with a button that copies it; what is planned; and Links to the related components.
