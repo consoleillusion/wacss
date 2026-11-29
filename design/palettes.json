@@ -1,12 +1,12 @@
 {
   "kinari": {
     "light": {
-      "color-base": "#fafaf9",
+      "color-base": "#f9f8f7",
       "text-base": "#191919",
-      "border-base": "#cbcac9",
-      "color-surface": "#fefdfc",
+      "border-base": "#c9c9c8",
+      "color-surface": "#fcfcfb",
       "text-surface": "#191919",
-      "border-surface": "#cdcccb",
+      "border-surface": "#cccbca",
       "color-accent": "#b9a272",
       "text-accent": "#13100b",
       "border-accent": "#a48d5e",
@@ -55,12 +55,12 @@
   },
   "matcha": {
     "light": {
-      "color-base": "#fafaf9",
+      "color-base": "#f8f9f7",
       "text-base": "#191919",
-      "border-base": "#cacac9",
-      "color-surface": "#fdfefc",
+      "border-base": "#c9c9c8",
+      "color-surface": "#fbfcfb",
       "text-surface": "#191919",
-      "border-surface": "#cccdcc",
+      "border-surface": "#cbcbca",
       "color-accent": "#9aad7c",
       "text-accent": "#0f110c",
       "border-accent": "#869869",
@@ -109,12 +109,12 @@
   },
   "aizome": {
     "light": {
-      "color-base": "#f9fafb",
+      "color-base": "#f8f8f9",
       "text-base": "#191919",
-      "border-base": "#c9cacb",
-      "color-surface": "#fdfdfe",
+      "border-base": "#c8c9ca",
+      "color-surface": "#fbfcfd",
       "text-surface": "#191919",
-      "border-surface": "#cccdcd",
+      "border-surface": "#cbcbcc",
       "color-accent": "#83a8cf",
       "text-accent": "#0d1115",
       "border-accent": "#7094ba",
@@ -163,12 +163,12 @@
   },
   "sakura": {
     "light": {
-      "color-base": "#fbfafa",
+      "color-base": "#f9f8f8",
       "text-base": "#191919",
-      "border-base": "#cbcaca",
-      "color-surface": "#fefdfd",
+      "border-base": "#cac9c9",
+      "color-surface": "#fdfbfc",
       "text-surface": "#191919",
-      "border-surface": "#cdcccc",
+      "border-surface": "#cccbcb",
       "color-accent": "#ca93a3",
       "text-accent": "#140f10",
       "border-accent": "#b57f8e",
