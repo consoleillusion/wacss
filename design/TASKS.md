@@ -109,6 +109,8 @@
 - [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
 - [x] Demo sample data is stored as JSON in `src/demo/samples.json`, read by the grid and by `Sample`.
 - [x] Source comments use TypeDoc-style `/** ... */` blocks instead of `// Purpose:` prefixes.
+- [x] The book bundles subset Noto Serif and Noto Sans CJK JP fonts; every Typst build passes `--font-path design/fonts`, so Japanese glyphs do not need installed fonts.
+- [x] The title page shows only a large, top-right 和 and `wacss`; the inside cover carries the eyebrow, subtitle, summary, status, version and date.
 
 ## Next
 

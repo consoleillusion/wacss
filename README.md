@@ -64,7 +64,9 @@ dist/                   Built CSS and tokens (generated, not committed)
 
 ## Working on it
 
-You need [Bun](https://bun.sh/). Typst is needed only to rebuild the book.
+You need [Bun](https://bun.sh/). Typst is needed only to rebuild the book; the book uses the
+bundled Noto CJK font subsets in `design/fonts`, so Japanese glyphs do not depend on installed
+fonts.
 
 ```sh
 bun install
