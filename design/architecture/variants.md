@@ -23,9 +23,9 @@ slots through its channel.
 The variants are defined, in this order, in `src/components/vocabulary.dhall`;
 the first is the default. The default channel tokens are hand-authored in
 `src/styles/channel.scss`: `tertiary` is `--color-surface`, `secondary` is
-`--color-accent`, `primary` is `--color-pop`, `positive`, `warning`, `danger`
-and `informational` are their intent colors, and `inverse` is `--color-black`.
-That mapping is a default: a library user can give a variant a different
+`--color-accent`, `primary` is `--color-pop`, and `positive`, `warning`,
+`danger` and `informational` are their intent colors. Text is derived from
+the background, so no dark-surface variant is needed. That mapping is a default: a library user can give a variant a different
 channel, or more than one, in `channel.scss`
 ([choosing your own channels](#channels:choosing)).
 

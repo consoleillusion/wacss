@@ -2,9 +2,9 @@ let P = ../prelude.dhall
 
 in  { title = "Hero"
     , type = "object"
-    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a colour or over a photograph, with a wash that keeps its text readable."
+    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a colour or over a photograph; its background slot and wash keep its text readable."
     , categories = [ "Display" ]
-    , variants = [ "tertiary", "secondary", "inverse" ]
+    , variants = [ "tertiary", "secondary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color"

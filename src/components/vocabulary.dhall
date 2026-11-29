@@ -24,7 +24,6 @@
       , { name = "warning", meaning = "Caution; a risk that can be undone, in the warning color." }
       , { name = "danger", meaning = "Destructive or failed, in the danger color." }
       , { name = "informational", meaning = "A neutral notice, in the informational color." }
-      , { name = "inverse", meaning = "Dark, for use on a dark surface or a photograph." }
       ]
     , states =
       [ { name = "static", selector = "", pointer = False, meaning = "No particular condition; the default." }

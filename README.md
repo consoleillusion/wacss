@@ -44,8 +44,9 @@ channels orthogonal — conditions that can be true together must not claim the
 same property.
 
 The default variant is `tertiary` (the surface fill); the others are
-`secondary` (accent), `primary` (pop), the intent variants and `inverse`
-(black). `static` is the default state. The generator writes one stylesheet
+`secondary` (accent), `primary` (pop) and the intent variants. Text is
+derived from the component's own background. `static` is the default state.
+The generator writes one stylesheet
 with cascade layers, and palette and mode are chosen on `<html>` with
 `data-palette` and `data-mode`.
 

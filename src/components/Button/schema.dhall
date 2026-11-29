@@ -5,7 +5,7 @@ in  { title = "Button"
     , description = "An action. Wraps the bits-ui Button; renders a button, or an anchor when href is set. A button that discloses content (aria-expanded) draws a chevron that turns while open."
     , categories = [ "Action" ]
     , element = [ "button:not(.chip, [class^=\"lc-\"])", "a[data-button-root]" ]
-    , variants = [ "tertiary", "secondary", "primary", "danger", "inverse" ]
+    , variants = [ "tertiary", "secondary", "primary", "danger" ]
     , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]
     , themeableProperties =
       [ "background-color"
@@ -60,7 +60,7 @@ in  { title = "Button"
     , arguments =
           P.commonAttributes
       //  { variant =
-                  P.choice [ "tertiary", "secondary", "primary", "danger", "inverse" ] "tertiary"
+                  P.choice [ "tertiary", "secondary", "primary", "danger" ] "tertiary"
               //  { description = "Its emphasis." }
           , type =
                   P.choice [ "button", "submit", "reset" ] "button"

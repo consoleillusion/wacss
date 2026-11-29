@@ -14,7 +14,7 @@
     children,
     ...restProps
   }: {
-    variant?: "tertiary" | "secondary" | "primary" | "danger" | "inverse";
+    variant?: "tertiary" | "secondary" | "primary" | "danger";
     type?: "button" | "submit" | "reset";
     href?: string;
     disabled?: boolean;
