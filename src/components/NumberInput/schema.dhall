@@ -4,6 +4,8 @@ in  { title = "NumberInput"
     , type = "object"
     , description = "A number, typed or stepped. A native input with its label."
     , categories = [ "Input" ]
+    , level = "primitive"
+    , function = "input"
     , element = [ "input[type=number]" ]
     , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]

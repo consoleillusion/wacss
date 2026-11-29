@@ -4,6 +4,8 @@ in  { title = "Radio"
     , type = "object"
     , description = "One choice from several. Native radio buttons, each with its label beside it, in a Fieldset under a legend; the chosen one takes the accent."
     , categories = [ "Input" ]
+    , level = "composite"
+    , function = "input"
     , element = [ "input[type=radio]" ]
     , variants = [ "tertiary", "secondary" ]
     , states = [ "static", "hover", "focus", "disabled" ]

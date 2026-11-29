@@ -22,7 +22,9 @@ helpers for writing the `arguments` field.
 | `title` | yes | The folder name. Its kebab-case form, the component's *name*, prefixes every token and is the class of a class component. |
 | `type` | yes | Always `"object"`; the schema doubles as a JSON Schema. |
 | `description` | yes | One sentence, shown on the demo site and in documentation. |
-| `categories` | yes | What the component is for, from the categories defined in `src/components/vocabulary.dhall` ([categories](#using:categories)). The demo filters its component grid by them. |
+| `categories` | yes | What the component is for, from the categories defined in `src/components/vocabulary.dhall` ([categories](#using:categories)). A component may be in more than one. |
+| `level` | yes | How much the component contains: `primitive`, `composite` or `block`, from the vocabulary ([level](#using:level)). One value per component; the demo's level chips filter by it. |
+| `function` | yes | What the component is for at its simplest: `display`, `input` or `action`, from the vocabulary ([function](#using:function)). One value per component; the demo's function chips filter by it. |
 | `element` | no | A list of element selectors. If present, the component is an element component selected by them; if absent, it is a class component selected by `.<name>`. A component that renders a native element that expresses it selects that element; a class is used only when none does ([selection](#philosophy:selector)). |
 | `variants` | yes | An array of variant names ([variants](#variants)), including `tertiary`, in vocabulary order. A variant styles the component through its channel; the schema chooses which variants are available. |
 | `states` | yes | An array of state names ([states](#states)), including `static`. |
@@ -79,13 +81,14 @@ what each is for; the states, in rule order, with their selectors, pointer
 flags and meanings; `interactive`, the elements a person can act on;
 `colorProperties`, the CSS properties treated as colors; the `derived`
 templates by which a component makes its text, underline and border from
-its background; and the categories, each with what makes a component one.
-There are no color roles and no per-component role maps: the visual value
-of a variant comes from its channel token in `src/styles/channel.scss`.
-The generator, this book and the demo site all read the vocabulary, so none
-keeps a list of its own. The build stops
-with a message when a schema names a variant, a state or a category that is
-not in it.
+its background; the levels, from primitive to block; the functions,
+display, input and action; and the categories, each with what makes a
+component one. There are no color roles and no per-component role maps: the
+visual value of a variant comes from its channel token in
+`src/styles/channel.scss`. The generator, this book and the demo site all
+read the vocabulary, so none keeps a list of its own. The build stops with
+a message when a schema names a variant, a state, a level, a function or a
+category that is not in it.
 
 ## An example
 <!--raw-typst <schema:example> -->
@@ -151,5 +154,5 @@ otherwise be broken:
 1. A themable property has no schema value, no L2 default, no derived
    template and no channel on the default variant. Its L3 token would refer
    to a value that does not exist.
-1. A category is not in the shared vocabulary. It would have no place in
-   the demo's filter.
+1. A level, a function or a category is not in the shared vocabulary. It
+   would have no place in the demo's filters or the book's tables.

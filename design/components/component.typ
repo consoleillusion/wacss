@@ -85,6 +85,7 @@
     par[It is a class component: its rules select #raw("." + name), the class it sets on its root.]
   }
 
+  par[Level: #s.level. Function: #s.function.]
   par[Categories: #s.categories.join(", ", last: " and ").]
 
   [#heading(depth: 2, "Variants and states")#label(name + ":states")]

@@ -4,6 +4,8 @@ in  { title = "Button"
     , type = "object"
     , description = "An action. Wraps the bits-ui Button; renders a button, or an anchor when href is set. A button that discloses content (aria-expanded) draws a chevron that turns while open."
     , categories = [ "Action" ]
+    , level = "primitive"
+    , function = "action"
     , element = [ "button:not(.chip, [class^=\"lc-\"])", "a[data-button-root]" ]
     , variants = [ "tertiary", "secondary", "primary", "danger" ]
     , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]

@@ -4,6 +4,8 @@ in  { title = "ColorInput"
     , type = "object"
     , description = "A color, chosen with the browser's own picker. A native color input with its label."
     , categories = [ "Input" ]
+    , level = "primitive"
+    , function = "input"
     , element = [ "input[type=color]" ]
     , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]

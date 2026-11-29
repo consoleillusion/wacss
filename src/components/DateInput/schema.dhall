@@ -4,6 +4,8 @@ in  { title = "DateInput"
     , type = "object"
     , description = "A date, a time, or both, chosen with the browser's own picker. A native input with its label."
     , categories = [ "Input" ]
+    , level = "primitive"
+    , function = "input"
     , element = [ "input[type=date]", "input[type=time]", "input[type=datetime-local]" ]
     , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]

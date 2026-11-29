@@ -32,6 +32,8 @@ group as a whole.
   ("Component", "", "Class component", [A component selected by a single class.]),
   ("Component", "", "Child", [A component given to another component as data, `{ component, data }`. A Table's cell, a Card's figure and an Accordion's section may each be one.]),
   ("Component", "", "Category", [What a component is for: #listed(vocabulary.categories.map(c => c.name)), each defined in `vocabulary.dhall` (#link(<using:categories>)[categories]). A component may be in more than one.]),
+  ("Component", "", "Level", [How much a component contains: #listed(vocabulary.levels.map(l => l.name)), from a primitive leaf to a full-width block. Each schema declares one.]),
+  ("Component", "", "Function", [What a component is for at its simplest: #listed(vocabulary.functions.map(f => f.name)). A form is an action even though it contains inputs; a card displays even when it contains actions. Each schema declares one.]),
   ("Component", "", "Part", [A set of descendant elements a component styles with tokens of its own, such as a Table's cells or a Slider's thumbs. Declared in the schema's `parts`.]),
   ("Component", "Property", "Themable property", [A CSS property whose value is controlled by tokens, and which a channel may set.]),
   ("Component", "Property", "Structural property", [A CSS property with a fixed value the component needs in order to work.]),

@@ -10,6 +10,8 @@
 --                {background} stands for that background token. Text is the background's lightness
 --                inverted; an underline is the text; a border is the background moved 15% of the
 --                way to its inverse.
+--   levels     — how much a component contains, from a leaf to a full-width band
+--   functions  — what a component is for, reduced to display, input and action
 --   categories — the kinds of component a schema's categories are chosen from, each with what
 --                makes a component one of them
 --
@@ -52,6 +54,28 @@
       , `text-decoration-color` = "currentColor"
       , `border-color` = "oklch(from {background} calc(l + (1 - 2 * l) * 0.15) c h)"
       }
+    , levels =
+      [ { name = "primitive"
+        , description = "Contains no other component. A button or a link is primitive."
+        }
+      , { name = "composite"
+        , description = "Contains other components. A card or a testimonial is composite."
+        }
+      , { name = "block"
+        , description = "A full-width composite section of a page, such as a Grid, Footer or NavBar."
+        }
+      ]
+    , functions =
+      [ { name = "display"
+        , description = "Presents information that is not being entered. A card displays, even when it contains actions."
+        }
+      , { name = "input"
+        , description = "Takes information from a person without sending it. Typing, choosing and configuring are inputs."
+        }
+      , { name = "action"
+        , description = "Executes or submits something. A form is an action, even when it contains inputs."
+        }
+      ]
     , categories =
       [ { name = "Action"
         , description = "Does something when it is used: runs a command, or changes what the page shows."

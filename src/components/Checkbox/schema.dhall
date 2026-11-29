@@ -4,6 +4,8 @@ in  { title = "Checkbox"
     , type = "object"
     , description = "A choice that is on or off. A native checkbox with its label beside it; its tick takes the accent."
     , categories = [ "Input" ]
+    , level = "primitive"
+    , function = "input"
     , element = [ "input[type=checkbox]" ]
     , variants = [ "tertiary", "secondary" ]
     , states = [ "static", "hover", "focus", "disabled" ]

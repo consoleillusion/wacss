@@ -26,8 +26,12 @@ const rootDeclarations = (css: string): Record<string, string> => {
 };
 
 /** The shared vocabulary: variants, states, the interactive elements, the color properties, the
- * derived color templates and the categories. */
-type Vocabulary = GeneratorVocabulary & { categories: { name: string; description: string }[] };
+ * derived color templates, the component levels, functions and categories. */
+type Vocabulary = GeneratorVocabulary &
+  { levels: { name: string; description: string }[]
+  , functions: { name: string; description: string }[]
+  , categories: { name: string; description: string }[]
+  };
 const vocabulary = (await load("vocabulary.dhall", { base: COMPONENTS, formats: ["dhall"] })) as Vocabulary;
 const VARIANTS = vocabulary.variants.map((v) => v.name);
 
@@ -83,6 +87,8 @@ const loadSchemas = async (): Promise<Schema[]> => {
     if (unknown.length) throw new Error(`${folder}/schema.dhall: unknown variant ${unknown.join(", ")}`);
     const badCategory = ((raw.categories ?? []) as string[]).filter((c) => !vocabulary.categories.some((k) => k.name === c));
     if (badCategory.length) throw new Error(`${folder}/schema.dhall: unknown category ${badCategory.join(", ")}`);
+    if (!vocabulary.levels.some((l) => l.name === raw.level)) throw new Error(`${folder}/schema.dhall: unknown level ${raw.level}`);
+    if (!vocabulary.functions.some((f) => f.name === raw.function)) throw new Error(`${folder}/schema.dhall: unknown function ${raw.function}`);
     return { name: kebabCase(raw.title), ...raw, variants };
   }));
 };

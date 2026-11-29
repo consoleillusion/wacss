@@ -22,6 +22,35 @@ each schema names its own; the demo filters its components by them.
 )
 -->
 
+## Level
+<!--raw-typst <using:level> -->
+Every component also has one level: primitive, composite or block. The
+levels are defined in `src/components/vocabulary.dhall` and declared in
+each schema; the demo's level chips filter by them.
+
+<!--raw-typst
+#table(
+  columns: (auto, 1fr, 1fr),
+  [Level], [What it means], [Components],
+  ..vocabulary.levels.map(l => (strong(l.name), l.description, generated.components.pairs().filter(((t, c)) => c.level == l.name).map(((t, c)) => t).sorted().join(", "))).flatten(),
+)
+-->
+
+## Function
+<!--raw-typst <using:function> -->
+Every component has one function: display, input or action. The functions
+are defined in `src/components/vocabulary.dhall` and declared in each
+schema; a card displays even when it contains actions, and a form acts even
+though it contains inputs. The demo's function chips filter by them.
+
+<!--raw-typst
+#table(
+  columns: (auto, 1fr, 1fr),
+  [Function], [What it means], [Components],
+  ..vocabulary.functions.map(f => (strong(f.name), f.description, generated.components.pairs().filter(((t, c)) => c.function == f.name).map(((t, c)) => t).sorted().join(", "))).flatten(),
+)
+-->
+
 ## Passing data
 <!--raw-typst <using:data> -->
 In an Astro page, import the component from its folder and pass its

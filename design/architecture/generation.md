@@ -18,8 +18,8 @@ implementation is `src/lib/generateTokens.ts`, driven by
    tokens read these maps ([the color hierarchy](#foundations:color)).
 1. Load the shared vocabulary, `src/components/vocabulary.dhall`: the
    variants, the states with their selectors and pointer flags, the `derived`
-   templates, the interactive elements, the color properties and the
-   categories ([the shared vocabulary](#schema:vocabulary)).
+   templates, the interactive elements, the color properties, the component
+   levels, functions and categories ([the shared vocabulary](#schema:vocabulary)).
 1. Compile `primitives.scss`, `semantic.scss`, `channel.scss` and
    `helpers.scss` to CSS.
 1. From the first three, read the declarations in the first top-level

@@ -4,6 +4,8 @@ in  { title = "TextInput"
     , type = "object"
     , description = "Text entered on one line: text, email, url, password, tel or search. A native input with its label."
     , categories = [ "Input" ]
+    , level = "primitive"
+    , function = "input"
     , element = [ "input:not([type])", "input[type=text]", "input[type=email]", "input[type=url]", "input[type=password]", "input[type=tel]", "input[type=search]" ]
     , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
