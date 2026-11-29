@@ -36,10 +36,9 @@ implementation is `src/lib/generateTokens.ts`, driven by
 A component's *targets* are the component itself, then each of its
 pseudo-elements, then each of its parts, in the order the schema lists
 them. Every target has its own themable and structural properties. A
-property's *key* is its name for the component itself; the
+property's slot name is the CSS property itself for the component; the
 pseudo-element's name without colons, a hyphen and the property name for
-a pseudo-element; and the part's name, a hyphen and the property name for
-a part: `background-color`, `after-rotate`, `cell-padding-block`. A
+a pseudo-element: `background-color`, `after-rotate`. A
 pseudo-element may be drawn only on elements matching a selector, its `on`
 field ([fields](#schema:fields)).
 
@@ -63,9 +62,9 @@ it. There is no generated L4 token and no variant × state matrix.
 ## Component tokens (L3)
 <!--raw-typst <generation:l3> -->
 For each target and each of its themable properties `p`, write exactly one
-token `--<name>-<key>` whose value is the first that applies:
+token `--<name>-<property>` whose value is the first that applies:
 
-1. The schema's `values` entry for the key, if it has one: the component
+1. The schema's `values` entry for the property slot, if it has one: the component
    chooses which semantic token its slot refers to, such as
    `var(--font-size-heading)` for a Stat's number.
 1. If the default variant declares a channel for `p`, that channel token:

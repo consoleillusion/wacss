@@ -50,7 +50,7 @@ the component:
 ## How a variant styles a component
 <!--raw-typst <variants:recipes> -->
 The component has one L3 token per themable property, named
-`--<component>-<key>`; a non-default variant rule sets the properties it
+`--<component>-<property>`; a non-default variant rule sets the properties it
 owns from its channel tokens. With the shipped defaults, a variant owns
 `background-color`, so the rule is:
 

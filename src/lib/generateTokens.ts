@@ -29,7 +29,7 @@ export type Schema =
 , themeableProperties: string[]
 , structuralProperties?: Record<string, Declarations>
 , pseudoElements?: Record<string, { on?: string; themeableProperties?: string[]; structuralProperties?: Record<string, Declarations> }>
-, values?: Record<string, string>                 // the component's own value of a property, by key
+, values?: Record<string, string>                 // the component's own value of a property slot
 , parts?: Record<string, { selector: string; themeableProperties?: string[]; structuralProperties?: Record<string, Declarations> }>
 , arguments: Record<string, unknown>
 };
@@ -85,7 +85,7 @@ const targetsOf = (meta: Schema): Target[] =>
       ({ pseudo: "", on: "", part, selector: t.selector, themeableProperties: t.themeableProperties ?? [], structuralProperties: t.structuralProperties ?? {} }))
   ];
 
-const keyOf = (target: Target, property: string) =>
+const propertyOf = (target: Target, property: string) =>
   // Purpose: the property slot of a token name: "background-color", "after-rotate" for ::after, or
   // "cell-padding-block" for a part named cell
   target.pseudo ? `${target.pseudo.replace(/^:+/, "")}-${property}`
@@ -114,7 +114,7 @@ export const refsOf = (value: string): string[] =>
 const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: Target, p: string, l2: Declarations, channels: Channels): string => {
   // Purpose: the L3 value of a themable property. A color comes from the component's own
   // background; everything else from the schema's value or the L2 property default.
-  const own = meta.values?.[keyOf(t, p)];
+  const own = meta.values?.[propertyOf(t, p)];
   if (own) return own;
   // The default variant's channels are the base value of any property that owns one.
   const v = defaultVariant(vocabulary);
@@ -124,7 +124,7 @@ const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: T
   const template = vocabulary.derived[p];
   if (template) {
     const root = targets[0]!;
-    const ownBackground = t.themeableProperties.includes("background-color") ? keyOf(t, "background-color")
+    const ownBackground = t.themeableProperties.includes("background-color") ? propertyOf(t, "background-color")
       : root.themeableProperties.includes("background-color") ? "background-color" : "";
     // A transparent component reads against the page, so its text is inverted from the page color.
     const background = !ownBackground || meta.values?.[ownBackground] === "transparent" ? "var(--color-base)"
@@ -148,7 +148,7 @@ const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels:
   const defaultChannels = channels[defaultVariant(vocabulary)] ?? {};
   for (const t of targetsOf(meta))
     for (const p of t.themeableProperties) {
-      if (defaultChannels[p] || meta.values?.[keyOf(t, p)] || l2[`--${p}`]) continue;
+      if (defaultChannels[p] || meta.values?.[propertyOf(t, p)] || l2[`--${p}`]) continue;
       if (p === "background-color") continue;
       if (isColor(vocabulary, p) && vocabulary.derived[p]) continue;
       fail(`no channel, value or L2 default for ${p}`);
@@ -185,7 +185,7 @@ export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: 
   let css = "";
 
   for (const t of targets) {
-    const l3 = (p: string) => `--${c}-${keyOf(t, p)}`;
+    const l3 = (p: string) => `--${c}-${propertyOf(t, p)}`;
     const on = t.on ? `:where(${t.on})` : "";
     const within = t.selector ? ` :where(${t.selector})` : "";
     const tail = `${on}${t.pseudo}${within}`;

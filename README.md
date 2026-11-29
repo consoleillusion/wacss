@@ -26,7 +26,7 @@ Four levels of CSS custom property carry every value:
 | --- | --- | --- | --- |
 | L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | `src/styles/primitives.scss` |
 | L2 semantic | `--<name>` | `--color-accent`, `--padding-inline` | `src/styles/semantic.scss` |
-| L3 component-property | `--<component>-<key>` | `--button-background-color` | generated from each schema |
+| L3 component-property | `--<component>-<property>` | `--button-background-color` | generated from each schema |
 | L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | `src/styles/channel.scss` |
 
 L3 holds one slot per themable property, with no variant or state in its name.

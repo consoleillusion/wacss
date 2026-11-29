@@ -11,7 +11,7 @@ component ([channels](#channels)).
 | --- | --- | --- | --- |
 | L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | hand-written; the hues from `palettes.dhall` |
 | L2 semantic | `--<name>` or `--<property>` | `--color-accent`, `--padding-inline` | hand-written; the colors from `palettes.dhall` |
-| L3 component-property | `--<component>-<key>` | `--button-background-color` | generated, one per themable property |
+| L3 component-property | `--<component>-<property>` | `--button-background-color` | generated, one per themable property |
 | L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Color enters at the top, in `palettes.dhall`, and reaches a component
@@ -20,14 +20,14 @@ and borders exist only as component tokens
 ([the color hierarchy](#foundations:color)).
 
 `<component>` is the component's name: its title in kebab case (a title
-`DatePicker` would become `date-picker`). `<key>` is the property slot: a
-CSS property name such as `background-color`; for a property of a
+`DatePicker` would become `date-picker`). `<property>` is the property slot:
+a CSS property name such as `background-color`; for a property of a
 pseudo-element it is prefixed with the pseudo-element's name without
-colons, so `rotate` on `::after` becomes `after-rotate`; for a part it is
-prefixed with the part's name. `<condition>` is a variant or a state, and
-`<property>` is the single CSS property that condition owns. Neither a
-variant nor a state appears in an L3 token name: one slot is reused, and a
-variant or state rule sets it to the condition's channel token.
+colons, so `rotate` on `::after` becomes `after-rotate`. `<condition>` is a
+variant or a state, and its `<property>` is the single CSS property that
+condition owns. Neither a variant nor a state appears in an L3 token name:
+one slot is reused, and a variant or state rule sets it to the condition's
+channel token.
 
 ## What exists at each level
 <!--raw-typst <tokens:matrix> -->

@@ -26,7 +26,7 @@ group as a whole.
   ("Token", "", [_AI token_], [A unit of text read or written by a language model; the measure of an AI agent's cost. Unrelated to design tokens.]),
   ("Token", "Level", "Primitive token (L1)", [A literal: a base, a step, a ratio or a hue. Hues come from the color configuration; the rest are hand-written.]),
   ("Token", "Level", "Semantic token (L2)", [A token that gives a primitive a meaning or makes it the default for a CSS property. The palette's colors are written from the color configuration; the rest are hand-written.]),
-  ("Token", "Level", "Component token (L3)", [A generated token named `--<component>-<key>`, holding the base value of one themable property of a component, part or pseudo-element. No variant or state appears in its name.]),
+  ("Token", "Level", "Component token (L3)", [A generated token named `--<component>-<property>`, holding the base value of one themable property of a component, part or pseudo-element. No variant or state appears in its name.]),
   ("Token", "Level", "Channel token (L4)", [A hand-written token named `--<condition>-<property>` in `channel.scss`: what one variant or state does to one CSS property. The one-channel-per-condition map is a default that a library user can remap or extend.]),
   ("Component", "", "Element component", [A component selected by element name.]),
   ("Component", "", "Class component", [A component selected by a single class.]),
@@ -69,7 +69,8 @@ group as a whole.
 )
 -->
 
-In token names, `<component>`, `<key>`, `<condition>` and `<property>` are
-placeholders. An L3 name holds a component and a property key; an L4 name
-holds a condition and a property. The words "variant" and "state" never
-appear in a component token name.
+In token names, `<component>`, `<condition>` and `<property>` are
+placeholders. An L3 name holds a component and a CSS property, with a
+pseudo-element's name before that property when needed; an L4 name holds a
+condition and a property. The words "variant" and "state" never appear in
+a component token name.

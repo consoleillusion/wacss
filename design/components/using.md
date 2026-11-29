@@ -65,7 +65,7 @@ state.
 ## Reading a component's tokens
 <!--raw-typst <using:tokens> -->
 Each reference below lists the component's themable properties. For each
-key `p` there is one token `--<name>-p`, holding the slot's base value.
+property `p` there is one token `--<name>-p`, holding the slot's base value.
 Variant and state rules set that slot from a shared L4 channel token,
 `--<variant>-<property>` or `--<state>-<property>`; there is no token named
 for a variant × state pair. These names are listed so the hierarchy can be

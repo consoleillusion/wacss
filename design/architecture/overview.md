@@ -34,7 +34,7 @@ A value passes through four levels. A primitive (L1) records a raw
 choice, such as a palette's accent color. A semantic token (L2) gives it a
 meaning, such as "the accent fill". A component token (L3) applies a
 meaning to one property of one component, in a slot named
-`--<component>-<key>`. A channel token (L4) is an alternative, orthogonal
+`--<component>-<property>`. A channel token (L4) is an alternative, orthogonal
 way to style that component: one variant or state and the single CSS
 property it owns, such as `--focus-outline`. The generated CSS reads the
 component's L3 slots; a variant or state rule sets a slot from its channel
