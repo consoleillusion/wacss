@@ -38,7 +38,7 @@ the figures that do not match ([SegmentedControl](#segmented-control)).
 The components are laid out with the `.grid` layout helper, in
 alphabetical order, each cell at least 20 rem wide. The grid page's
 centred measure is 144 rem, twice the demo's usual 72 rem, and the gap
-between cells is 4 rem rather than the helper's usual 1.5 rem. Both are
+between cells is 8 rem rather than the helper's usual 1.5 rem. Both are
 overrides in `src/demo/demo.scss`, so the shared helper keeps its default
 for the rest of the library. Each cell is one
 `figure`, labelled by the component's title for assistive technology and
