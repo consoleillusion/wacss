@@ -106,7 +106,7 @@
 - [x] The token graph sits on each component's page before its arguments; the graph's component Select navigates to the chosen component's page.
 - [x] The demo uses Astro's `ClientRouter` for smooth navigation; its page controls are bound again on `astro:page-load`.
 - [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
-- [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and an 8 rem gap between figures; the level and function filters are separate, content-sized controls.
+- [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
 
 ## Next
 
