@@ -10,7 +10,7 @@ removes default margins from headings, paragraphs and figures, aligns
 table headings to the start and cells to the top, removes the default
 frame of a fieldset, keeps `hidden` content hidden whatever display a component gives it,
 colors selected text with `--selection` and `--selection-ink` (the pop,
-with text its inverse), leaves a button that no component styles plain,
+with near-black or near-white text), leaves a button that no component styles plain,
 makes media
 block-level and no wider than its container, lets form controls inherit
 the document font, and sets the root's font family and line height. The

@@ -15,7 +15,7 @@ in  { title = "Page"
     , structuralProperties.static.min-block-size = "100vh"
     , arguments = P.commonAttributes
     , details =
-      [ "The page is the outermost component. Text outside any other component, such as headings and paragraphs, is the page's text, the inverse of its background; a component without a text color of its own takes the text of the component it is in."
+      [ "The page is the outermost component. Text outside any other component, such as headings and paragraphs, is the page's text, near-black or near-white whichever reads better on its background; a component without a text color of its own takes the text of the component it is in."
       ]
     , related = [ "Card", "NavBar" ]
     , usage =
