@@ -76,7 +76,7 @@
 - [x] Introduction: prototyping with AI agents (fewer _AI tokens_, accuracy, assurance of coverage), distinguished from _design tokens_
 - [x] No block capitals anywhere (Space, type and form); the book's fonts, labels and footer come from one file, `design/style.typ`, used by every page
 - [x] Book footer on every page: "wacss specification · <part> · <chapter>", lowercase, from `design/style.typ`
-- [x] Design Tokens Format (2025.10) export: `bun run export:tokens` writes `dist/dtcg/` (tokens, per palette-and-mode overrides, resolver)
+- [ ] Design Tokens Format (2025.10) export: resolve every token in each palette and mode with colorjs.io and write `dist/dtcg/` (tokens, per palette-and-mode overrides, resolver). The script was removed for now; it may be a feature later.
 - [x] Components part: full argument, state and property reference for Accordion, Button and Card
 - [x] LineChart, BarChart and PieChart components, drawn by LayerChart in the palette's chart colors (`--chart-1` to `--chart-6`); a button no component styles is plain
 - [x] Dark base and surface lightness 0.19 and 0.21, dark surface chroma 0.004; accent and pop chroma 0.005 lower; text selection in the pop
@@ -101,13 +101,14 @@
 - [x] SegmentedControl: one bordered control holding groups of Chips, one choice per group; arrow keys, Home and End choose within a group, and `segmentedchange` reports `{ name, value }`.
 - [x] The demo component grid is figures without cards; one SegmentedControl holds the level and function groups on the same line, each single-choice with All, combining with AND, and the pressed chip is filled with the accent.
 - [x] The book's Components part groups chapters under display, input and action, each with primitive, composite and block subsections, read from the vocabulary and the schemas.
-- [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1. The DTCG exporter resolves CSS `clamp()` too.
+- [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1.
 - [x] Intent colors keep fixed hues, mixed in oklch with `intent.mix` percent of the prima's complement; all tokens now sit in a `wacss.tokens` layer, so a plain `:root` override of a decor or intent color wins in every mode.
 
 ## Next
 
-- [x] Compute the book's colors with colorjs.io instead of a browser; `palette-swatches` and `export:tokens` resolve the same configuration and token values without Chromium
+- [x] Compute the book's colors with colorjs.io instead of a browser; `palette-swatches` resolves the same configuration and token values without Chromium
 
+- [ ] Bring back a Design Tokens Format export of the resolved tokens, if there is a use for it ([planned](#build:planned))
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
