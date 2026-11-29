@@ -1,9 +1,9 @@
 // Demo-site chrome only. Not part of the library stylesheet.
 .demo-main { padding-block: calc(var(--space-page) * 8); }
 .demo-wide { --center-measure: 144rem; }
-.demo-filters { --cluster-space: 12; }
+.demo-filters { --cluster-space: 12; --cluster-justify: center; }
 .demo-row { align-items: flex-start; }
-.demo-grid { --grid-min: 20rem; gap: calc(var(--space-page) * 32); }
+.demo-grid { --grid-min: 20rem; gap: calc(var(--space-page) * 64); }
 .demo-grid > figure[hidden] { display: none; }
 .demo-grid > figure {
   aspect-ratio: 16 / 10;
