@@ -108,6 +108,7 @@
 - [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
 - [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
 - [x] Demo sample data is stored as JSON in `src/demo/samples.json`, read by the grid and by `Sample`.
+- [x] Source comments use TypeDoc-style `/** ... */` blocks instead of `// Purpose:` prefixes.
 
 ## Next
 
