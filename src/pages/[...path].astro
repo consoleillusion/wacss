@@ -1,7 +1,6 @@
 ---
 // Every page of the demo site, rendered from src/site.ts.
 import Layout from "../demo/Layout.astro";
-import Design from "../demo/Design.astro";
 import ComponentGrid from "../demo/ComponentGrid.astro";
 import ComponentPage from "../demo/ComponentPage.astro";
 import { site, type Page } from "../site";
@@ -11,7 +10,7 @@ export function getStaticPaths() {
   return Object.entries(site.pages).map(([path, page]) => ({ params: { path: path.slice(1) }, props: { path, page } }));
 }
 
-const registry: Record<string, any> = { ComponentPage, Design, ComponentGrid };
+const registry: Record<string, any> = { ComponentPage, ComponentGrid };
 const { path, page } = Astro.props as { path: string; page: Page };
 ---
 <Layout title={page.title} path={path}>

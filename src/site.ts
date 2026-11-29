@@ -16,7 +16,7 @@ export const componentPath = (title: string) =>
 export const site: { title: string; description: string; nav: string[]; pages: Record<string, Page> } =
 { title: "wacss"
 , description: "A data-driven component library with one global, token-driven stylesheet."
-, nav: [ "/component", "/design" ]
+, nav: [ "/component" ]
 , pages:
   { "/component":
     { title: "Component"
@@ -29,10 +29,5 @@ export const site: { title: string; description: string; nav: string[]; pages: R
     , children:
       [ { component: "ComponentPage", data: { title } } ]
     }]))
-  , "/design":
-    { title: "Design"
-    , description: "Every component in each of its variants. Open one to explore its tokens."
-    , children: [ { component: "Design" } ]
-    }
   }
 };
