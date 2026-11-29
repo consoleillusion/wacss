@@ -74,6 +74,23 @@ export const samples: Record<string, Record<string, unknown>> =
 , Stat: { value: "80%", label: "correct" }
 , Toolbar: { label: "Question navigation" }
 , ModeToggle: {}
+, SegmentedControl:
+  { label: "Filter"
+  , groups:
+    [ { name: "level", label: "Level", options:
+      [ { label: "All", value: "all" }
+      , { label: "Primitive", value: "primitive" }
+      , { label: "Composite", value: "composite" }
+      ]
+      }
+    , { name: "function", label: "Function", options:
+      [ { label: "All", value: "all" }
+      , { label: "Input", value: "input" }
+      , { label: "Action", value: "action" }
+      ]
+      }
+    ]
+  }
 , Accordion:
   { items:
     [ { value: "one", title: "What is wacss?", content: "A design system whose CSS is derived from each component's schema." }
