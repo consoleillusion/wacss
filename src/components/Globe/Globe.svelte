@@ -3,7 +3,7 @@
   // drawn, and decoded once for every globe on the page.
   type Relief = { data: Uint8ClampedArray; width: number; height: number };
   const loadRelief = (): Promise<Relief | null> => {
-    // Purpose: fetch and decode relief.webp into its pixels
+    /** Fetch and decode relief.webp into its pixels. */
     const image = new Image();
     image.decoding = "async";
     image.fetchPriority = "high";
@@ -67,18 +67,18 @@
   let relief: Relief | null = $state(null);
 
   $effect(() => {
-    // Purpose: take the texture as soon as it is ready
+    /** Take the texture as soon as it is ready. */
     reliefReady?.then((r) => { relief = r; });
   });
 
   const cartesian = ([lon, lat]: [number, number]) => {
-    // Purpose: a longitude and latitude, in degrees, as a point on the unit sphere
+    /** A longitude and latitude, in degrees, as a point on the unit sphere. */
     const l = (lon * Math.PI) / 180, p = (lat * Math.PI) / 180;
     return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
   };
 
   $effect(() => {
-    // Purpose: draw the texture for the globe's present turn
+    /** Draw the texture for the globe's present turn. */
     if (!canvas || !relief) return;
     const rotate = geoRotation([lambda, phi, -tilt]);
     // Where the rotation takes each axis of the world; the view of a pixel is turned back by
@@ -112,12 +112,12 @@
     context.putImageData(out, 0, 0);
   });
 
+  /** Keep the lean toward or away from the viewer within sixty degrees. */
   const clampPhi = (value: number) =>
-    // Purpose: keep the lean toward or away from the viewer within sixty degrees
     Math.max(-60, Math.min(60, value));
 
+  /** Whether the reader prefers reduced motion. */
   const reduced = () =>
-    // Purpose: whether the reader prefers reduced motion
     typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Its timing is CSS, read from its computed style: one full turn takes its animation-duration,
@@ -130,7 +130,7 @@
   let turnMs = 25000;
 
   const bezier = (x1: number, y1: number, x2: number, y2: number) => (x: number) => {
-    // Purpose: a CSS cubic-bezier timing function, as the progress it gives at time x
+    /** A CSS cubic-bezier timing function, as the progress it gives at time x. */
     const at = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
     let lo = 0, hi = 1, t = x;
     for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (at(x1, x2, t) < x) lo = t; else hi = t; }
@@ -141,10 +141,10 @@
     "ease-out": [0, 0, 0.58, 1], "ease-in-out": [0.42, 0, 0.58, 1],
   };
   const readTiming = (el: Element) => {
-    // Purpose: take the element's turn time, transition duration and timing function
+    /** Take the element's turn time, transition duration and timing function. */
     const style = getComputedStyle(el);
     const ms = (value: string) => {
-      // Purpose: a CSS time, the first of a list, in milliseconds
+      /** A CSS time, the first of a list, in milliseconds. */
       const v = value.split(",")[0]!.trim();
       return v.endsWith("ms") ? parseFloat(v) : parseFloat(v) * 1000;
     };
@@ -162,7 +162,7 @@
   let pointer = { x: 0, y: 0, t: 0 };
 
   const tick = (now: number) => {
-    // Purpose: advance the turn by the time since the last frame, then ask for the next frame
+    /** Advance the turn by the time since the last frame, then ask for the next frame. */
     const dt = last ? Math.min(now - last, 64) : 16;
     last = now;
     if (!dragging) {
@@ -179,14 +179,16 @@
   };
 
   const run = () => {
-    // Purpose: start the frame loop if it is not already running
+    /** Start the frame loop if it is not already running. */
     if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
   };
 
   let svg: SVGSVGElement | undefined = $state();
   const sync = () => {
-    // Purpose: turn while the element's computed animation-play-state is running, as the hover
-    // state sets it; read its timing at the same moment
+    /**
+     * Turn while the element's computed animation-play-state is running, as the hover
+     * state sets it; read its timing at the same moment.
+     */
     if (!svg) return;
     readTiming(svg);
     hovering = getComputedStyle(svg).animationPlayState.split(",")[0]!.trim() === "running";
@@ -205,7 +207,7 @@
   const leave = () => requestAnimationFrame(sync);
 
   const down = (e: PointerEvent) => {
-    // Purpose: take hold of the globe
+    /** Take hold of the globe. */
     dragging = true;
     velocity = 0;
     pointer = { x: e.clientX, y: e.clientY, t: e.timeStamp };
@@ -214,7 +216,7 @@
   };
 
   const move = (e: PointerEvent) => {
-    // Purpose: turn the globe with the pointer: a full width of drag turns it half a turn
+    /** Turn the globe with the pointer: a full width of drag turns it half a turn. */
     if (!dragging) return;
     const el = e.currentTarget as Element;
     const scale = 180 / el.getBoundingClientRect().width;
@@ -228,14 +230,14 @@
   };
 
   const up = (e: PointerEvent) => {
-    // Purpose: let go; the globe carries on with the speed it was given
+    /** Let go; the globe carries on with the speed it was given. */
     dragging = false;
     (e.currentTarget as Element).releasePointerCapture?.(e.pointerId);
     run();
   };
 
   const key = (e: KeyboardEvent) => {
-    // Purpose: turn the globe ten degrees with an arrow key
+    /** Turn the globe ten degrees with an arrow key. */
     const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (!step) return;
     e.preventDefault();

@@ -20,7 +20,7 @@
   const classes = $derived(["chip", className].filter(Boolean).join(" "));
 
   function toggle() {
-    // Purpose: press or release the chip, and report it
+    /** Press or release the chip, and report it. */
     pressed = !pressed;
     onchange?.(pressed);
   }

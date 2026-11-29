@@ -54,15 +54,15 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
         const root = document.documentElement;
         const button = document.getElementById("mode")!;
         const palette = document.getElementById("palette") as HTMLSelectElement;
+        /** The mode currently in effect, explicit or from the system. */
         const isLight = () =>
-          // Purpose: the mode currently in effect, explicit or from the system
           root.dataset.mode ? root.dataset.mode === "light" : matchMedia("(prefers-color-scheme: light)").matches;
         const remember = (key: string, value: string) => {
-          // Purpose: store a choice for the next visit, where the browser allows storage
+          /** Store a choice for the next visit, where the browser allows storage. */
           try { localStorage.setItem(key, value); } catch {}
         };
         const show = () => {
-          // Purpose: render the toggle's state as an icon and a label
+          /** Render the toggle's state as an icon and a label. */
           button.textContent = isLight() ? "☀ Light mode on" : "☾ Dark mode on";
         };
         button.addEventListener("click", () => {
@@ -86,7 +86,7 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
           { disabled: ["aria-disabled", "true"], buffering: ["aria-busy", "true"], open: ["aria-expanded", "true"], current: ["aria-current", "page"] };
         const applied = new Map<HTMLElement, { properties: string[]; attributes: [string, string | null][] }>();
         const clear = (el: HTMLElement) => {
-          // Purpose: undo whatever the selector applied to an element
+          /** Undo whatever the selector applied to an element. */
           const was = applied.get(el);
           if (!was) return;
           for (const p of was.properties) el.style.removeProperty(p);
@@ -95,7 +95,7 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
           applied.delete(el);
         };
         const apply = (row: HTMLElement, state: string) => {
-          // Purpose: show every variant in a row in one state
+          /** Show every variant in a row in one state. */
           const info = infos[row.dataset.demoComponent!]!;
           const selector = info.element ? info.element.join(", ") : `.${info.name}`;
           // Only the live instances beside the selector, never the selector itself.

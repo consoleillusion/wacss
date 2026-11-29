@@ -22,7 +22,7 @@
   let edits = $state<Record<string, string>>({});
 
   const walk = (start: string[], next: (n: string) => string[]) => {
-    // Purpose: every token reachable from the start tokens by following next()
+    /** Every token reachable from the start tokens by following next(). */
     const seen = new Set<string>();
     const stack = [...start];
     while (stack.length) {
@@ -35,7 +35,7 @@
   };
 
   const scope = $derived.by(() => {
-    // Purpose: the component's own L3 tokens, the L4 channels it uses, and everything they reference
+    /** The component's own L3 tokens, the L4 channels it uses, and everything they reference. */
     const info = data.components[title]!;
     const own = data.tokens.filter((t) => t.level === 3 && t.group === info.name).map((t) => t.name);
     const channels = [
@@ -57,9 +57,11 @@
     const down = walk([...affectedBy].flatMap((n) => dependents.get(n) ?? []), (n) => dependents.get(n) ?? []);
     return new Set([...up, ...down].filter((n) => n !== picked && !affects.has(n) && !affectedBy.has(n)));
   });
+  /**
+   * How a token relates to the picked one: "picked", "affects", "affected-by", "indirect",
+   * "unrelated", or none when nothing is picked.
+   */
   const relation = (name: string) =>
-    // Purpose: how a token relates to the picked one: "picked", "affects", "affected-by", "indirect",
-    // "unrelated", or none when nothing is picked
     !picked ? undefined
     : name === picked ? "picked"
     : affects.has(name) ? "affects"
@@ -67,8 +69,8 @@
     : indirect.has(name) ? "indirect"
     : "unrelated";
 
+  /** A token's current value, edited or generated. */
   const valueOf = (name: string) =>
-    // Purpose: a token's current value, edited or generated
     edits[name] ?? byName.get(name)!.value;
 
   let nodes = $state.raw<Node[]>([]);
@@ -76,11 +78,13 @@
   const WIDTH = 340, HEIGHT = 46, GAP = 14, PER_ROW = 8, LAYER_GAP = 90;
 
   const layers = $derived.by(() => {
-    // Purpose: group the tokens into layers, each token one layer below the deepest token it references,
-    // and order each layer by the mean position of the tokens it references, to keep lines short
+    /**
+     * Group the tokens into layers, each token one layer below the deepest token it references,
+     * and order each layer by the mean position of the tokens it references, to keep lines short.
+     */
     const depth = new Map<string, number>();
     const depthOf = (n: string): number => {
-      // Purpose: the token's layer: 0 for a token that references nothing in view
+      /** The token's layer: 0 for a token that references nothing in view. */
       if (!depth.has(n)) {
         const refs = byName.get(n)!.refs.filter((r) => scope.has(r));
         depth.set(n, refs.length ? 1 + Math.max(...refs.map(depthOf)) : 0);
@@ -92,7 +96,7 @@
     const index = new Map<string, number>();
     for (const layer of result) {
       const weight = (n: string) => {
-        // Purpose: the mean position of the referenced tokens in earlier layers
+        /** The mean position of the referenced tokens in earlier layers. */
         const ps = byName.get(n)!.refs.map((r) => index.get(r)).filter((p): p is number => p !== undefined);
         return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : 0;
       };
@@ -103,7 +107,7 @@
   });
 
   const positions = $derived.by(() => {
-    // Purpose: place each layer below the previous one, wrapping long layers into centred rows
+    /** Place each layer below the previous one, wrapping long layers into centred rows. */
     const at = new Map<string, { x: number; y: number }>();
     let y = 0;
     for (const layer of layers) {
@@ -133,7 +137,7 @@
     // One edge per reference, from the referenced token to the token that refers to it. While a token
     // is picked, edges on its downstream path take the accent and edges on its upstream path the pop.
     const edgeClass = (from: string, to: string) => {
-      // Purpose: the highlight class of one edge, given the picked token's relations
+      /** The highlight class of one edge, given the picked token's relations. */
       const [a, b] = [relation(from), relation(to)];
       if (!picked) return "";
       if ((a === "picked" || a === "affects") && b === "affects") return "affects";
@@ -150,20 +154,20 @@
   });
 
   const edit = (name: string, value: string) => {
-    // Purpose: set a token on <html> so the change applies everywhere at once
+    /** Set a token on <html> so the change applies everywhere at once. */
     edits = { ...edits, [name]: value };
     document.documentElement.style.setProperty(name, value);
   };
 
   const reset = () => {
-    // Purpose: drop every edit and return to the generated values
+    /** Drop every edit and return to the generated values. */
     for (const name of Object.keys(edits)) document.documentElement.style.removeProperty(name);
     edits = {};
   };
 
   let copied = $state("");
   const copy = async (names: Iterable<string>, label: string) => {
-    // Purpose: copy tokens, with any edits, as a :root block
+    /** Copy tokens, with any edits, as a :root block. */
     const sorted = [...names].map((n) => byName.get(n)!).sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
     await navigator.clipboard.writeText(`:root {\n${sorted.map((t) => `  ${t.name}: ${valueOf(t.name)};`).join("\n")}\n}\n`);
     copied = label;

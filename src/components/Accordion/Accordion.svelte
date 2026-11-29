@@ -34,22 +34,22 @@
   } = $props();
 
   const initial = (): any => {
-    // Purpose: normalise the open value(s) to the shape bits-ui expects for this type
+    /** Normalise the open value(s) to the shape bits-ui expects for this type. */
     if (type === "multiple") return Array.isArray(value) ? value : value ? [value] : [];
     return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
   };
   let open = $state(initial());
 
+  /** Whether an item is open, so its body can be taken out of reach while closed. */
   const isOpen = (item: Item) =>
-    // Purpose: whether an item is open, so its body can be taken out of reach while closed
     Array.isArray(open) ? open.includes(item.value) : open === item.value;
   const childOf = (content: Item["content"]) => {
-    // Purpose: the component a body names, or undefined when the body is text
+    /** The component a body names, or undefined when the body is text. */
     if (!content || typeof content === "string") return undefined;
     return modules[`../${content.component}/${content.component}.svelte`]?.default;
   };
+  /** The snippet given for an item's body, if any (an Astro named slot). */
   const body = (item: Item) =>
-    // Purpose: the snippet given for an item's body, if any (an Astro named slot)
     slots[item.value] as Snippet | undefined;
 </script>
 

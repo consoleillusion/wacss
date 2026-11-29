@@ -8,7 +8,7 @@ type Declarations = Record<string, string>;
 type Channels = Record<string, Record<string, string>>; // condition → property → token name
 
 /** The styling part of one target: the component itself, one of its pseudo-elements, or one of
- * its parts, the descendant elements it styles. */
+  * its parts, the descendant elements it styles. */
 type Target =
 { pseudo: string                                  // "" or e.g. "::after"
 , on: string                                      // "" or a selector the element must match to draw the pseudo-element
@@ -57,27 +57,29 @@ export type Token =
 // The vocabulary's rules
 // ---------------------------------------------------------------------------
 
+/** The default variant: the vocabulary's first. */
 const defaultVariant = (vocabulary: Vocabulary) =>
-  // Purpose: the default variant: the vocabulary's first
   vocabulary.variants[0]!.name;
 
 export const stateSelector = (vocabulary: Vocabulary, state: string) => {
-  // Purpose: a state's selector; a pointer state applies only to the interactive elements, so
-  // nothing that cannot be used ever looks as if it could
+  /**
+   * A state's selector; a pointer state applies only to the interactive elements, so
+   * nothing that cannot be used ever looks as if it could.
+   */
   const s = vocabulary.states.find((x) => x.name === state)!;
   return s.pointer ? `:is(${vocabulary.interactive})${s.selector}` : s.selector;
 };
 
+/** Whether a property is one of the colors derived from the component's background. */
 const isColor = (vocabulary: Vocabulary, property: string) =>
-  // Purpose: whether a property is one of the colors derived from the component's background
   vocabulary.colorProperties.includes(property);
 
 // ---------------------------------------------------------------------------
 // Names and channels
 // ---------------------------------------------------------------------------
 
+/** List the component, each of its pseudo-elements and each of its parts as styling targets. */
 const targetsOf = (meta: Schema): Target[] =>
-  // Purpose: list the component, each of its pseudo-elements and each of its parts as styling targets
   [ { pseudo: "", on: "", part: "", selector: "", themeableProperties: meta.themeableProperties, structuralProperties: meta.structuralProperties ?? {} }
   , ...R.toPairs(meta.pseudoElements ?? {}).map(([pseudo, t]) =>
       ({ pseudo, on: t.on ?? "", part: "", selector: "", themeableProperties: t.themeableProperties ?? [], structuralProperties: t.structuralProperties ?? {} }))
@@ -85,17 +87,19 @@ const targetsOf = (meta: Schema): Target[] =>
       ({ pseudo: "", on: "", part, selector: t.selector, themeableProperties: t.themeableProperties ?? [], structuralProperties: t.structuralProperties ?? {} }))
   ];
 
+/**
+ * The CSS property a token names. A pseudo-element's property is prefixed with the
+ * pseudo-element's name without colons, so rotate on ::after becomes after-rotate. A part
+ * named text adds no "text-" prefix: text is the CSS `color` property, not a property itself.
+ */
 const propertyOf = (target: Target, property: string) =>
-  // Purpose: the CSS property a token names. A pseudo-element's property is prefixed with the
-  // pseudo-element's name without colons, so rotate on ::after becomes after-rotate. A part
-  // named text adds no "text-" prefix: text is the CSS `color` property, not a property itself.
   target.pseudo ? `${target.pseudo.replace(/^:+/, "")}-${property}`
   : target.part === "text" ? property
   : target.part ? `${target.part}-${property}`
   : property;
 
+/** Read the L4 channel tokens as condition → property → token name. */
 const channelMap = (decls: Declarations): Channels =>
-  // Purpose: read the L4 channel tokens as condition → property → token name
   Object.keys(decls)
     .map((name) => [name, name.match(/^--([^-]+)-(.+)$/)] as const)
     .filter(([, m]) => m !== null)
@@ -109,13 +113,15 @@ const channelMap = (decls: Declarations): Channels =>
 // Values
 // ---------------------------------------------------------------------------
 
+/** Every custom property a value references through var(). */
 export const refsOf = (value: string): string[] =>
-  // Purpose: every custom property a value references through var()
   R.uniq([...value.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]!));
 
 const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: Target, p: string, l2: Declarations, channels: Channels): string => {
-  // Purpose: the L3 value of a themable property. A color comes from the component's own
-  // background; everything else from the schema's value or the L2 property default.
+  /**
+   * The L3 value of a themable property. A color comes from the component's own
+   * background; everything else from the schema's value or the L2 property default.
+   */
   const own = meta.values?.[propertyOf(t, p)];
   if (own) return own;
   // The default variant's channels are the base value of any property that owns one.
@@ -141,9 +147,9 @@ const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: T
 // ---------------------------------------------------------------------------
 
 const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels: Channels) => {
-  // Purpose: fail when a generated token or rule would have nothing to refer to
+  /** Fail when a generated token or rule would have nothing to refer to. */
   const fail = (msg: string) => {
-    // Purpose: stop the build with a message naming the component
+    /** Stop the build with a message naming the component. */
     throw new Error(`${meta.title}: ${msg}`);
   };
   if (!meta.variants.includes(defaultVariant(vocabulary))) fail(`variants must include ${defaultVariant(vocabulary)}`);
@@ -165,24 +171,26 @@ const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels:
 // Generation
 // ---------------------------------------------------------------------------
 
+/** Render one CSS rule, or nothing when it has no declarations. */
 const rule = (selector: string, decls: Declarations) =>
-  // Purpose: render one CSS rule, or nothing when it has no declarations
   R.isEmpty(decls) ? "" : `${selector} {\n${R.toPairs(decls).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}\n`;
 
 export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: Declarations, vocabulary: Vocabulary) => {
-  // Purpose: produce one component's L3 tokens, its channel usage, and the CSS that consumes them
+  /** Produce one component's L3 tokens, its channel usage, and the CSS that consumes them. */
   check(meta, l2, vocabulary, channelMap(channelDecls));
   const channels = channelMap(channelDecls);
   const c = meta.name;
   const base = meta.element ? `:where(${meta.element.join(", ")})` : `.${c}`;
+  /** The selector of one variant; the default variant has no class. */
   const variantSelector = (v: string) =>
-    // Purpose: the selector of one variant; the default variant has no class
     v === defaultVariant(vocabulary) ? base : meta.element ? `${base}:where(.${v})` : `${base}.${v}`;
   const tokens: Token[] = [];
   const named = new Set<string>();
   const add = (name: string, value: string) => {
-    // Purpose: record one L3 token per component and property. Every target that themes a
-    // property shares its slot, so a part never gets a second, part-named token.
+    /**
+     * Record one L3 token per component and property. Every target that themes a
+     * property shares its slot, so a part never gets a second, part-named token.
+     */
     if (named.has(name)) return;
     named.add(name);
     tokens.push({ name, level: 3, value, group: c, refs: refsOf(value) });
@@ -228,10 +236,10 @@ export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: 
   return { tokens, css, layer: meta.element ? "wacss.elements" : "wacss.components", channels: used };
 };
 
+/** Describe hand-authored declarations (L1, L2, L4 channels) as tokens. */
 export const tokensFromDeclarations = (decls: Declarations, level: 1 | 2 | 4, group: string): Token[] =>
-  // Purpose: describe hand-authored declarations (L1, L2, L4 channels) as tokens
   R.toPairs(decls).map(([name, value]) => ({ name, level, value, group, refs: refsOf(value) }));
 
+/** Render tokens as one :root block. */
 export const toRootBlock = (tokens: Token[]) =>
-  // Purpose: render tokens as one :root block
   `:root {\n${tokens.map((t) => `  ${t.name}: ${t.value};`).join("\n")}\n}\n`;

@@ -9,8 +9,8 @@ export type Page = { title: string; description: string; children: Child[] };
 const components = Object.keys(data.components).sort();
 
 /** A component's path: /component/ and its name in kebab case. */
+/** The URL of a component's own page. */
 export const componentPath = (title: string) =>
-  // Purpose: the URL of a component's own page
   `/component/${title.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
 
 export const site: { title: string; description: string; nav: string[]; pages: Record<string, Page> } =

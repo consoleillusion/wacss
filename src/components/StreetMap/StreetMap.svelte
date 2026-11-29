@@ -20,7 +20,7 @@
   const href = $derived(`https://www.openstreetmap.org/#map=${zoom}/${lat}/${long}`);
 
   $effect(() => {
-    // Purpose: draw the map, and draw it again when its centre, zoom or markers change
+    /** Draw the map, and draw it again when its centre, zoom or markers change. */
     const centre: [number, number] = [lat, long];
     const level = zoom;
     const places = markers;

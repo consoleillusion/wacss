@@ -23,7 +23,7 @@
   const current = (group: Group) => group.value ?? group.options[0]?.value ?? "";
 
   function select(group: Group, option: Option, report = true) {
-    // Purpose: keep one choice in the group, then report it as a prop and an event
+    /** Keep one choice in the group, then report it as a prop and an event. */
     groups = groups.map((g) => (g.name === group.name ? { ...g, value: option.value } : g));
     if (!report) return;
     const detail = { name: group.name, value: option.value };
@@ -32,7 +32,7 @@
   }
 
   function keydown(event: KeyboardEvent, group: Group) {
-    // Purpose: move and choose within a group with the arrow keys, Home and End
+    /** Move and choose within a group with the arrow keys, Home and End. */
     const buttons = [...(event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>("button")];
     const at = buttons.indexOf(event.target as HTMLButtonElement);
     const to =

@@ -5,7 +5,7 @@
 // The colors that change with the mode: the palette's four and the four intent colors.
 $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
 
-// Purpose: make one mode's colors, and what else depends on the mode, the ones in use
+// Make one mode's colors, and what else depends on the mode, the ones in use
 @mixin mode($mode) {
   @each $name in $mode-colors {
     --color-#{$name}: var(--color-#{$name}-#{$mode});

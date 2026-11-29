@@ -15,22 +15,22 @@ const { title } = Astro.props as { title: string };
 const vocabulary = data.vocabulary as { variants: { name: string; meaning: string }[] };
 const s = (data.components as Record<string, any>)[title];
 const list = (key: string): any[] => s[key] ?? [];
+/** Join items as a sentence does: a, b and c. */
 const words = (items: string[]) =>
-  // Purpose: join items as a sentence does: a, b and c
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
+/** Whether an argument takes another component as data, { component, data }. */
 const isChild = (a: any) =>
-  // Purpose: whether an argument takes another component as data, { component, data }
   a && typeof a === "object" && "component" in (a.properties ?? {});
 const typeCell = (a: any, required: boolean) => {
-  // Purpose: an argument's type, its choices or its shape, then its default and whether it is required
+  /** An argument's type, its choices or its shape, then its default and whether it is required. */
   let t = a.enum ? a.enum.join(" · ") : isChild(a) && a.type === "object" ? "{ component, data }"
     : Array.isArray(a.type) ? a.type.join(" or ") : a.type ?? "any";
   if (a.default !== undefined) t += `; ${a.default}`;
   return required ? `${t}; required` : t;
 };
+/** An argument's description, noting where it takes another component as data. */
 const meaning = (a: any) =>
-  // Purpose: an argument's description, noting where it takes another component as data
   `${a.description ?? ""}${isChild(a) || isChild(a.items) ? " Another component, given as data." : ""}`;
 
 const required = new Set<string>(s.required ?? []);

@@ -28,8 +28,10 @@ const oklchOf = (color: Color): Oklch => {
 };
 
 const hexOf = (color: Color) => {
-  // Purpose: the sRGB bytes a browser draws for a color. Chrome clips out-of-gamut
-  // channels; it does not perceptually remap them.
+  /**
+   * The sRGB bytes a browser draws for a color. Chrome clips out-of-gamut
+   * channels; it does not perceptually remap them.
+   */
   const rgb = color.to("srgb").coords
     .map((x) => Math.max(0, Math.min(1, x)))
     .map((x) => Math.round(x * 255));
@@ -42,8 +44,10 @@ const cssOf = (color: Color) => {
 };
 
 const evaluate = (expression: string, l: number) => {
-  // Purpose: evaluate an arithmetic expression from a derived-color template, with `l`
-  // standing for the background's oklch lightness.
+  /**
+   * Evaluate an arithmetic expression from a derived-color template, with `l`
+   * standing for the background's oklch lightness.
+   */
   const arithmetic = expression.replace(/^calc\((.*)\)$/, "$1").replace(/\bl\b/g, String(l));
   if (!/^[\d\s+\-*/().eE]+$/.test(arithmetic)) throw new Error(`unsupported derived color: ${expression}`);
   return Function(`"use strict"; return (${arithmetic});`)() as number;
@@ -52,7 +56,7 @@ const evaluate = (expression: string, l: number) => {
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
 const splitArgs = (text: string) => {
-  // Purpose: split a CSS function's arguments on the commas outside nested parentheses
+  /** Split a CSS function's arguments on the commas outside nested parentheses. */
   const args: string[] = [];
   let depth = 0;
   let start = 0;
@@ -69,15 +73,17 @@ const splitArgs = (text: string) => {
 };
 
 const composite = (foreground: Color, background: Color, alpha: number) => {
-  // Purpose: the opaque color a browser draws when a translucent text color sits on a fill.
+  /** The opaque color a browser draws when a translucent text color sits on a fill. */
   const f = foreground.to("srgb").coords;
   const b = background.to("srgb").coords;
   return new Color("srgb", [0, 1, 2].map((i) => alpha * f[i]! + (1 - alpha) * b[i]!));
 };
 
 const derive = (template: string, background: Color): Color => {
-  // Purpose: apply a derived-color template from vocabulary.dhall to one background. Text is
-  // near-white or near-black at its own opacity, composited onto the fill; borders are opaque.
+  /**
+   * Apply a derived-color template from vocabulary.dhall to one background. Text is
+   * near-white or near-black at its own opacity, composited onto the fill; borders are opaque.
+   */
   const text = template.match(/^oklch\(from \{background\} (.+) 0 0 \/\s*([\d.]+)\)$/);
   if (text) {
     const args = text[1]!;
@@ -106,8 +112,10 @@ const main = async () => {
       for (const decor of DECOR)
         direct[`color-${decor.name}`] = colorOf({ l: decor[mode].lightness, c: decor[mode].chroma, h: palette.hue + decor.turn });
       for (const intent of INTENT.colors) {
-        // Purpose: mirror semantic.scss's intent color: its fixed hue with a small share of the
-        // prima's complement, mixed in oklch so lightness and chroma stay where they were set.
+        /**
+         * Mirror semantic.scss's intent color: its fixed hue with a small share of the
+         * prima's complement, mixed in oklch so lightness and chroma stay where they were set.
+         */
         const tone = { l: INTENT[mode].lightness, c: INTENT[mode].chroma };
         const base = colorOf({ ...tone, h: intent.hue });
         const complement = colorOf({ ...tone, h: (palette.hue + 180) % 360 });

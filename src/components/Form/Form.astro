@@ -57,12 +57,12 @@ const {
 };
 
 const required = new Set(schema.required ?? []);
+/** A property's main JSON type, ignoring "null" in a list of types. */
 const typeOf = (p: Property) =>
-  // Purpose: a property's main JSON type, ignoring "null" in a list of types
   (Array.isArray(p.type) ? p.type.find((t) => t !== "null") : p.type) ?? (p.enum ? "string" : undefined);
 
 const field = (key: string, p: Property) => {
-  // Purpose: the component and data that render one property as a field, or undefined if none fits
+  /** The component and data that render one property as a field, or undefined if none fits. */
   const common = {
     name: key,
     id: `field-${key}`,

@@ -17,20 +17,22 @@
   let bar: HTMLElement;
   const classes = $derived(["toolbar", className].filter(Boolean).join(" "));
 
+  /** The toolbar's own enabled controls, in order. */
   const controls = () =>
-    // Purpose: the toolbar's own enabled controls, in order
     [...bar.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea")].filter(
       (c) => !(c as HTMLButtonElement).disabled && c.closest(".toolbar") === bar,
     );
 
   function rove(current: HTMLElement) {
-    // Purpose: make one control the toolbar's place in the tab order
+    /** Make one control the toolbar's place in the tab order. */
     for (const c of controls()) c.tabIndex = c === current ? 0 : -1;
   }
 
   function onkeydown(event: KeyboardEvent) {
-    // Purpose: move focus between the controls with the arrow keys, Home and End, except inside a
-    // control that uses those keys itself
+    /**
+     * Move focus between the controls with the arrow keys, Home and End, except inside a
+     * control that uses those keys itself.
+     */
     const target = event.target as HTMLElement;
     if (target.closest("input, select, textarea")) return;
     const list = controls();
@@ -48,7 +50,7 @@
   }
 
   onMount(() => {
-    // Purpose: start with the first control in the tab order
+    /** Start with the first control in the tab order. */
     const first = controls()[0];
     if (first) rove(first);
   });

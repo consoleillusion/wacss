@@ -6,7 +6,7 @@ const modules = import.meta.glob<{ default: any }>(["../*/*.svelte", "../*/*.ast
 type Child = { component?: string; data?: Record<string, unknown> };
 
 async function load(child: Child | undefined) {
-  // Purpose: the component a child names, with its data, or undefined
+  /** The component a child names, with its data, or undefined. */
   const name = child?.component;
   if (typeof name !== "string" || !/^[A-Z][A-Za-z0-9]*$/.test(name)) return undefined;
   const loader = modules[`../${name}/${name}.svelte`] ?? modules[`../${name}/${name}.astro`];

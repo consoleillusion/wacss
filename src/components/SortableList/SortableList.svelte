@@ -27,13 +27,15 @@
   // it began, and the place it would drop into now.
   let drag: { from: number; startY: number; tops: number[]; heights: number[]; step: number; to: number } | null = null;
 
+  /** The list's items as elements, in their present order. */
   const rows = () =>
-    // Purpose: the list's items as elements, in their present order
     [...list.children] as HTMLElement[];
 
   async function reorder(from: number, to: number) {
-    // Purpose: move the item at one position to another, then let every item glide from where it
-    // was drawn to its new place, over its own transition tokens
+    /**
+     * Move the item at one position to another, then let every item glide from where it
+     * was drawn to its new place, over its own transition tokens.
+     */
     if (disabled || to < 0 || to >= items.length || from === to) return;
     const before = new Map(rows().map((row) => [row.dataset.id, row.getBoundingClientRect().top]));
     for (const row of rows()) {
@@ -60,14 +62,14 @@
   }
 
   async function moveAndFocus(from: number, to: number) {
-    // Purpose: move an item by keyboard or button and keep focus on it
+    /** Move an item by keyboard or button and keep focus on it. */
     const id = items[from]?.id;
     await reorder(from, to);
     list.querySelector<HTMLElement>(`li[data-id="${CSS.escape(id ?? "")}"]`)?.focus();
   }
 
   function grab(event: PointerEvent, from: number) {
-    // Purpose: start dragging an item, unless the pointer is on one of its buttons
+    /** Start dragging an item, unless the pointer is on one of its buttons. */
     if (disabled || event.button !== 0 || (event.target as HTMLElement).closest("button")) return;
     event.preventDefault();
     const boxes = rows().map((row) => row.getBoundingClientRect());
@@ -82,7 +84,7 @@
   }
 
   function follow(event: PointerEvent) {
-    // Purpose: keep the dragged item under the pointer, and glide the items it has passed aside
+    /** Keep the dragged item under the pointer, and glide the items it has passed aside. */
     if (!drag) return;
     const dy = event.clientY - drag.startY;
     const middle = drag.tops[drag.from]! + drag.heights[drag.from]! / 2 + dy;
@@ -97,7 +99,7 @@
   }
 
   async function drop() {
-    // Purpose: let go of the dragged item: it settles into the place it was dropped
+    /** Let go of the dragged item: it settles into the place it was dropped. */
     window.removeEventListener("pointermove", follow);
     window.removeEventListener("pointerup", drop);
     window.removeEventListener("pointercancel", drop);
@@ -115,7 +117,7 @@
   }
 
   function onkey(event: KeyboardEvent, k: number) {
-    // Purpose: Alt with the up or down arrow moves the focused item
+    /** Alt with the up or down arrow moves the focused item. */
     if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
     event.preventDefault();
     moveAndFocus(k, event.key === "ArrowUp" ? k - 1 : k + 1);

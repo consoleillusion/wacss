@@ -19,8 +19,8 @@
     class?: string;
     [key: string]: unknown;
   } = $props();
+  /** The address of page n, from the href pattern. */
   const to = (n: number) =>
-    // Purpose: the address of page n, from the href pattern
     href.replace("{page}", String(n));
   const classes = $derived(["pagination", className].filter(Boolean).join(" "));
 </script>

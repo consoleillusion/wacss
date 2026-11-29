@@ -25,11 +25,11 @@
     [key: string]: unknown;
   } = $props();
 
+  /** An option's value, whether given as a string or a record. */
   const valueOf = (o: Option) =>
-    // Purpose: an option's value, whether given as a string or a record
     typeof o === "string" ? o : o.value;
+  /** An option's visible text: its label, else its value. */
   const labelOf = (o: Option) =>
-    // Purpose: an option's visible text: its label, else its value
     typeof o === "string" ? o : o.label ?? o.value;
 </script>
 

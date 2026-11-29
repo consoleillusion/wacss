@@ -19,22 +19,24 @@
   let ready = $state(false);
   const classes = $derived(["tertiary", "mode-toggle", className].filter(Boolean).join(" "));
 
+  /** The mode in effect: the one chosen, else the system's. */
   const isLight = () =>
-    // Purpose: the mode in effect: the one chosen, else the system's
     document.documentElement.dataset.mode
       ? document.documentElement.dataset.mode === "light"
       : matchMedia("(prefers-color-scheme: light)").matches;
 
   function toggle() {
-    // Purpose: switch to the other mode and remember it
+    /** Switch to the other mode and remember it. */
     light = !light;
     document.documentElement.dataset.mode = light ? "light" : "dark";
     try { localStorage.setItem(storageKey, document.documentElement.dataset.mode); } catch {}
   }
 
   onMount(() => {
-    // Purpose: show the mode in effect once the page can be read, and follow it if anything else
-    // changes it, such as another toggle or the system setting
+    /**
+     * Show the mode in effect once the page can be read, and follow it if anything else
+     * changes it, such as another toggle or the system setting.
+     */
     const follow = () => (light = isLight());
     follow();
     ready = true;

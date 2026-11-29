@@ -6,7 +6,7 @@ import ComponentPage from "../demo/ComponentPage.astro";
 import { site, type Page } from "../site";
 
 export function getStaticPaths() {
-  // Purpose: one route per page in the site data
+  /** One route per page in the site data. */
   return Object.entries(site.pages).map(([path, page]) => ({ params: { path: path.slice(1) }, props: { path, page } }));
 }
 

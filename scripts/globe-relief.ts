@@ -18,7 +18,7 @@ const { data: src, info } = await sharp(source).removeAlpha().raw().toBuffer({ r
 const S = info.width;
 
 const sample = (lon: number, lat: number) => {
-  // Purpose: the average color of the Mercator source around a longitude and latitude
+  /** The average color of the Mercator source around a longitude and latitude. */
   const phi = (Math.max(-85.05, Math.min(85.05, lat)) * Math.PI) / 180;
   const cx = Math.floor(((lon + 180) / 360) * S);
   const cy = Math.floor(((1 - Math.log(Math.tan(Math.PI / 4 + phi / 2)) / Math.PI) / 2) * S);
