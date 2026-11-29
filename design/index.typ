@@ -3,8 +3,8 @@
 // This file is the only entrypoint and the only place with styling. The chapter
 // files (*.md next to this one) hold content only.
 //
-//   typst compile index.typ                       -> light mode (default)
-//   typst compile --input mode=dark index.typ     -> dark mode
+//   typst compile --root . --font-path design/fonts --input mode=light design/index.typ -> light mode
+//   typst compile --root . --font-path design/fonts --input mode=dark design/index.typ  -> dark mode
 //
 // The modes are the dictionaries in `modes`.
 
@@ -15,6 +15,7 @@
 #let title = "wacss"
 #let subtitle = "Specification"
 #let eyebrow = "Design System & Component Library"
+#let version = json("/package.json").version
 #let summary = [
   A data-driven component library with one global, token-driven stylesheet. \
   Pass data, get a complete, accessible UI.
@@ -256,29 +257,35 @@
 // Cover
 // ---------------------------------------------------------------------------
 
-#page(margin: (x: 22mm, top: 34mm, bottom: 28mm))[
-  #text(font: cjk, size: 175pt, weight: "extralight", fill: c.kanji)[和]
+// The title page carries only the kanji and the title.
+#page(margin: (x: 22mm, top: 34mm, bottom: 28mm), footer: none)[
+  #align(right)[
+    #text(font: cjk, size: 260pt, weight: "extralight", fill: c.kanji)[和]
+  ]
   #v(1fr)
-  // The eyebrow, title and subtitle are one group: each line is measured by its letters
-  // (cap height to baseline, or x-height for the lowercase title), so the gaps between them
-  // are exactly the spacing given here and nothing from the font's line box.
+  #block({
+    set text(top-edge: "x-height", bottom-edge: "baseline")
+    text(font: serif, size: 46pt, tracking: 0.03em, fill: c.accent, title)
+  })
+]
+
+// The inside cover carries the eyebrow, subtitle, summary, status, version and date.
+#page(margin: (x: 22mm, top: 34mm, bottom: 28mm), footer: none)[
   #block({
     set text(top-edge: "cap-height", bottom-edge: "baseline")
     stack(
       spacing: 0pt,
       label-text(eyebrow, size: 7.2pt),
-      v(7mm),
-      text(font: serif, size: 46pt, tracking: 0.03em, fill: c.accent, top-edge: "x-height", title),
-      v(5mm),
+      v(6mm),
       text(font: serif, size: 19pt, fill: c.muted, subtitle),
     )
   })
-  #v(10mm)
-  #block(width: 62%, text(size: 10pt, fill: c.muted, summary))
-  #v(16mm)
+  #v(12mm)
+  #block(width: 78%, text(size: 11pt, fill: c.muted, summary))
+  #v(1fr)
   #line(length: 100%, stroke: 0.5pt + c.rule)
   #v(3mm)
-  #label-text(status + " · " + datetime.today().display("[month repr:long] [year]"), size: 7pt)
+  #label-text(status + " · Version " + version + " · " + datetime.today().display("[month repr:long] [year]"), size: 7pt)
 ]
 
 // ---------------------------------------------------------------------------

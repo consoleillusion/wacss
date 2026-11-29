@@ -12,7 +12,7 @@
     "build": "bun run generate:tokens && astro build",
     "dev": "bun run generate:tokens && astro dev",
     "preview": "astro preview",
-    "build:book": "bun run generate:tokens && bun run palette-swatches && typst compile --root . --input mode=dark design/index.typ design/wacss-spec.pdf && typst compile --root . --input mode=light design/index.typ design/wacss-spec-light.pdf",
+    "build:book": "bun run generate:tokens && bun run palette-swatches && typst compile --root . --font-path design/fonts --input mode=dark design/index.typ design/wacss-spec.pdf && typst compile --root . --font-path design/fonts --input mode=light design/index.typ design/wacss-spec-light.pdf",
     "palette-swatches": "bun scripts/palette-swatches.ts",
     "globe-relief": "bun scripts/globe-relief.ts"
   },
