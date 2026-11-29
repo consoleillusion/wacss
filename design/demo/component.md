@@ -44,7 +44,7 @@ overrides in `src/demo/demo.scss`, so the shared helper keeps its default
 for the rest of the library. Each cell is one
 `figure`, labelled by the component's title for assistive technology and
 holding a single instance of the component in its default variant,
-`tertiary`, with the demo's sample data from `src/demo/samples.ts`. There
+`tertiary`, with the demo's sample data from `src/demo/samples.json`. There
 are no cards, titles, descriptions or links: the figure is the component.
 The instance is placed through the figure itself rather than as data, so
 that a reactive component, such as an Accordion, is still made interactive

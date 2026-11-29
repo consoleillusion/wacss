@@ -119,7 +119,7 @@ the tokens, the demo and the Palettes chapter follow.
 1. Run `bun run generate:tokens`. Fix anything the checks report. The
    component then appears in the book, in the demo and in every list of
    components, which all read the generator's list; give it sample data in
-   `src/demo/samples.ts` for its demo instance.
+   `src/demo/samples.json` for its demo instance.
 
 ## Adding a state
 <!--raw-typst <customising:state> -->
