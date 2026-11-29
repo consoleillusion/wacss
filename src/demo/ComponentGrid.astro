@@ -1,70 +1,50 @@
 ---
-// /component: every component in a grid of cards. Each card shows the component's default
-// variant in its figure, its title and description, and a button to its own page. Above the
-// grid, two rows of Chips filter it: one by the component's level, one by its function.
+// /component: every component as one figure in a grid. Above it, one SegmentedControl holds
+// two groups of Chips that filter the grid by the component's level and function.
 import data from "../../dist/tokens.json";
-import Card from "../components/Card/Card.astro";
-import Chip from "../components/Chip/Chip.svelte";
+import SegmentedControl from "../components/SegmentedControl/SegmentedControl.svelte";
 import Instance from "./Instance.astro";
 import { samples } from "./samples";
-import { componentPath } from "../site";
 
 const { titles } = Astro.props as { titles: string[] };
 const components = data.components as Record<string, any>;
-const levels = data.vocabulary.levels.map((l) => l.name);
-const functions = data.vocabulary.functions.map((f) => f.name);
+const titleCase = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+const choices = (values: string[]) =>
+  // Purpose: the All choice followed by one choice per vocabulary value
+  [{ label: "All", value: "all" }, ...values.map((value) => ({ label: titleCase(value), value }))];
+const groups = [
+  { name: "level", label: "Level", options: choices(data.vocabulary.levels.map((l) => l.name)) },
+  { name: "function", label: "Function", options: choices(data.vocabulary.functions.map((f) => f.name)) },
+];
 ---
 <div class="stack">
-  <div class="cluster" role="group" aria-label="Filter by level" data-demo-filter-group="level">
-    <Chip label="All" value="all" pressed={true} />
-    {levels.map((l) => <Chip label={l} value={l} pressed={false} />)}
-  </div>
-  <div class="cluster" role="group" aria-label="Filter by function" data-demo-filter-group="function">
-    <Chip label="All" value="all" pressed={true} />
-    {functions.map((f) => <Chip label={f} value={f} pressed={false} />)}
-  </div>
+  <SegmentedControl client:load label="Filter components" data-demo-filters groups={groups} />
   <div class="grid demo-grid">
     {titles.map((title) => (
-      <Card
-        header={title}
-        text={components[title].description}
-        footer={{ component: "Button", data: { label: `View ${title}`, href: componentPath(title) } }}
-        data-level={components[title].level}
-        data-function={components[title].function}
-      >
-        <Instance slot="figure" title={title} data={samples[title]} />
-      </Card>
+      <figure class="frame demo-figure" aria-label={title} data-level={components[title].level} data-function={components[title].function}>
+        <Instance title={title} data={samples[title]} />
+      </figure>
     ))}
   </div>
 </div>
 
 <script>
-  // Each group is a single choice: All or exactly one level/function. A card is shown only when
+  // Each group is a single choice: All or exactly one level/function. A figure is shown only when
   // both groups allow it, so the filters combine with AND rather than a remembered OR list.
-  const groups = [...document.querySelectorAll<HTMLElement>("[data-demo-filter-group]")];
-  const cards = [...document.querySelectorAll<HTMLElement>("[data-level][data-function]")];
-
-  const isOn = (b: HTMLButtonElement) => b.getAttribute("aria-pressed") === "true";
-  const setOn = (b: HTMLButtonElement, on: boolean) => b.setAttribute("aria-pressed", String(on));
-  const chosen = (group: HTMLElement) => {
-    const chip = [...group.querySelectorAll<HTMLButtonElement>("button")].find(isOn);
-    return chip && chip.value !== "all" ? chip.value : null;
-  };
-
+  const control = document.querySelector<HTMLElement>("[data-demo-filters]");
+  const figures = [...document.querySelectorAll<HTMLElement>(".demo-grid > figure")];
+  const filters: Record<string, string | null> = { level: null, function: null };
   const apply = () => {
-    // Purpose: show the cards both selected groups allow, and hide the rest
-    const level = chosen(groups[0]!);
-    const fn = chosen(groups[1]!);
-    for (const card of cards)
-      card.hidden = (level !== null && card.dataset.level !== level) || (fn !== null && card.dataset.function !== fn);
+    // Purpose: show the figures both selected groups allow, and hide the rest
+    for (const figure of figures)
+      figure.hidden =
+        (filters.level !== null && figure.dataset.level !== filters.level) ||
+        (filters.function !== null && figure.dataset.function !== filters.function);
   };
 
-  for (const group of groups) {
-    const chips = [...group.querySelectorAll<HTMLButtonElement>("button")];
-    for (const chip of chips)
-      chip.addEventListener("click", () => {
-        for (const b of chips) setOn(b, b === chip);
-        apply();
-      });
-  }
+  control?.addEventListener("segmentedchange", (event) => {
+    const { name, value } = (event as CustomEvent<{ name: string; value: string }>).detail;
+    filters[name] = value === "all" ? null : value;
+    apply();
+  });
 </script>

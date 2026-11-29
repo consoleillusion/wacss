@@ -1,13 +1,22 @@
 // Demo-site chrome only. Not part of the library stylesheet.
 .demo-main { padding-block: calc(var(--space-page) * 8); }
 .demo-row { align-items: flex-start; }
-.demo-grid { --grid-min: 22rem; }
-[data-demo-filter-group] .chip[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); }
-.demo-grid > .card > figure > astro-island:has(.accordion) { display: block; inline-size: 100%; align-self: start; padding-inline: calc(var(--space-page) * 4); }
-.demo-grid > .card > figure > .card { zoom: 0.42; inline-size: 40%; }
-// A form is taller than a card's figure, so it is drawn smaller there.
-// A card is always 3 by 4 and its figure 3/7 of its height, so a globe half the card's width
-// fits the figure whole.
+.demo-grid { --grid-min: 20rem; }
+.demo-grid > figure[hidden] { display: none; }
+.demo-grid > figure {
+  aspect-ratio: 16 / 10;
+  padding: calc(var(--space-page) * 4);
+  background: var(--color-surface);
+  border: var(--border-width) solid color-mix(in oklch, currentColor 20%, transparent);
+  border-radius: var(--border-radius);
+}
+.demo-grid > figure > astro-island:has(.accordion) { display: block; inline-size: 100%; align-self: start; }
+.demo-grid > figure [data-accordion-root] { inline-size: 100%; }
+.demo-grid > figure > .card { zoom: 0.5; inline-size: 60%; }
+// A form is taller than a figure, so it is drawn smaller there. A globe half the figure's width
+// fits it whole.
+.demo-grid > figure > astro-island:has([data-globe]) { display: block; inline-size: 50%; }
+.demo-grid > figure > form { zoom: 0.8; inline-size: 100%; }
 .card > figure > astro-island:has([data-globe]) { display: block; inline-size: 50%; }
 .card > figure > form { zoom: 0.55; inline-size: 80%; }
 .demo-sample { display: grid; gap: calc(var(--space-page) * 2); justify-items: start; inline-size: 15rem; }

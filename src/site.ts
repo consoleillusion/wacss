@@ -20,7 +20,7 @@ export const site: { title: string; description: string; nav: string[]; pages: R
 , pages:
   { "/component":
     { title: "Component"
-    , description: "Every component, in its default variant. Open one to see all its variants, states and arguments."
+    , description: "Every component, in its default variant, filtered by level and function."
     , children: [ { component: "ComponentGrid", data: { titles: components } } ]
     }
   , ...Object.fromEntries(components.map((title) => [componentPath(title),
