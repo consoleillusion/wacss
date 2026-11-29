@@ -42,7 +42,7 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
         { component: "Button", data: { id: "mode", variant: "tertiary", "aria-live": "polite" } },
       ]}
     />
-    <main class="center stack demo-main">
+    <main class:list={["center", "stack", "demo-main", { "demo-wide": path === "/component" }]}>
       <h1>{title}</h1>
       <slot />
     </main>
