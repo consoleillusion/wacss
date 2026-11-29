@@ -6,8 +6,6 @@
 .demo-grid > figure {
   aspect-ratio: 16 / 10;
   padding: calc(var(--space-page) * 4);
-  background: var(--color-surface);
-  border-radius: var(--border-radius);
 }
 .demo-grid > figure > astro-island:has(.accordion) { display: block; inline-size: 100%; align-self: start; }
 .demo-grid > figure [data-accordion-root] { inline-size: 100%; }
