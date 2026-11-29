@@ -31,8 +31,8 @@ export const site: { title: string; description: string; nav: string[]; pages: R
     }]))
   , "/design":
     { title: "Design"
-    , description: "The token hierarchy of a component. Edit any token and see the component change."
-    , children: [ { component: "Design", data: { initial: "Button" } } ]
+    , description: "Every component in each of its variants. Open one to explore its tokens."
+    , children: [ { component: "Design" } ]
     }
   }
 };

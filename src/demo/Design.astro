@@ -1,21 +1,21 @@
 ---
-// /design: the token graph, and a demo of every variant of each component.
-// The graph shows one component's hierarchy and toggles which demo is visible.
+// /design: a gallery of every component in each of its variants. The token graph now lives on
+// each component's own page, before its API details.
 import data from "../../dist/tokens.json";
-import TokenGraph from "./TokenGraph.svelte";
+import Link from "../components/Link/Link.astro";
 import Sample from "./Sample.astro";
+import { componentPath } from "../site";
 
-const { initial = "Button" } = Astro.props as { initial?: string };
 const components = data.components as Record<string, any>;
 const titles = Object.keys(components).sort();
 ---
 <div class="stack">
   {titles.map((t) => (
-    <section data-design-demo={t} hidden={t !== initial}>
+    <section class="stack" data-design-demo={t}>
+      <h2><Link href={componentPath(t)} label={t} /></h2>
       <div class="cluster demo-row">
         {components[t].variants.map((v: string) => <Sample title={t} variant={v} framed={false} />)}
       </div>
     </section>
   ))}
-  <TokenGraph client:only="svelte" {data} {titles} {initial} />
 </div>

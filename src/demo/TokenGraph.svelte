@@ -6,18 +6,18 @@
   // demo on the page changes live.
   import { SvelteFlow, Background, Controls, type Node, type Edge } from "@xyflow/svelte";
   import "@xyflow/svelte/dist/style.css";
+  import { navigate } from "astro:transitions/client";
   import TokenNode from "./TokenNode.svelte";
   import Select from "../components/Select/Select.svelte";
 
   type Token = { name: string; level: number; value: string; group: string; refs: string[] };
   type Data = { tokens: Token[]; components: Record<string, { name: string; variants: string[]; channels: Record<string, string[]> }> };
-  let { data, titles, initial = "Button" }: { data: Data; titles: string[]; initial?: string } = $props();
+  let { data, title, titles, paths }: { data: Data; title: string; titles: string[]; paths: Record<string, string> } = $props();
 
   const byName = new Map(data.tokens.map((t) => [t.name, t]));
   const dependents = new Map<string, string[]>();
   for (const t of data.tokens) for (const r of t.refs) dependents.set(r, [...(dependents.get(r) ?? []), t.name]);
 
-  let selected = $state(initial);
   let picked = $state<string | undefined>(undefined);
   let edits = $state<Record<string, string>>({});
 
@@ -36,7 +36,7 @@
 
   const scope = $derived.by(() => {
     // Purpose: the component's own L3 tokens, the L4 channels it uses, and everything they reference
-    const info = data.components[selected]!;
+    const info = data.components[title]!;
     const own = data.tokens.filter((t) => t.level === 3 && t.group === info.name).map((t) => t.name);
     const channels = [
       ...info.variants.map((v) => `--${v}-background-color`),
@@ -149,12 +149,6 @@
     })));
   });
 
-  $effect(() => {
-    // Show only the selected component's demo.
-    for (const el of document.querySelectorAll<HTMLElement>("[data-design-demo]")) el.hidden = el.dataset.designDemo !== selected;
-    picked = undefined;
-  });
-
   const edit = (name: string, value: string) => {
     // Purpose: set a token on <html> so the change applies everywhere at once
     edits = { ...edits, [name]: value };
@@ -179,8 +173,8 @@
 
 <div class="stack demo-design">
   <div class="cluster">
-    <Select label="Component" options={titles} bind:value={selected} />
-    <button type="button" onclick={() => copy(scope, "component")}>Copy {selected} tokens</button>
+    <Select label="Component" options={titles} value={title} onchange={(next) => { reset(); navigate(paths[next]!); }} />
+    <button type="button" onclick={() => copy(scope, "component")}>Copy {title} tokens</button>
     <button type="button" onclick={() => copy(byName.keys(), "all")}>Copy all tokens</button>
     <button type="button" class="tertiary" onclick={reset} disabled={!Object.keys(edits).length}>Reset edits</button>
     <span aria-live="polite">{copied && `Copied ${copied} tokens`}</span>

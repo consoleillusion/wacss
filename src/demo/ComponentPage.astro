@@ -6,6 +6,7 @@ import data from "../../dist/tokens.json";
 import Table from "../components/Table/Table.astro";
 import Link from "../components/Link/Link.astro";
 import Select from "../components/Select/Select.svelte";
+import TokenGraph from "./TokenGraph.svelte";
 import Sample from "./Sample.astro";
 import CodeBlock from "../components/CodeBlock/CodeBlock.astro";
 import { componentPath } from "../site";
@@ -44,6 +45,8 @@ const states = (s.states as string[]).filter((x) => x !== "static");
 const channelNames = (condition: string): string[] =>
   ((s.channels as Record<string, string[]>)[condition] ?? []).map((property) => `--${condition}-${property}`);
 const pseudo = Object.entries((s.pseudoElements ?? {}) as Record<string, any>).filter(([, p]) => p.themeableProperties.length);
+const titles = Object.keys(data.components).sort();
+const paths = Object.fromEntries(titles.map((t) => [t, componentPath(t)]));
 ---
 <article class="stack" id={s.name}>
   <p>{s.description}</p>
@@ -74,6 +77,10 @@ const pseudo = Object.entries((s.pseudoElements ?? {}) as Record<string, any>).f
     : <p>It has no state other than static.</p>}
   {list("stateNotes").map((p) => <p>{p}</p>)}
 
+  <h2>Token graph</h2>
+  <p>Every token this component depends on, laid out from the tokens it references. Choose another component to open its page.</p>
+  <TokenGraph client:only="svelte" {data} {title} {titles} {paths} />
+
   <h2>Arguments</h2>
   <Table
     columns={[{ key: "argument", label: "Argument" }, { key: "type", label: "Type and default" }, { key: "meaning", label: "Meaning" }]}
@@ -100,8 +107,6 @@ const pseudo = Object.entries((s.pseudoElements ?? {}) as Record<string, any>).f
   {pseudo.map(([name, p]) => (
     <p>On {name}{p.on ? `, drawn when the element matches ${p.on}` : ""}: {p.themeableProperties.join(", ")}.</p>
   ))}
-  <p>See every one of its tokens on the <Link href="/design" label="Design" /> page.</p>
-
   <h2>Example</h2>
   {list("usage").map((u) => <CodeBlock code={u} lang="astro" />)}
 
