@@ -25,13 +25,12 @@
     "astro": "7.4.13",
     "cssnano": "^9.9.0",
     "lightningcss": "^1.33.0",
-    "playwright-core": "^1.65.1",
     "postcss": "^8.5.32",
     "postcss-cli": "^12.0.0",
     "ramda": "^0.32.0",
     "sass": "^1.108.2",
-    "svelte": "^5.57.3",
-    "sharp": "^0.34.0"
+    "sharp": "^0.34.0",
+    "svelte": "^5.57.3"
   },
   "peerDependencies": {
     "astro": "",
@@ -49,12 +48,13 @@
     "@xyflow/svelte": "^1.7.1",
     "bits-ui": "^2.20.6",
     "change-case": "^5.4.4",
-    "dhall-wasm": "github:consoleillusion/dhall-wasm",
-    "load-object": "github:consoleillusion/js-load-object",
+    "colorjs.io": "^0.7.1",
     "d3-geo": "^3.1.1",
-    "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2",
+    "dhall-wasm": "github:consoleillusion/dhall-wasm",
+    "layerchart": "^2.11.0",
     "leaflet": "^1.9.4",
-    "layerchart": "^2.11.0"
+    "load-object": "github:consoleillusion/js-load-object",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

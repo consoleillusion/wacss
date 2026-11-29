@@ -98,7 +98,7 @@
 
 ## Next
 
-- [ ] Decide whether the book computes its colors from `palettes.dhall` itself, without `palette-swatches` and a browser; that needs the `derived` rules held as numbers rather than CSS strings
+- [x] Compute the book's colors with colorjs.io instead of a browser; `palette-swatches` and `export:tokens` resolve the same configuration and token values without Chromium
 
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components

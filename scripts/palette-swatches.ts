@@ -1,72 +1,73 @@
-// Resolves the colors of every palette in both modes, as the browser
-// renders them, and writes two files for the book's Palettes chapter:
-// design/palettes.json, each color as the opaque hex it is drawn with, and
-// design/palettes-exact.json, each color as the browser computes it before any
-// rounding to 8 bits, from which the chapter prints the color's oklch value.
-// Needs dist/wacss.css (bun run generate:tokens) and a local Chrome or Chromium
-// (set CHROME to its path if it is not found).
+// Resolves the colors of every palette in both modes and writes two files for the
+// book's Palettes chapter: design/palettes.json, each color as the opaque hex it
+// is drawn with, and design/palettes-exact.json, each color as its oklch value
+// before rounding. Both are computed from the configuration in tokens.json with
+// a color library, so no browser is needed.
+// Needs dist/tokens.json (bun run generate:tokens).
 import { readFile, writeFile } from "node:fs/promises";
-import { chromium } from "playwright-core";
+import Color from "colorjs.io";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-// The palettes and the color names, from palettes.dhall by way of tokens.json, and the templates
-// by which a component makes its text and border from its background, from vocabulary.dhall.
 const DATA = JSON.parse(await readFile(`${ROOT}dist/tokens.json`, "utf8"));
-const PALETTES: string[] = DATA.colors.palettes.map((p: { name: string }) => p.name);
-const COLORS: string[] = [...DATA.colors.decor, ...DATA.colors.intent.colors].map((c: { name: string }) => c.name);
-const MODES = ["light", "dark"];
-// Each color, and the text and border a component with that background makes, keyed
-// text-<color> and border-<color>.
-const DERIVED = (property: string, color: string) =>
-  DATA.vocabulary.derived[property].replace("{background}", `var(--color-${color})`);
-const VALUES: Record<string, string> = Object.fromEntries(
-  COLORS.flatMap((c) => [[`color-${c}`, `var(--color-${c})`], [`text-${c}`, DERIVED("color", c)], [`border-${c}`, DERIVED("border-color", c)]]));
+const PALETTES: { name: string; hue: number }[] = DATA.colors.palettes;
+const DECOR: { name: string; turn: number; light: Tone; dark: Tone }[] = DATA.colors.decor;
+const INTENT: { colors: { name: string; hue: number }[]; light: Tone; dark: Tone } = DATA.colors.intent;
+const MODES = ["light", "dark"] as const;
+type Tone = { lightness: number; chroma: number };
+type Oklch = { l: number; c: number; h: number };
+
+const num = (x: number, digits = 4) => String(Number(x.toFixed(digits)));
+
+const css = ({ l, c, h }: Oklch) => `oklch(${num(l)} ${num(c)} ${num(h)})`;
+
+const hex = (color: Oklch) => {
+  // Purpose: the sRGB bytes a browser draws for an opaque oklch color. Chrome
+  // clips out-of-gamut channels; it does not perceptually remap them.
+  const rgb = new Color(css(color)).to("srgb").coords
+    .map((x) => Math.max(0, Math.min(1, x)))
+    .map((x) => Math.round(x * 255));
+  return "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
+};
+
+const calc = (expression: string, l: number) => {
+  // Purpose: evaluate an arithmetic expression from vocabulary.dhall's derived-color
+  // templates, with `l` standing for the background's oklch lightness.
+  const arithmetic = expression.replace(/^calc\((.*)\)$/, "$1").replace(/\bl\b/g, String(l));
+  if (!/^[\d\s+\-*/().eE]+$/.test(arithmetic)) throw new Error(`unsupported derived color: ${expression}`);
+  return Function(`"use strict"; return (${arithmetic});`)() as number;
+};
+
+const derive = (template: string, background: Oklch): Oklch => {
+  // Purpose: apply a derived-color template such as
+  // `oklch(from {background} calc(1 - l) c h)` to one background color.
+  const match = template.match(/^oklch\(from \{background\} (.+) c h\)$/);
+  if (!match) throw new Error(`unsupported derived color: ${template}`);
+  return { l: calc(match[1]!, background.l), c: background.c, h: background.h };
+};
 
 const main = async () => {
-  // Purpose: render each palette and mode in Chrome and record its colors as opaque hex
-  const css = await readFile(`${ROOT}dist/wacss.css`, "utf8");
-  const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome" });
-  const page = await browser.newPage();
-  await page.setContent(`<!doctype html><html><head><style>${css}</style></head><body></body></html>`);
   const out: Record<string, Record<string, Record<string, string>>> = {};
   const exact: Record<string, Record<string, Record<string, string>>> = {};
   for (const palette of PALETTES) {
-    out[palette] = {};
-    exact[palette] = {};
+    out[palette.name] = {};
+    exact[palette.name] = {};
     for (const mode of MODES) {
-      const [drawn, computed] = await page.evaluate(({ palette, mode, values }) => {
-        // Purpose: resolve every token to an opaque color, composited over the page base
-        document.documentElement.dataset.palette = palette;
-        document.documentElement.dataset.mode = mode;
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 1;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-        const probe = document.createElement("div");
-        document.body.append(probe);
-        const resolve = (token: string) => {
-          // Purpose: the computed color of one value, as the browser serialises it
-          probe.style.backgroundColor = values[token]!;
-          return getComputedStyle(probe).backgroundColor;
-        };
-        const base = resolve("color-base");
-        const hex = (token: string) => {
-          // Purpose: paint the base, then the token over it, and read the pixel back
-          ctx.clearRect(0, 0, 1, 1);
-          ctx.fillStyle = base; ctx.fillRect(0, 0, 1, 1);
-          ctx.fillStyle = resolve(token); ctx.fillRect(0, 0, 1, 1);
-          const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-          return "#" + [r, g, b].map((n) => n!.toString(16).padStart(2, "0")).join("");
-        };
-        const result = Object.fromEntries(Object.keys(values).map((t) => [t, hex(t)]));
-        const computed = Object.fromEntries(Object.keys(values).map((t) => [t, resolve(t)]));
-        probe.remove();
-        return [result, computed];
-      }, { palette, mode, values: VALUES });
-      out[palette]![mode] = drawn;
-      exact[palette]![mode] = computed;
+      const direct: Record<string, Oklch> = {};
+      for (const decor of DECOR)
+        direct[`color-${decor.name}`] = { l: decor[mode].lightness, c: decor[mode].chroma, h: palette.hue + decor.turn };
+      for (const intent of INTENT.colors)
+        direct[`color-${intent.name}`] = { l: INTENT[mode].lightness, c: INTENT[mode].chroma, h: intent.hue };
+
+      const values: Record<string, Oklch> = {};
+      for (const [key, color] of Object.entries(direct)) {
+        values[key] = color;
+        values[`text-${key.slice(6)}`] = derive(DATA.vocabulary.derived.color, color);
+        values[`border-${key.slice(6)}`] = derive(DATA.vocabulary.derived["border-color"], color);
+      }
+      out[palette.name]![mode] = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, hex(value)]));
+      exact[palette.name]![mode] = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, css(value)]));
     }
   }
-  await browser.close();
   await writeFile(`${ROOT}design/palettes.json`, JSON.stringify(out, null, 2) + "\n");
   await writeFile(`${ROOT}design/palettes-exact.json`, JSON.stringify(exact, null, 2) + "\n");
   console.log("design/palettes.json and design/palettes-exact.json written");

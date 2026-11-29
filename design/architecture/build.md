@@ -11,8 +11,8 @@
   "dev": [Generate, then serve the demo site],
   "build": [Generate, then build the demo site into `demo-dist/`],
   "preview": [Serve the demo site as built in `demo-dist/`, to check it before publishing],
-  "palette-swatches": [Render every palette and mode in Chrome and write `design/palettes.json`, each color as the hex it is drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as the browser computes it before rounding, from which the chapter prints its oklch value. It uses a browser so that every value is the one the stylesheet renders, resolved by a real CSS engine through its references, relative colors and mixes, rather than recomputed],
-  "export:tokens": [After generation, resolve every token in a browser in every palette and mode, and write the Design Tokens Format files to `dist/dtcg/` (#link(<build:dtcg>)[below])],
+  "palette-swatches": [Compute every palette and mode with colorjs.io from `dist/tokens.json` and write `design/palettes.json`, each color as the opaque hex it would be drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as its oklch value before rounding, from which the chapter prints it. No browser is needed],
+  "export:tokens": [After generation, resolve every token with colorjs.io in every palette and mode, and write the Design Tokens Format files to `dist/dtcg/` (#link(<build:dtcg>)[below])],
   "build:book": [Compile this book, in a dark and a light edition. It first runs `generate:tokens` and `palette-swatches`, because the Palettes chapter reads its colors from `dist/tokens.json` and the files `palette-swatches` writes, so a change to `palettes.dhall` reaches the book in one step. Each component chapter is laid out from the component's `schema.dhall` as the book compiles (#link(<schema:chapters>)[component chapters])],
   "globe-relief": [Write `src/components/Globe/relief.webp`, Globe's texture of relief and sea depth, from the Blue Marble image `planet.jpeg` in the npm package `@freetiler/nasa-bluemarble`, which is too large to be a dependency. Run only to change the texture; the file is committed],
   "build:dhall-plugin": [Build the Typst plugin that evaluates Dhall, `design/dhall.wasm`, from `design/dhall-plugin/`. It needs Rust with the `wasm32-unknown-unknown` target, and is run only when the plugin changes],
@@ -102,7 +102,7 @@ therefore exported in one of three ways:
 
 1. A token whose CSS value is a single reference, `var(--x)`, becomes an
    alias, `{group.x}`, so the hierarchy is kept.
-1. Any other token is exported resolved, as the browser computes it in
+1. Any other token is exported resolved, as colorjs.io computes it in
    that palette and mode, with its CSS kept under
    `$extensions["org.wacss"].css`. Colors are written in oklch.
    Dimensions are resolved to pixels at a root font size of 16 px, since

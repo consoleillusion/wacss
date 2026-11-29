@@ -66,6 +66,10 @@
   let ink = c("text-base")
   let muted = color.mix((ink, 68%), (c("color-base"), 32%), space: oklch)
   let label(body) = label-text(body, fill: muted)
+  // The color's name and its oklch value share a line; the value stays muted.
+  let color-heading(title, key, title-size, value-size) = box[
+    #text(font: serif, size: title-size, title)#h(5pt)#text(size: value-size, font: mono, fill: muted, okl(x.at(key)))
+  ]
 
   page(
     fill: c("color-base"),
@@ -127,8 +131,7 @@
               align: (left + horizon, right + horizon),
               stack(
                 spacing: 6pt,
-                text(font: serif, size: 13pt, title),
-                text(size: 6.4pt, font: mono, fill: muted, okl(x.at(key))),
+                color-heading(title, key, 13pt, 6.4pt),
                 block(above: 0pt, inset: (top: 3pt), text(size: 8.5pt, use)),
               ),
               swatch(c(key), 18mm, edge),
@@ -147,9 +150,7 @@
         spacing: 5pt,
         swatch-small(c(key), 12mm, edge),
         v(4pt),
-        text(size: 8pt, title),
-        // The value on its own line, under the title.
-        text(size: 5.2pt, font: mono, fill: muted, okl(x.at(key))),
+        color-heading(title, key, 8pt, 5.2pt),
         text(size: 7pt, fill: muted, use),
       )).intersperse([]),
     )
