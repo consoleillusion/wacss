@@ -12,7 +12,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const DATA = JSON.parse(await readFile(`${ROOT}dist/tokens.json`, "utf8"));
 const PALETTES: { name: string; hue: number }[] = DATA.colors.palettes;
 const DECOR: { name: string; turn: number; light: Tone; dark: Tone }[] = DATA.colors.decor;
-const INTENT: { colors: { name: string; hue: number }[]; light: Tone; dark: Tone } = DATA.colors.intent;
+const INTENT: { colors: { name: string; hue: number }[]; light: Tone; dark: Tone; mix: number } = DATA.colors.intent;
 const MODES = ["light", "dark"] as const;
 const AAA = 7;
 type Tone = { lightness: number; chroma: number };
@@ -105,8 +105,14 @@ const main = async () => {
       const direct: Record<string, Color> = {};
       for (const decor of DECOR)
         direct[`color-${decor.name}`] = colorOf({ l: decor[mode].lightness, c: decor[mode].chroma, h: palette.hue + decor.turn });
-      for (const intent of INTENT.colors)
-        direct[`color-${intent.name}`] = colorOf({ l: INTENT[mode].lightness, c: INTENT[mode].chroma, h: intent.hue });
+      for (const intent of INTENT.colors) {
+        // Purpose: mirror semantic.scss's intent color: its fixed hue with a small share of the
+        // prima's complement, mixed in oklch so lightness and chroma stay where they were set.
+        const tone = { l: INTENT[mode].lightness, c: INTENT[mode].chroma };
+        const base = colorOf({ ...tone, h: intent.hue });
+        const complement = colorOf({ ...tone, h: (palette.hue + 180) % 360 });
+        direct[`color-${intent.name}`] = base.mix(complement, INTENT.mix / 100, { space: "oklch", premultiplied: true });
+      }
 
       const values: Record<string, Color> = {};
       for (const [key, background] of Object.entries(direct)) {

@@ -34,7 +34,13 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
     }
     @each $name, $hue in $intent-hues {
       $tone: map.get($intent-tone, $mode);
-      --color-#{$name}-#{$mode}: oklch(#{list.nth($tone, 1)} #{list.nth($tone, 2)} var(--hue-#{$name}));
+      // Each intent keeps its own hue, pushed away from the prima by a small mix of its
+      // complement, so a palette whose prima lies near it still reads as distinct.
+      --color-#{$name}-#{$mode}: color-mix(
+        in oklch,
+        oklch(#{list.nth($tone, 1)} #{list.nth($tone, 2)} var(--hue-#{$name})) #{100 - $intent-mix}%,
+        oklch(#{list.nth($tone, 1)} #{list.nth($tone, 2)} calc(var(--hue-accent) + 180)) #{$intent-mix}%
+      );
     }
   }
   // The mode in effect: dark by default.

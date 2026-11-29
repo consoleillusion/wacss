@@ -47,7 +47,7 @@ by inspecting it on the demo site's design page.
 | File | Contents |
 | --- | --- |
 | `dist/wacss.css` | The complete stylesheet ([assembly](#stylesheet:assembly)) |
-| `dist/tokens.css` | Every token, L1 to L4, without the helpers or component rules |
+| `dist/tokens.css` | Every token, L1 to L4, in the `wacss.tokens` layer, without the helpers or component rules |
 | `dist/tokens.json` | See below |
 | `dist/dtcg/` | Every token in the Design Tokens Format ([below](#build:dtcg)) |
 

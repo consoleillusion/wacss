@@ -42,7 +42,7 @@ type Palette = { name: string; kanji: string; hue: number; description: string }
 type Colors =
 { palettes: Palette[]
 , decor: { name: string; use: string; turn: number; light: Tone; dark: Tone }[]
-, intent: { colors: { name: string; hue: number; use: string }[]; light: Tone; dark: Tone }
+, intent: { colors: { name: string; hue: number; use: string }[]; light: Tone; dark: Tone; mix: number }
 };
 const colors = (await load("palettes.dhall", { base: STYLES, formats: ["dhall"] })) as Colors;
 
@@ -62,6 +62,7 @@ const writeColors = async () => {
   const hues = [...colors.palettes, ...colors.intent.colors];
   const badHue = hues.filter((h) => h.hue >= 360).map((h) => h.name);
   if (badHue.length) fail(`${badHue.join(", ")}: a hue is below 360`);
+  if (colors.intent.mix < 0 || colors.intent.mix > 100) fail("intent.mix is a percentage from 0 to 100");
   const tone = (t: Tone) => `(${t.lightness}, ${t.chroma})`;
   const map = (entries: string[]) => `(${entries.join(", ")})`;
   await writeFile(`${STYLES}_palettes.scss`,
@@ -69,7 +70,8 @@ const writeColors = async () => {
     `$palettes: ${map(colors.palettes.map((p) => `"${p.name}": ${p.hue}`))};\n` +
     `$decor: ${map(colors.decor.map((c) => `"${c.name}": (turn: ${c.turn}, light: ${tone(c.light)}, dark: ${tone(c.dark)})`))};\n` +
     `$intent-hues: ${map(colors.intent.colors.map((c) => `"${c.name}": ${c.hue}`))};\n` +
-    `$intent-tone: (light: ${tone(colors.intent.light)}, dark: ${tone(colors.intent.dark)});\n`);
+    `$intent-tone: (light: ${tone(colors.intent.light)}, dark: ${tone(colors.intent.dark)});\n` +
+    `$intent-mix: ${colors.intent.mix};\n`);
 };
 
 const loadSchemas = async (): Promise<Schema[]> => {
@@ -111,12 +113,13 @@ const main = async () => {
     ];
   const generatedTokens = generated.flatMap((g) => g.tokens);
   const tokensCss = [css.primitives, css.semantic, css.channel, toRootBlock(generatedTokens)].join("\n");
+  const tokenLayer = `@layer wacss.tokens {\n${tokensCss}}\n`;
   const layer = (name: string) =>
     // Purpose: wrap the CSS of every component in one cascade layer
     `@layer ${name} {\n${generated.filter((g) => g.layer === name).map((g) => `/* ${g.schema.title} */\n${g.css}`).join("\n")}}\n`;
   const stylesheet =
-    [ "@layer wacss.reset, wacss.elements, wacss.components, wacss.layout;\n"
-    , tokensCss
+    [ "@layer wacss.tokens, wacss.reset, wacss.elements, wacss.components, wacss.layout;\n"
+    , tokenLayer
     , css.helpers
     , layer("wacss.elements")
     , layer("wacss.components")
@@ -128,7 +131,7 @@ const main = async () => {
     , arguments: s.arguments, required: (s as any).required ?? [] }]));
 
   await mkdir(DIST, { recursive: true });
-  await writeFile(`${DIST}tokens.css`, HEADER + tokensCss);
+  await writeFile(`${DIST}tokens.css`, HEADER + tokenLayer);
   await writeFile(`${DIST}wacss.css`, HEADER + stylesheet);
   await writeFile(`${DIST}tokens.json`, JSON.stringify({ vocabulary, colors, tokens, components }, null, 2));
   const count = (level: number) => tokens.filter((t) => t.level === level).length;

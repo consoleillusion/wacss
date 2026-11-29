@@ -100,6 +100,7 @@
 - [x] The demo component grid has two single-choice chip rows, level and function, each with All; they combine with AND, and a pressed chip is filled with the accent in the demo's stylesheet.
 - [x] The book's Components part groups chapters under display, input and action, each with primitive, composite and block subsections, read from the vocabulary and the schemas.
 - [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1. The DTCG exporter resolves CSS `clamp()` too.
+- [x] Intent colors keep fixed hues, mixed in oklch with `intent.mix` percent of the prima's complement; all tokens now sit in a `wacss.tokens` layer, so a plain `:root` override of a decor or intent color wins in every mode.
 
 ## Next
 

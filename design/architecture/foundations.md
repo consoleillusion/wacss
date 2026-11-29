@@ -29,8 +29,9 @@ and flows down the levels. Nothing else holds a color value.
    decor colors every palette has (base, surface, accent, pop), each with its
    use, its turn of the palette's hue, and its lightness and chroma in each
    mode; and the intent colors (positive, warning, danger, informational),
-   each with its hue and use, and one lightness and chroma for them all in
-   each mode. The token generator checks it and writes it to
+   each with its fixed hue and use, and one lightness, chroma and mix with
+   the prima's complement for them all in each mode. The token generator
+   checks it and writes it to
    `src/styles/_palettes.scss` as Sass maps, which the primitives and
    the semantic tokens read; the book writes its Palettes chapter from it
    ([palettes](#palettes)), and the demo lists its palettes from it.
@@ -43,8 +44,10 @@ and flows down the levels. Nothing else holds a color value.
    `--color-<color>-<mode>`: `oklch(<lightness> <chroma> <hue>)`, where the
    lightness and chroma are the configured values, written as literals, and
    the hue is `var(--hue-accent)` for the decor colors, turned by
-   `calc(var(--hue-accent) + <turn>)` when the turn is not 0, and
-   `var(--hue-<intent>)` for the intent colors.
+   `calc(var(--hue-accent) + <turn>)` when the turn is not 0. An intent
+   color is `color-mix(in oklch, oklch(<lightness> <chroma> var(--hue-<intent>)) (100 - mix)%, oklch(<lightness> <chroma> calc(var(--hue-accent) + 180)) mix%)`:
+   its fixed hue, pushed away from the prima by a small share of its
+   complement.
 1. **L2, the colors in use.** `--color-<color>`, which the mode
    points at `--color-<color>-dark` or `--color-<color>-light`.
 1. **Everything else** refers to `--color-<color>`: the colors

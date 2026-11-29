@@ -21,8 +21,8 @@ light mode and a dark mode, and each mode has
 - the *decor colors*, <!--raw-typst #listed(decor.map(c => c.name)) -->, made from the
   palette's hue;
 - the *intent colors*, <!--raw-typst #listed(intent.colors.map(c => c.name)) -->,
-  which report the intent of what they mark. Each has a hue of its own, the
-  same in every palette.
+  which report the intent of what they mark. Each keeps a hue of its own in
+  every palette, with a small mix of that palette's complement.
 
 They are called intent colors, not semantic colors, because "semantic"
 names the token level L2 ([foundations](#foundations:semantic)).
@@ -39,10 +39,13 @@ names the token level L2 ([foundations](#foundations:semantic)).
 ## Where a palette's colors come from
 <!--raw-typst <palettes:source> -->
 A palette is named after one thing, and its hue is the hue of the color
-a person would name that thing by. Every color on its page carries that
-hue: the accent at full strength, the pop turned a little further round
-the wheel, and the base and surface as a trace. A palette reads as a
-single idea because each color on its page has the same origin.
+a person would name that thing by. Its decor colors carry that hue: the
+accent at full strength, the pop turned a little further round the wheel,
+and the base and surface as a trace on a fixed neutral tone. The intent
+colors keep their own hues and take a little of the prima's complement,
+so they stay distinct when a prima happens to lie near one of them. A
+palette reads as a single idea because its decor shares one origin and
+its intent colors are pushed away from it.
 
 ## Character
 <!--raw-typst <palettes:character> -->
@@ -74,15 +77,20 @@ legible and equally strong:
 )
 -->
 
-The intent colors each have a hue, and share one lightness and chroma
-for each mode: <!--raw-typst #num(intent.light.lightness) --> and <!--raw-typst #num(intent.light.chroma) -->
-in light mode, <!--raw-typst #num(intent.dark.lightness) --> and <!--raw-typst #num(intent.dark.chroma) --> in dark.
+The intent colors each keep a hue, and share one lightness, chroma and
+mix for each mode: <!--raw-typst #num(intent.light.lightness) -->, <!--raw-typst #num(intent.light.chroma) -->
+and <!--raw-typst #str(intent.mix) + "%" --> in light mode, and
+<!--raw-typst #num(intent.dark.lightness) -->, <!--raw-typst #num(intent.dark.chroma) -->
+and the same mix in dark. That share of the prima's complement is mixed
+into each fixed hue in `oklch`; it is small enough to keep the intent's
+character, but moves the color away from a prima that would otherwise be
+too close to it.
 
 <!--raw-typst
 #table(
   columns: 3,
-  [Intent color], [Hue], [Use],
-  ..intent.colors.map(c => (title-case(c.name), str(c.hue), c.use)).flatten(),
+  [Intent color], [Fixed hue], [Use],
+  ..intent.colors.map(c => (title-case(c.name), str(c.hue) + "°", c.use)).flatten(),
 )
 -->
 
@@ -90,9 +98,13 @@ The generator writes each color as a token in each mode, and the token
 in use, which the mode chooses ([foundations](#foundations:color)):
 
 ```css
---color-pop-dark: oklch(0.8 0.085 calc(var(--hue-accent) + 10));
---color-danger-light: oklch(0.4 0.09 var(--hue-danger));
---color-pop: var(--color-pop-dark);
+--color-pop-dark: oklch(0.75 0.11 calc(var(--hue-accent) + 15));
+--color-danger-light: color-mix(
+  in oklch,
+  oklch(0.4 0.09 var(--hue-danger)) 90%,
+  oklch(0.4 0.09 calc(var(--hue-accent) + 180)) 10%
+);
+--color-danger: var(--color-danger-dark);
 ```
 
 No color of text or border is set for a palette. Text and borders belong

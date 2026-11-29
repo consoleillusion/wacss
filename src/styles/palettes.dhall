@@ -13,8 +13,9 @@
 --              from its hue. Each has a use, a turn of the hue (0 keeps the palette's hue) and a
 --              lightness and chroma in each mode, the same in every palette.
 --   intent   — the intent colors: positive, warning, danger and informational, the intent of
---              what they mark. Each has its own hue and use, the same in every palette, and all
---              share one lightness and chroma in each mode.
+--              what they mark. Each keeps its own hue and use, the same in every palette, mixed
+--              with a small share of the prima's complement so it stays distinct from a palette
+--              whose prima lies near it. All share one lightness, chroma and mix in each mode.
 
 let Tone = { lightness : Double, chroma : Double }
 
@@ -90,5 +91,6 @@ in  { palettes =
           : List Intent
       , light = { lightness = 0.4, chroma = 0.09 } : Tone
       , dark = { lightness = 0.3, chroma = 0.09 } : Tone
+      , mix = 10
       }
     }

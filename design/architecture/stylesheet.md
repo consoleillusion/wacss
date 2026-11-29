@@ -74,27 +74,31 @@ outline at once. The derived text color follows
 ## Cascade layers
 <!--raw-typst <stylesheet:layers> -->
 ```css
-@layer wacss.reset, wacss.elements, wacss.components, wacss.layout;
+@layer wacss.tokens, wacss.reset, wacss.elements, wacss.components, wacss.layout;
 ```
 
 | Layer | Contents |
 | --- | --- |
+| `wacss.tokens` | Every token, L1 to L4, on `:root` |
 | `wacss.reset` | The reset and the reduced-motion rule ([helpers](#helpers)) |
 | `wacss.elements` | The rules of every element component |
 | `wacss.components` | The rules of every class component |
 | `wacss.layout` | The layout helpers |
 
-Tokens are declared outside any layer, on `:root`. A class component
-outranks an element component regardless of specificity; a layout helper
-outranks both; and any CSS a product writes outside a layer outranks all
-of wacss.
+Tokens sit in the first layer, so the more specific mode and palette
+rules stay inside wacss. A class component outranks an element component
+regardless of specificity; a layout helper outranks both; and any CSS a
+product writes outside a layer outranks all of wacss, including its
+tokens. A plain `:root { --color-accent: … }` therefore wins in every
+mode ([runtime](#customising:runtime)).
 
 ## The assembled file
 <!--raw-typst <stylesheet:assembly> -->
-`dist/wacss.css` contains, in order: the layer statement above; the
-compiled primitives; the compiled semantic tokens; the compiled channel
-tokens (L4); one `:root` block of every generated L3 token; the compiled
-helpers; the `wacss.elements` layer; and the `wacss.components` layer. There
-is no block of generated L4 tokens: L4 tokens are written by hand in
+`dist/wacss.css` contains, in order: the layer statement above; a
+`wacss.tokens` layer holding the compiled primitives, the compiled semantic
+tokens, the compiled channel tokens (L4) and one `:root` block of every
+generated L3 token; the compiled helpers; the `wacss.elements` layer; and
+the `wacss.components` layer. `dist/tokens.css` holds only the token layer.
+There is no block of generated L4 tokens: L4 tokens are written by hand in
 `channel.scss`. Within each layer, components appear in alphabetical order
 of folder name.

@@ -16,27 +16,34 @@ rebuilding.
 
 ## Changing a value at runtime
 <!--raw-typst <customising:runtime> -->
-Any L1, L2 or L4 token can be redeclared in a product's own CSS. Because
-wacss's rules are in cascade layers and its tokens are plain declarations
-on `:root`, an unlayered `:root` block that comes later wins:
+Any L1, L2 or L4 token can be redeclared in a product's own CSS. wacss
+writes its tokens into the first cascade layer, so an unlayered `:root`
+block wins over wacss's mode and palette rules without `!important`,
+whatever the mode:
 
 ```css
 :root {
-  --hue-sakura: 355;                 /* one palette's hue, at runtime */
-  --border-radius: 0.25em;           /* round every corner */
-  --ring-gap: 0.25rem;               /* a wider gap before the hover ring */
-  --secondary-background-color: var(--color-pop);  /* a louder secondary */
-  --duration-interaction: 120ms;     /* quicker feedback */
+  --hue-sakura: 355;                     /* one palette's hue, at runtime */
+  --color-accent: oklch(0.68 0.08 355);  /* override a decor color */
+  --color-positive: oklch(0.42 0.09 150); /* override an intent color */
+  --border-radius: 0.25em;               /* round every corner */
+  --ring-gap: 0.25rem;                   /* a wider gap before the hover ring */
+  --secondary-background-color: var(--color-pop); /* a louder secondary */
+  --duration-interaction: 120ms;         /* quicker feedback */
 }
 ```
 
-The same declarations can be placed in a `[data-palette="…"]` or
-`[data-mode="…"]` block to apply only to one palette or one mode.
+A decor or intent color set here is the color in use in both modes. The
+shipped `--color-<color>-dark` and `--color-<color>-light` values still
+exist: a mode-specific override can be made in a `[data-mode="…"]` block,
+and a palette-specific one in a `[data-palette="…"]` block.
 
 | To change | Redeclare or edit |
 | --- | --- |
-| One palette's hue, or an intent color's | Its primitive, `--hue-<palette>` or `--hue-<intent>`; for good, its entry in `palettes.dhall` |
+| One palette's hue, or an intent color's fixed hue | Its primitive, `--hue-<palette>` or `--hue-<intent>`; for good, its entry in `palettes.dhall` |
+| A decor or intent color in use, in either mode | Its L2 meaning, `--color-<color>`, in an unlayered `:root` block |
 | The lightness or chroma of one color in one mode, in every palette | For good, its entry in `palettes.dhall`; at runtime, `--color-<color>-<mode>` |
+| How far each intent color is pushed from a prima near it | `intent.mix` in `palettes.dhall`, then regenerate |
 | How a color is derived, in every palette | The L2 meaning, such as `--color-ring`; for text, underlines and borders, the `derived` templates in `vocabulary.dhall` |
 | Spacing, type, radii, shadows or timing everywhere | The L1 step or base, or the L2 meaning built from it |
 | The default value of one non-color property for every component | Its L2 property default, `--<property>` |
@@ -85,11 +92,11 @@ The palette is then selected with `data-palette="<palette>"`.
 
 ## Changing the colors every palette shares
 <!--raw-typst <customising:colors> -->
-The lightness and chroma of each color in each mode, the pop's turn, and
-the intent colors' hues and their lightness and chroma are entries in
-`src/styles/palettes.dhall`. Change them there and run
-`bun run generate:tokens` and `bun run palette-swatches`; the tokens, the
-demo and the Palettes chapter follow.
+The lightness and chroma of each color in each mode, the pop's turn, the
+intent colors' fixed hues and their lightness, chroma and `mix` with the
+prima's complement are entries in `src/styles/palettes.dhall`. Change
+them there and run `bun run generate:tokens` and `bun run palette-swatches`;
+the tokens, the demo and the Palettes chapter follow.
 
 ## Adding a component
 <!--raw-typst <customising:component> -->

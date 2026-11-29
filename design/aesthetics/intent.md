@@ -40,6 +40,20 @@ whatever the person is attending to, and never competes with content.
 Someone who looks closely is rewarded; someone who does not is never
 distracted.
 
+## Distinct by a little opposition
+<!--raw-typst <intent:opposition> -->
+A palette is almost monochromatic: its decor colors share one hue, with
+the base and surface only a trace of it. The intent colors are the
+exception, because green for success or red for failure has to remain
+recognisable. They keep those fixed hues, but take
+<!--raw-typst #str(intent.mix) + "%" --> of the prima's complement in `oklch`.
+The complement lies opposite the prima, so the mix nudges an intent color
+away from a palette that would otherwise put it too close to the decor.
+It is a small nudge: enough to tell them apart, not enough to turn a
+palette into a rainbow. Users who need their own colors can override
+`--color-<intent>` or `--hue-<intent>` from `:root`
+([runtime](#customising:runtime)).
+
 ## The principles behind the defaults
 <!--raw-typst <intent:principles> -->
 The visual language draws on Japanese aesthetics and Western editorial
