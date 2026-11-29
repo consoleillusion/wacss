@@ -132,6 +132,9 @@
     let props = p.at("themeableProperties", default: ())
     par[Its part #raw(part), the elements #raw(p.selector) within it#if props.len() > 0 [: #props.map(raw).join(", ").] else [, with structure only.]]
   }
+  if "text" in s.at("parts", default: (:)) {
+    par[A part named #raw("text") has no #raw("text-color") slot: its #raw("color") is the component's #raw("--" + name + "-color").]
+  }
   // Values: slots the schema sets directly, taking precedence over the default variant's channel.
   let values = s.at("values", default: (:))
   if values.len() > 0 {

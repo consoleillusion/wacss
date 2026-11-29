@@ -44,9 +44,11 @@ field ([fields](#schema:fields)).
 
 A *part* is a set of descendant elements the component styles, such
 as a table's cells or a slider's thumbs, so that a component never needs
-another component only to style the elements inside it. Its tokens are the
-component's own, one for each themable property like any other target's.
-Its colors are derived from its own background when it has one, otherwise
+another component only to style the elements inside it. Its token name is
+the part's name, a hyphen and the CSS property, except for a part named
+`text`: text is the component's `color` property, so it uses
+`--<component>-color` and never invents a `text-color` property. A part's
+colors are derived from its own background when it has one, otherwise
 from the component's background.
 
 ## Channels
@@ -61,8 +63,9 @@ it. There is no generated L4 token and no variant × state matrix.
 
 ## Component tokens (L3)
 <!--raw-typst <generation:l3> -->
-For each target and each of its themable properties `p`, write exactly one
-token `--<name>-<property>` whose value is the first that applies:
+For each target and each of its themable properties `p`, write one token
+`--<name>-<property>` whose value is the first that applies; a `text` part
+adds no second token, because it uses the component's `color` slot:
 
 1. The schema's `values` entry for the property slot, if it has one: the component
    chooses which semantic token its slot refers to, such as

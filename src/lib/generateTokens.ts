@@ -86,9 +86,11 @@ const targetsOf = (meta: Schema): Target[] =>
   ];
 
 const propertyOf = (target: Target, property: string) =>
-  // Purpose: the property slot of a token name: "background-color", "after-rotate" for ::after, or
-  // "cell-padding-block" for a part named cell
+  // Purpose: the CSS property a token names. A pseudo-element's property is prefixed with the
+  // pseudo-element's name without colons, so rotate on ::after becomes after-rotate. A part
+  // named text adds no "text-" prefix: text is the CSS `color` property, not a property itself.
   target.pseudo ? `${target.pseudo.replace(/^:+/, "")}-${property}`
+  : target.part === "text" ? property
   : target.part ? `${target.part}-${property}`
   : property;
 
@@ -177,9 +179,14 @@ export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: 
     // Purpose: the selector of one variant; the default variant has no class
     v === defaultVariant(vocabulary) ? base : meta.element ? `${base}:where(.${v})` : `${base}.${v}`;
   const tokens: Token[] = [];
-  const add = (name: string, value: string) =>
-    // Purpose: record one generated L3 token with its references
+  const named = new Set<string>();
+  const add = (name: string, value: string) => {
+    // Purpose: record one L3 token per component and property. Every target that themes a
+    // property shares its slot, so a part never gets a second, part-named token.
+    if (named.has(name)) return;
+    named.add(name);
     tokens.push({ name, level: 3, value, group: c, refs: refsOf(value) });
+  };
   const targets = targetsOf(meta);
   const used: Record<string, string[]> = {};
   let css = "";

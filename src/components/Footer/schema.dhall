@@ -19,14 +19,9 @@ in  { title = "Footer"
       , "line-height"
       , "box-shadow"
       ]
-    , values.link-background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
-      }
-    , parts.brand =
-      { selector = ".brand"
-      , themeableProperties = [ "color" ]
       }
     , parts.heading =
       { selector = "h2"
@@ -35,27 +30,6 @@ in  { title = "Footer"
     , parts.text =
       { selector = "p"
       , themeableProperties = [ "font-size", "line-height" ]
-      }
-    , parts.link =
-      { selector = "a"
-      , themeableProperties =
-        [ "color"
-        , "text-decoration-color"
-        , "text-decoration-thickness"
-        , "outline"
-        , "box-shadow"
-        , "transition-duration"
-        , "transition-timing-function"
-        ]
-      , structuralProperties.static =
-        { `text-underline-offset` = "0.2em"
-        , `outline-style` = "solid"
-        , `transition-property` = "color, text-decoration-color, outline, box-shadow"
-        }
-      }
-    , parts.legal =
-      { selector = "small"
-      , themeableProperties = [ "font-size", "color" ]
       }
     , arguments =
           P.commonAttributes
@@ -112,7 +86,7 @@ in  { title = "Footer"
             }
           }
     , details =
-      [ "Its mark is any component given as data and loaded by title, so a Brand can be used here and in the NavBar without the Footer importing it. Columns are arranged by the grid helper; links and small print by the cluster helper."
+      [ "Its mark is any component given as data and loaded by title, so a Brand can be used here and in the NavBar without the Footer importing it. Every link is a Link, whose own tokens style it; the Footer owns only the band it sits in and the type around it. Columns are arranged by the grid helper; links and small print by the cluster helper."
       ]
     , related = [ "Brand", "NavBar", "Link" ]
     , usage =
