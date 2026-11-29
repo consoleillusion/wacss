@@ -4,13 +4,10 @@ in  { title = "CheckList"
     , type = "object"
     , description = "A list of things that are included or assured: each item is marked with a tick. It is the pattern behind a service's benefits or a shop's promises."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "clear"
-      , primary = "surface"
-      }
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -21,6 +18,7 @@ in  { title = "CheckList"
       , "line-height"
       , "box-shadow"
       ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

@@ -4,16 +4,10 @@ in  { title = "Badge"
     , type = "object"
     , description = "A short label that marks something: a count, a status, a score. It cannot be pressed; a short label that can is a Chip."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "surface"
-      , positive = "positive-tint"
-      , warning = "warning-tint"
-      , danger = "danger-tint"
-      , informational = "informational-tint"
-      }
+    , variants = [ "tertiary", "positive", "warning", "danger", "informational" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background", "color", "border-color", "border-width", "border-radius", "padding-block", "padding-inline", "font-size" ]
+      [ "background-color", "color", "border-color", "border-width", "border-radius", "padding-block", "padding-inline", "font-size" ]
     , structuralProperties.static =
       { display = "inline-flex"
       , `align-items` = "center"
@@ -25,8 +19,8 @@ in  { title = "Badge"
           P.commonAttributes
       //  { label = P.described "The badge's text."
           , variant =
-                  P.choice [ "secondary", "positive", "warning", "danger", "informational" ] "secondary"
-              //  { description = "The badge's color: the surface, or an intent color's tint, such as positive to mark something right and danger to mark it wrong." }
+                  P.choice [ "tertiary", "positive", "warning", "danger", "informational" ] "tertiary"
+              //  { description = "The badge's color: the surface, or an intent color, such as positive to mark something right and danger to mark it wrong." }
           }
     , required = [ "label" ]
     , details =

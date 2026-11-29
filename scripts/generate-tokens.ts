@@ -26,7 +26,7 @@ const rootDeclarations = (css: string): Record<string, string> => {
 };
 
 /** The shared vocabulary: variants, states, the interactive elements, the color properties, the
- * derived color templates, the color roles and the categories. */
+ * derived color templates and the categories. */
 type Vocabulary = GeneratorVocabulary & { categories: { name: string; description: string }[] };
 const vocabulary = (await load("vocabulary.dhall", { base: COMPONENTS, formats: ["dhall"] })) as Vocabulary;
 const VARIANTS = vocabulary.variants.map((v) => v.name);
@@ -77,17 +77,13 @@ const loadSchemas = async (): Promise<Schema[]> => {
   return Promise.all(folders.map(async (folder) => {
     const raw = (await load(`${folder}/schema.dhall`, { base: COMPONENTS, formats: ["dhall"] })) as any;
     if (raw.title !== folder) throw new Error(`${folder}/schema.dhall: title "${raw.title}" must match the folder`);
-    // `variants` maps each variant to its color role; they are ordered as in the vocabulary.
-    const roles = raw.variants as Record<string, string>;
-    const variants = VARIANTS.filter((v) => v in roles);
-    const unknown = Object.keys(roles).filter((v) => !VARIANTS.includes(v));
+    // `variants` is the list of variants the component declares, in vocabulary order.
+    const variants = raw.variants as string[];
+    const unknown = variants.filter((v) => !VARIANTS.includes(v));
     if (unknown.length) throw new Error(`${folder}/schema.dhall: unknown variant ${unknown.join(", ")}`);
-    const partRoles = Object.values((raw.parts ?? {}) as Record<string, { role?: string }>).flatMap((t) => (t.role ? [t.role] : []));
-    const badRole = [...Object.values(roles), ...partRoles].filter((r) => !(r in vocabulary.roles));
-    if (badRole.length) throw new Error(`${folder}/schema.dhall: unknown color role ${badRole.join(", ")}`);
     const badCategory = ((raw.categories ?? []) as string[]).filter((c) => !vocabulary.categories.some((k) => k.name === c));
     if (badCategory.length) throw new Error(`${folder}/schema.dhall: unknown category ${badCategory.join(", ")}`);
-    return { name: kebabCase(raw.title), ...raw, variants, roles };
+    return { name: kebabCase(raw.title), ...raw, variants };
   }));
 };
 
@@ -96,19 +92,19 @@ const main = async () => {
   await writeColors();
   const css = { primitives: compile("primitives.scss"), semantic: compile("semantic.scss"), channel: compile("channel.scss"), helpers: compile("helpers.scss") };
   const l1 = rootDeclarations(css.primitives);
+  const l2 = rootDeclarations(css.semantic);
   const channels = rootDeclarations(css.channel);
-  const l2 = { ...rootDeclarations(css.semantic), ...channels };
   const schemas = await loadSchemas();
   const generated = schemas.map((s) => ({ schema: s, ...generateComponent(s, l2, channels, vocabulary) }));
 
   const tokens =
     [ ...tokensFromDeclarations(l1, 1, "primitives")
-    , ...tokensFromDeclarations(rootDeclarations(css.semantic), 2, "semantic")
-    , ...tokensFromDeclarations(channels, 2, "channel")
+    , ...tokensFromDeclarations(l2, 2, "semantic")
+    , ...tokensFromDeclarations(channels, 4, "channel")
     , ...generated.flatMap((g) => g.tokens)
     ];
   const generatedTokens = generated.flatMap((g) => g.tokens);
-  const tokensCss = [css.primitives, css.semantic, css.channel, toRootBlock(generatedTokens.filter((t) => t.level === 3)), toRootBlock(generatedTokens.filter((t) => t.level === 4))].join("\n");
+  const tokensCss = [css.primitives, css.semantic, css.channel, toRootBlock(generatedTokens)].join("\n");
   const layer = (name: string) =>
     // Purpose: wrap the CSS of every component in one cascade layer
     `@layer ${name} {\n${generated.filter((g) => g.layer === name).map((g) => `/* ${g.schema.title} */\n${g.css}`).join("\n")}}\n`;
@@ -120,9 +116,9 @@ const main = async () => {
     , layer("wacss.components")
     ].join("\n");
 
-  const components = Object.fromEntries(generated.map(({ schema: s, tokens: t }) => [s.title,
-    { ...(s as any), name: s.name, element: s.element, variants: s.variants, roles: s.roles, states: s.states
-    , channels: Object.fromEntries(s.states.filter((st) => st !== "static").map((st) => [st, t.filter((x) => x.level === 4 && x.name.endsWith(`-${st}`) && x.value !== `var(${x.name.slice(0, -(st.length + 1))})`).map((x) => x.name)]))
+  const components = Object.fromEntries(generated.map(({ schema: s, channels: used }) => [s.title,
+    { ...(s as any), name: s.name, element: s.element, variants: s.variants, states: s.states
+    , channels: used
     , arguments: s.arguments, required: (s as any).required ?? [] }]));
 
   await mkdir(DIST, { recursive: true });

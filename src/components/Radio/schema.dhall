@@ -5,13 +5,11 @@ in  { title = "Radio"
     , description = "One choice from several. Native radio buttons, each with its label beside it, in a Fieldset under a legend; the chosen one takes the accent."
     , categories = [ "Input" ]
     , element = [ "input[type=radio]" ]
-    , variants.secondary = "accent"
+    , variants = [ "tertiary", "secondary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
     , themeableProperties =
       [ "accent-color"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "box-shadow"
       , "opacity"
       , "transition-duration"
@@ -24,7 +22,7 @@ in  { title = "Radio"
         , `block-size` = "1.1em"
         , cursor = "pointer"
         , `outline-style` = "solid"
-        , `transition-property` = "outline-color, box-shadow, opacity"
+        , `transition-property` = "outline, box-shadow, opacity"
         }
       , disabled.cursor = "not-allowed"
       }
@@ -53,9 +51,10 @@ in  { title = "Radio"
     , details =
       [ "The choices are a Fieldset, each a radio button with its label beside it, arranged by the cluster layout helper. The chosen one takes the accent through accent-color. Arrow keys move between the choices, as the browser provides."
       ]
-    , stateEffects = { hover = "No change of its own; the browser draws its hover."
-      , focus = "An accent ring appears."
-      , disabled = "Half opacity; the pointer shows that it is not allowed."
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
     , related = [ "Fieldset", "Checkbox" ]
     , usage =

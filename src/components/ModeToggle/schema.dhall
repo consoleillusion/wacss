@@ -4,9 +4,10 @@ in  { title = "ModeToggle"
     , type = "object"
     , description = "A button that switches the page between light and dark mode and remembers the choice. It says which mode is on."
     , categories = [ "Input" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
+    , values.background-color = "transparent"
     , values.gap = "var(--space)"
     , structuralProperties.static =
       { display = "inline-flex", `align-items` = "center" }

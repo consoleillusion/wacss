@@ -2,18 +2,12 @@ let P = ../prelude.dhall
 
 in  { title = "Notice"
     , type = "object"
-    , description = "A message set apart from the page: a result, a warning, an error or a note. In an intent, its background is that intent color's tint."
+    , description = "A message set apart from the page: a result, a warning, an error or a note. In an intent, its background is that intent color."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "surface"
-      , positive = "positive-tint"
-      , warning = "warning-tint"
-      , danger = "danger-tint"
-      , informational = "informational-tint"
-      }
+    , variants = [ "tertiary", "positive", "warning", "danger", "informational" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background", "color", "border-color", "border-width", "border-radius", "padding", "gap" ]
+      [ "background-color", "color", "border-color", "border-width", "border-radius", "padding", "gap" ]
     , structuralProperties.static =
       { display = "grid", `border-style` = "solid" }
     , arguments =
@@ -21,14 +15,14 @@ in  { title = "Notice"
       //  { heading = P.described "A short first line, in bold."
           , text = P.described "The message. Other content can be given as children instead."
           , variant =
-                  P.choice [ "secondary", "positive", "warning", "danger", "informational" ] "secondary"
-              //  { description = "The notice's intent: none, on the surface, or positive, warning, danger or informational, on that color's tint." }
+                  P.choice [ "tertiary", "positive", "warning", "danger", "informational" ] "tertiary"
+              //  { description = "The notice's intent: none, on the surface, or positive, warning, danger or informational, in that color." }
           , role =
                   P.choice [ "status", "alert", "note" ] "status"
               //  { description = "How assistive technology announces it: status when it appears, alert at once, note not at all." }
           }
     , details =
-      [ "A notice in an intent is drawn on that intent color's tint, the intent color washed into the base, so its text, made from its background as every component's is, stays readable in both modes. Its border is made from its background too."
+      [ "A notice in an intent is drawn in that intent color, so its text, made from its background as every component's is, stays readable in both modes. Its border is made from its background too."
       ]
     , related = [ "Badge" ]
     , usage =

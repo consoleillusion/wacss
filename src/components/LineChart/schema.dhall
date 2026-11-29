@@ -4,9 +4,10 @@ in  { title = "LineChart"
     , type = "object"
     , description = "A line chart: one line for each series, across the x values of the data."
     , categories = [ "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
+    , values.background-color = "transparent"
     , structuralProperties.static = P.chartStructure
     , arguments =
           P.commonAttributes

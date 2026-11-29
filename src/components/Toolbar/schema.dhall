@@ -4,9 +4,10 @@ in  { title = "Toolbar"
     , type = "object"
     , description = "A row of controls that act on the same thing, such as moving between questions. Tab enters and leaves it once; the arrow keys move between its controls."
     , categories = [ "Action" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
+    , values.background-color = "transparent"
     , values.gap = "var(--gap)"
     , structuralProperties.static =
       { display = "flex", `flex-wrap` = "wrap", `align-items` = "center" }

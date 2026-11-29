@@ -4,13 +4,10 @@ in  { title = "Footer"
     , type = "object"
     , description = "The close of a page: the site's mark, a line about it, columns of links, its contact details and the legal small print."
     , categories = [ "Navigation" ]
-    , variants =
-      { secondary = "base"
-      , primary = "accent"
-      }
+    , variants = [ "tertiary", "secondary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -22,6 +19,7 @@ in  { title = "Footer"
       , "line-height"
       , "box-shadow"
       ]
+    , values.link-background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -40,14 +38,11 @@ in  { title = "Footer"
       }
     , parts.link =
       { selector = "a"
-      , role = "clear"
       , themeableProperties =
         [ "color"
         , "text-decoration-color"
         , "text-decoration-thickness"
-        , "outline-color"
-        , "outline-width"
-        , "outline-offset"
+        , "outline"
         , "box-shadow"
         , "transition-duration"
         , "transition-timing-function"
@@ -55,7 +50,7 @@ in  { title = "Footer"
       , structuralProperties.static =
         { `text-underline-offset` = "0.2em"
         , `outline-style` = "solid"
-        , `transition-property` = "color, text-decoration-color, outline-color, box-shadow"
+        , `transition-property` = "color, text-decoration-color, outline, box-shadow"
         }
       }
     , parts.legal =

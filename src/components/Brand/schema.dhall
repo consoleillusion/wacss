@@ -4,7 +4,7 @@ in  { title = "Brand"
     , type = "object"
     , description = "The mark that names a site: a logo, a wordmark and a short line beneath it. It is a link, so the whole mark takes the reader home."
     , categories = [ "Navigation", "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus" ]
     , themeableProperties =
       [ "color"
@@ -13,20 +13,18 @@ in  { title = "Brand"
       , "font-weight"
       , "line-height"
       ]
+    , values.link-background-color = "transparent"
     , structuralProperties.static =
       { display = "flex"
       , `align-items` = "center"
       }
     , parts.link =
       { selector = "a"
-      , role = "clear"
       , themeableProperties =
         [ "color"
         , "text-decoration-color"
         , "text-decoration-thickness"
-        , "outline-color"
-        , "outline-width"
-        , "outline-offset"
+        , "outline"
         , "box-shadow"
         , "transition-duration"
         , "transition-timing-function"
@@ -35,7 +33,7 @@ in  { title = "Brand"
         { `text-decoration-line` = "none"
         , `text-underline-offset` = "0.2em"
         , `outline-style` = "solid"
-        , `transition-property` = "color, text-decoration-color, outline-color, box-shadow"
+        , `transition-property` = "color, text-decoration-color, outline, box-shadow"
         }
       }
     , parts.logo =
@@ -63,8 +61,8 @@ in  { title = "Brand"
       [ "The logo, name and subtitle sit inside one anchor, laid out by the cluster layout helper. Because a Brand is not a Link, its anchor draws no underline; it keeps the focus ring and the color of everything around it."
       ]
     , stateEffects =
-      { hover = "The mark's text takes the accent color."
-      , focus = "An accent ring appears."
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
       }
     , related = [ "NavBar", "Footer", "Link" ]
     , usage =

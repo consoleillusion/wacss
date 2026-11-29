@@ -5,9 +5,10 @@ in  { title = "Fieldset"
     , description = "A group of related controls under one legend, such as the choices of a question. Disabled, it disables every control in it."
     , categories = [ "Input" ]
     , element = [ "fieldset" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties = [ "gap", "opacity", "transition-duration", "transition-timing-function" ]
+    , values.background-color = "transparent"
     , structuralProperties =
       { static = { display = "grid", `transition-property` = "opacity" }
       , disabled.cursor = "not-allowed"
@@ -28,7 +29,7 @@ in  { title = "Fieldset"
     , details =
       [ "It is the native fieldset element, whose frame the reset removes; its controls are laid out in a grid with the gap between them. Its legend is a part, set in the interface weight above the controls. Disabling the fieldset disables every control in it, as the browser does, and dims the group."
       ]
-    , stateEffects.disabled = "Half opacity; the pointer shows that it is not allowed."
+    , stateEffects.disabled = "It fades to half opacity; the pointer shows that it is not allowed."
     , related = [ "Radio", "Checkbox", "Form" ]
     , usage =
       [ ''

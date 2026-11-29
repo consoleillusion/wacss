@@ -15,13 +15,13 @@ const load = (child?: Child) => {
 const {
   icon = { component: "Icon", data: { name: "check" } },
   items = [],
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
 const Icon = load(icon);
-const classes = ["check-list", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["check-list", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <ul class={classes} {...rest}>
   {items.map((item: string) => (

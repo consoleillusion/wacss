@@ -130,6 +130,11 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
 
   // Property defaults, for properties that are not colors.
   --text-decoration-thickness: max(1px, 0.06em);
+  --background-color: transparent;
+  --accent-color: var(--color-accent);
+  --fill: currentColor;
+  --rotate: none;
+  --outline: var(--outline-width) solid transparent;
   --max-inline-size: var(--measure);
   --border-width: var(--border-width-base);
   --border-block-end-width: var(--border-width);
@@ -164,18 +169,14 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --animation-duration: var(--duration-turn);
   --transition-timing-function: var(--easing);
   --animation-name: none;
-  // A repeating animation waits until hover sets it running.
-  --animation-play-state: paused;
+  // A repeating animation runs; nothing outside the component changes it.
+  --animation-play-state: running;
 
   // Interaction parameters.
   --interaction: var(--color-white);
   --mix-hover: var(--mix-base);
-  --mix-highlighted: calc(var(--mix-base) - var(--mix-step));
-  --mix-open: var(--mix-base);
   --scale-active: calc(1 - var(--scale-step));
-  --scale-pressed: calc(1 - var(--scale-step));
   --opacity-disabled: calc(var(--opacity-base) - var(--opacity-step) * 2);
-  --opacity-loading: calc(var(--opacity-base) - var(--opacity-step));
   --ring: var(--color-ring);
   // Selected text: the pop, with text its inverse, as a component's text is its background's.
   --selection: var(--color-pop);

@@ -4,10 +4,10 @@ in  { title = "MobileNav"
     , type = "object"
     , description = "A compact navigation for narrow screens: a toggle that discloses the page's links beneath it. The toggle says whether it is open, so the menu's state is a real condition, not a styling argument."
     , categories = [ "Navigation" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static", "open" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -15,6 +15,9 @@ in  { title = "MobileNav"
       , "padding-inline"
       , "gap"
       ]
+    , values.background-color = "transparent"
+    , values.toggle-background-color = "transparent"
+    , values.link-background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -22,7 +25,7 @@ in  { title = "MobileNav"
     , parts.toggle =
       { selector = "button"
       , themeableProperties =
-        [ "background"
+        [ "background-color"
         , "color"
         , "border-color"
         , "border-width"
@@ -58,14 +61,11 @@ in  { title = "MobileNav"
       }
     , parts.link =
       { selector = "a"
-      , role = "clear"
       , themeableProperties =
         [ "color"
         , "text-decoration-color"
         , "text-decoration-thickness"
-        , "outline-color"
-        , "outline-width"
-        , "outline-offset"
+        , "outline"
         , "box-shadow"
         , "transition-duration"
         , "transition-timing-function"
@@ -73,7 +73,7 @@ in  { title = "MobileNav"
       , structuralProperties.static =
         { `text-decoration-line` = "none"
         , `outline-style` = "solid"
-        , `transition-property` = "color, text-decoration-color, outline-color, box-shadow"
+        , `transition-property` = "color, text-decoration-color, outline, box-shadow"
         }
       }
     , arguments =

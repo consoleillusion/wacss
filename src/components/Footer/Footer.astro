@@ -21,14 +21,14 @@ const {
   contact = [],
   copyright,
   legal = [],
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
 const Brand = load(brand);
 const brandData = brand?.data ?? {};
-const classes = ["footer", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["footer", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <footer class={classes} {...rest}>
   <div class="center stack">

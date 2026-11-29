@@ -2,7 +2,7 @@
 
 ## Working rules
 
-- The book (`design/book.typ` and its chapters, one folder per part) is the specification. Build only what it states; when something it needs is not stated, ask before adding it.
+- The book (`design/index.typ` and its Markdown chapters, one folder per part) is the specification. Build only what it states; when something it needs is not stated, ask before adding it.
 - A component shows another component only by receiving it as data, `{ component, data }`. Inner elements that are not components are plain HTML, styled by element components and inheritance and arranged with layout helpers. There are no part components and no descendant rules.
 - The build stops only where the CSS it writes would be broken. Add no other checks, rules or tests.
 - Verify work by looking at it: the demo site in a browser, the book as rendered pages.
@@ -94,16 +94,17 @@
 - [x] Component categories defined in `vocabulary.dhall` with what makes a component one, and listed in the book; Content renamed Display; Chip and ModeToggle are inputs, Link navigation, Toolbar action
 - [x] The spec reads what the code holds: the component list from the generator, states (with selectors, pointer flag and meaning), variants (with meaning), the interactive elements and the color properties from `vocabulary.dhall`, the channel table from the channel tokens, the build commands from `package.json`, glossary names from the data; a generated token reference holds every L1 and L2 value, and the prose quotes values from it
 - [x] Charts: the accent, then the pop, then the intent colors
+- [x] Channel migration: L3 is one slot per themable property (`--<component>-<key>`), with no variant or state in its name; L4 channel tokens (`--<condition>-<property>`) in `channel.scss` hold each variant's and state's effect (variant `background-color`, hover `box-shadow`, focus `outline`, active `transform`, open `rotate`, current `font-weight`, disabled `opacity`, buffering `filter`). Removed color roles and per-component role maps, `stateValues`, the L4 matrix, state-specific L4 tokens, role-specific state colors, `pressed` and `loading` (now `buffering`). Default variant `tertiary` is surface, `secondary` accent, `primary` pop, the intent variants their colors and `inverse` black. Hover and focus own different properties so both rings show together; the one-channel-per-condition map is a user-selectable default, remappable in `channel.scss`, and conditions true at the same time must stay orthogonal.
 
 ## Next
 
 - [ ] Decide whether the book computes its colors from `palettes.dhall` itself, without `palette-swatches` and a browser; that needs the `derived` rules held as numbers rather than CSS strings
 
-- [ ] Decide how the secondary variant shows the accent at full strength (today: ring, selection and border tint only)
+- [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
 - [ ] Contrast check in the build (currently checked by hand from design/palettes.json)
-- [ ] Minified stylesheet with mangled L3/L4 names
+- [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
 - [ ] Remaining layout helpers if needed (sidebar, switcher, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
 - [ ] Form: fields for `object` and `array` properties (today they have none)

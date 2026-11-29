@@ -11,10 +11,10 @@ in  { title = "Select"
     , description = "A choice of one value from a list. A native select with a label, driven by data."
     , categories = [ "Input" ]
     , element = [ "select" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -22,9 +22,7 @@ in  { title = "Select"
       , "padding-block"
       , "padding-inline"
       , "font-size"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "opacity"
       , "transition-duration"
       , "transition-timing-function"
@@ -35,7 +33,7 @@ in  { title = "Select"
         , `border-style` = "solid"
         , `outline-style` = "solid"
         , cursor = "pointer"
-        , `transition-property` = "background, outline-color, box-shadow, opacity"
+        , `transition-property` = "background-color, outline, box-shadow, opacity"
         }
       , disabled.cursor = "not-allowed"
       }
@@ -63,7 +61,11 @@ in  { title = "Select"
       ]
     , argumentNotes = [ "Any other attribute is passed through to the select."
       ]
-    , stateEffects = P.controlStateEffects
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
+      }
     , usage =
       [ ''
         <Select label="Palette" options={["kinari", "matcha", "aizome", "sakura"]} value="kinari" />

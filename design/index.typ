@@ -1,10 +1,10 @@
 // wacss specification: the book.
 //
 // This file is the only entrypoint and the only place with styling. The chapter
-// files (*.typ next to this one) hold content only.
+// files (*.md next to this one) hold content only.
 //
-//   typst compile book.typ                       -> light mode (default)
-//   typst compile --input mode=dark book.typ     -> dark mode
+//   typst compile index.typ                       -> light mode (default)
+//   typst compile --input mode=dark index.typ     -> dark mode
 //
 // The modes are the dictionaries in `modes`.
 
@@ -21,11 +21,45 @@
 ]
 #let status = "Draft"
 
+// Chapters are Markdown, rendered into this book by cmarker. Their Typst expressions are
+// evaluated with the shared data in scope, so values are still read from the generator.
+#import "@preview/cmarker:0.1.10" as cmarker
+#import "data.typ" as data
+#import "palette-data.typ" as palette-data
+#import "palette-pages.typ": palette-pages
+
 // Each component's chapter is laid out by components/component.typ from its schema.dhall.
 // Typst cannot list a folder, so the components are named here, in the order of their chapters.
-#import "data.typ": component-titles
 // Every component, in name order, read from what the generator found in src/components.
-#let components = component-titles
+#let components = data.component-titles
+
+// The data and helpers available to raw Typst expressions inside the Markdown chapters.
+#let markdown-scope = (
+  listed: data.listed,
+  title-case: data.title-case,
+  quoted: data.quoted,
+  token: data.token,
+  resolved: data.resolved,
+  measure: data.measure,
+  vocabulary: data.vocabulary,
+  colors: data.colors,
+  tokens: data.tokens,
+  generated: data.generated,
+  scripts: data.scripts,
+  component-titles: data.component-titles,
+  num: palette-data.num,
+  names: palette-data.names,
+  palette-list: palette-data.palette-list,
+  decor: palette-data.decor,
+  intent: palette-data.intent,
+  derived: palette-data.derived,
+  swatches: palette-data.swatches,
+  exact: palette-data.exact,
+  luminance: palette-data.luminance,
+  contrast: palette-data.contrast,
+  lowest: palette-data.lowest,
+  ratio: palette-data.ratio,
+)
 
 // Each part is a level-1 heading; each file's own headings nest beneath it. An entry
 // "schema:<Title>" is a component chapter, laid out from that component's schema.
@@ -290,9 +324,20 @@
 #for (part-title, files) in parts {
   heading(level: 1)[#part-title]
   for f in files {
-    [
-      #set heading(offset: 1)
-      #if f.starts-with("schema:") { component-chapter(f.slice(7)) } else { include (f + ".typ") }
-    ]
+    if f.starts-with("schema:") {
+      [
+        #set heading(offset: 1)
+        #component-chapter(f.slice(7))
+      ]
+    } else {
+      cmarker.render(
+        read(f + ".md"),
+        scope: markdown-scope,
+        h1-level: 2,
+        heading-labels: none,
+        set-document-title: false,
+      )
+      if f == "aesthetics/palettes" { palette-pages() }
+    }
   }
 }

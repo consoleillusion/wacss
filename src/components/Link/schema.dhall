@@ -2,28 +2,27 @@ let P = ../prelude.dhall
 
 in  { title = "Link"
     , type = "object"
-    , description = "A link to another page or place. Every plain anchor is styled as one; its underline takes the accent on hover, and the current page's link reads heavier."
+    , description = "A link to another page or place. Every plain anchor is styled as one; it is underlined, and the current page's link reads heavier."
     , categories = [ "Navigation" ]
     , element = [ "a:not([data-button-root])" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "current" ]
     , themeableProperties =
       [ "color"
       , "text-decoration-color"
       , "text-decoration-thickness"
       , "font-weight"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "box-shadow"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { `text-decoration-line` = "underline"
       , `text-underline-offset` = "0.2em"
       , `outline-style` = "solid"
-      , `transition-property` = "text-decoration-color, outline-color, box-shadow"
+      , `transition-property` = "text-decoration-color, outline, box-shadow"
       }
     , arguments =
           P.commonAttributes
@@ -38,8 +37,8 @@ in  { title = "Link"
       [ "It is underlined, with the underline drawn as a hairline."
       ]
     , stateEffects =
-      { hover = "The underline turns to the accent."
-      , focus = "An accent ring appears."
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
       , current = "The text reads in the heading weight."
       }
     , usage = [ "<Link href=\"/guide\" label=\"Read the guide\" />"

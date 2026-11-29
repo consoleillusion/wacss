@@ -4,13 +4,10 @@ in  { title = "Feature"
     , type = "object"
     , description = "One of a set of short selling points: a symbol, a heading and a sentence. On its own it reads as a note; in a grid it explains what a service offers."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "clear"
-      , primary = "surface"
-      }
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -19,6 +16,7 @@ in  { title = "Feature"
       , "gap"
       , "box-shadow"
       ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -26,7 +24,7 @@ in  { title = "Feature"
     , parts.figure =
       { selector = "[data-feature-figure]"
       , themeableProperties =
-        [ "background"
+        [ "background-color"
         , "color"
         , "border-color"
         , "border-width"

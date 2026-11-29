@@ -14,17 +14,15 @@ in  { title = "StreetMap"
     , type = "object"
     , description = "A map of streets and places from OpenStreetMap, centred where it is told, that can be dragged and zoomed, with markers."
     , categories = [ "Display" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "focus" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "border-color"
       , "border-width"
       , "border-radius"
       , "accent-color"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "transition-duration"
       , "transition-timing-function"
       ]
@@ -36,7 +34,7 @@ in  { title = "StreetMap"
       , overflow = "hidden"
       , `border-style` = "solid"
       , `outline-style` = "solid"
-      , `transition-property` = "outline-color"
+      , `transition-property` = "outline"
       }
     , arguments =
           P.commonAttributes
@@ -57,7 +55,7 @@ in  { title = "StreetMap"
       , "Each marker is a dot in the map's accent-color, by default the accent; under the pointer it shows its label. The map is drawn when its script runs; until then, and without JavaScript, the element holds a link to the same place on openstreetmap.org."
       , "The tiles are images from tile.openstreetmap.org, so the map needs the network, and a page that limits where images come from must allow that host. Where a tile cannot load, the map says so in its corner, with a link to the same place on openstreetmap.org, instead of showing an empty grey frame."
       ]
-    , stateEffects.focus = "An accent ring appears."
+    , stateEffects.focus = "The focus outline appears."
     , usage =
       [ ''
         <StreetMap client:load lat={-41.2865} long={174.7762} zoom={13}

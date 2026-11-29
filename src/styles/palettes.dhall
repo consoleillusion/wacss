@@ -51,30 +51,32 @@ in  { palettes =
             }
           ]
         : List Palette
+-- The colors show the emphasized elements in order
+-- base, surface, accent, pop
     , decor =
           [ { name = "base"
-            , use = "The background of the page. Close to neutral, with a trace of the palette's hue."
+            , use = "Least emphasized. The background of the page. Close to neutral, with a trace of the palette's hue."
             , turn = 0
-            , light = { lightness = 0.985, chroma = 0.001 }
-            , dark = { lightness = 0.2, chroma = 0.002 }
+            , light = { lightness = 0.985, chroma = 0.0015 }
+            , dark = { lightness = 0.19, chroma = 0.001 }
             }
           , { name = "surface"
-            , use = "Raised surfaces such as cards, panels and inputs: a step lighter than the base in both modes, so a raised panel reads as lifted toward the light."
+            , use = "For areas that are meant to draw attention. Raised surfaces such as cards, panels and inputs: a step lighter than the base in both modes, so a raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
             , turn = 0
-            , light = { lightness = 0.995, chroma = 0.002 }
-            , dark = { lightness = 0.22, chroma = 0.003 }
+            , light = { lightness = 0.995, chroma = 0.0015 }
+            , dark = { lightness = 0.21, chroma = 0.001 }
             }
           , { name = "accent"
-            , use = "The color the palette is named for, at full strength: the fill of the default variant, such as a secondary Button, and the focus ring."
+            , use = "For components that are meant to draw focus. The color the palette is named for. The fill of the default variant, such as a secondary Button, and the focus ring."
             , turn = 0
             , light = { lightness = 0.6, chroma = 0.07 }
-            , dark = { lightness = 0.75, chroma = 0.06 }
+            , dark = { lightness = 0.55, chroma = 0.06 }
             }
           , { name = "pop"
-            , use = "A second accent, for critical emphasis: the fill of the primary variant, for calls to action, and of selected text."
+            , use = "For components that are meant to be the primary focus. The second accent, for critical emphasis: the fill of the primary variant, for calls to action, and of selected text."
             , turn = 15
-            , light = { lightness = 0.8, chroma = 0.12 }
-            , dark = { lightness = 0.9, chroma = 0.11 }
+            , light = { lightness = 0.80, chroma = 0.12 }
+            , dark = { lightness = 0.75, chroma = 0.11 }
             }
           ]
         : List Decor
@@ -87,6 +89,6 @@ in  { palettes =
             ]
           : List Intent
       , light = { lightness = 0.4, chroma = 0.09 } : Tone
-      , dark = { lightness = 0.7, chroma = 0.09 } : Tone
+      , dark = { lightness = 0.3, chroma = 0.09 } : Tone
       }
     }

@@ -4,7 +4,7 @@ in  { title = "Accordion"
     , type = "object"
     , description = "Collapsible sections. Wraps the bits-ui Accordion. Each item's trigger is a button, styled as a tertiary Button; its body is text or another component given as data, and slides open and closed."
     , categories = [ "Display" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "open" ]
     , themeableProperties =
       [ "color"

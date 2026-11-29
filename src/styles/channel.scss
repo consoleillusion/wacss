@@ -1,53 +1,43 @@
-// L2 — Channels. Hand-authored, composed from L1 and L2.
+// L4 — Variant and state channels. Hand-authored, composed from L1 and L2.
 //
-// A channel is what a state changes. Every token here is named
-//   --<state>-<slot>            the value the state applies
-//   --<state>-<slot>-toward     (color properties) the color to mix toward
-//   --<state>-<slot>-amount     (color properties) how much of it to mix
-// where <slot> is a property ("background"), or a pseudo-element and a property
-// ("after-transform"), exactly as it appears in component token names.
-//
-// The set of tokens in this file is the channel map: a state changes exactly the
-// properties named here, and only on components that list that property.
+// A channel is one condition and the single CSS property it changes. Every token here is named
+//   --<condition>-<property>
+// where <condition> is a variant or a state and <property> is the CSS property it owns. The
+// defaults give each condition exactly one channel; a library user can choose others by adding or
+// renaming tokens here and rebuilding. Because conditions that can be true together must own
+// different properties, channels compose: focus's outline and hover's box-shadow can both be seen.
 :root {
-  // hover: tint the fill, and draw a ring that moves out from the edge as it fades in. The
-  // ring is a box-shadow, so the outline stays free for the focus ring.
-  --hover-background-toward: var(--interaction);
-  --hover-background-amount: var(--mix-hover);
+  // Variants. Tertiary is the default and needs no class; it is the quiet surface fill.
+  --tertiary-background-color: var(--color-surface);
+  --secondary-background-color: var(--color-accent);
+  --primary-background-color: var(--color-pop);
+  --positive-background-color: var(--color-positive);
+  --warning-background-color: var(--color-warning);
+  --danger-background-color: var(--color-danger);
+  --informational-background-color: var(--color-informational);
+  --inverse-background-color: var(--color-black);
+
+  // hover: draw the ring that moves out from the edge as it fades in. It is a box-shadow, so it
+  // is orthogonal to the focus outline and the two can be seen together.
   --hover-box-shadow:
     0 0 0 var(--ring-gap) var(--color-base),
     0 0 0 calc(var(--ring-gap) + var(--outline-width)) var(--ring);
 
-  // hover: draw the underline in the accent.
-  --hover-text-decoration-color-toward: var(--color-accent);
-  --hover-text-decoration-color-amount: 100%;
-
-  // hover: set running what was paused, such as a Globe's turn.
-  --hover-animation-play-state: running;
-
-  // focus: draw the ring.
-  --focus-outline-color: var(--ring);
+  // focus: draw the ring with the outline, which is free because hover uses a shadow.
+  --focus-outline: var(--outline-width) solid var(--ring);
 
   // active: press in.
   --active-transform: scale(var(--scale-active));
 
+  // open: turn the disclosure chevron.
+  --open-rotate: 0.5turn;
+
   // current: the page you are on reads heavier.
   --current-font-weight: var(--font-weight-heading);
-
-  // pressed: a selected toggle takes the accent.
-  --pressed-background-toward: var(--color-accent);
-  --pressed-background-amount: 100%;
-  --pressed-border-color-toward: var(--color-accent);
-  --pressed-border-color-amount: 100%;
-  --pressed-color-toward: oklch(from var(--pressed-background-toward) calc(1 - l) c h);
-  --pressed-color-amount: 100%;
 
   // disabled: fade.
   --disabled-opacity: var(--opacity-disabled);
 
-  // loading: desaturate.
-  --loading-filter: saturate(50%);
-
-  // open: turn the disclosure chevron.
-  --open-after-transform: rotate(0.5turn);
+  // buffering: desaturate while waiting for work to finish.
+  --buffering-filter: saturate(50%);
 }

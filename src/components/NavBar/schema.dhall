@@ -4,10 +4,10 @@ in  { title = "NavBar"
     , type = "object"
     , description = "The bar across the top of a site: its title, links to its sections, and controls at the far end, all given as data."
     , categories = [ "Navigation" ]
-    , variants.secondary = "base"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background", "color", "border-color", "border-block-end-width", "padding-block" ]
+      [ "background-color", "color", "border-color", "border-block-end-width", "padding-block" ]
     , structuralProperties.static =
       { display = "block", `border-block-end-style` = "solid" }
     , arguments =

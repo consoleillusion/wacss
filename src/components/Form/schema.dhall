@@ -5,9 +5,10 @@ in  { title = "Form"
     , description = "A form generated from a JSON Schema: one field for each property, using the input component that fits its type, then a submit button."
     , categories = [ "Input" ]
     , element = [ "form" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "max-inline-size" ]
+    , values.background-color = "transparent"
     , structuralProperties.static.display = "grid"
     , arguments =
           P.commonAttributes

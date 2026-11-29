@@ -5,7 +5,7 @@
     value,
     max = 1,
     text,
-    variant = "secondary",
+    variant = "tertiary",
     id,
     class: className = "",
     ...restProps
@@ -14,7 +14,7 @@
     value?: number;
     max?: number;
     text?: string;
-    variant?: "secondary" | "positive" | "warning" | "danger" | "informational";
+    variant?: "tertiary" | "secondary" | "positive" | "warning" | "danger" | "informational";
     id?: string;
     class?: string;
     [key: string]: unknown;
@@ -25,6 +25,6 @@
 
 <div class={className || "stack"}>
   {#if label}<label for={barId}>{label}</label>{/if}
-  <progress {...restProps} id={barId} class={variant === "secondary" ? undefined : variant} {value} {max}></progress>
+  <progress {...restProps} id={barId} class={variant === "tertiary" ? undefined : variant} {value} {max}></progress>
   {#if text}<small>{text}</small>{/if}
 </div>

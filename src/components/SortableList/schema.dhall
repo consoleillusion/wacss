@@ -4,7 +4,7 @@ in  { title = "SortableList"
     , type = "object"
     , description = "A list to put in order: drag an item to its place, or move it with its up and down buttons or with Alt and the arrow keys."
     , categories = [ "Input" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties = [ "gap", "opacity" ]
     , structuralProperties =
@@ -19,9 +19,8 @@ in  { title = "SortableList"
     , parts =
       { item =
         { selector = "li"
-        , role = "surface"
         , themeableProperties =
-          [ "background", "color", "border-color", "border-width", "border-radius", "padding-block", "padding-inline", "gap", "outline-color", "outline-width", "outline-offset", "transition-duration", "transition-timing-function" ]
+          [ "background-color", "color", "border-color", "border-width", "border-radius", "padding-block", "padding-inline", "gap", "outline", "transition-duration", "transition-timing-function" ]
         , structuralProperties.static =
           { position = "relative"
           , display = "flex"
@@ -40,7 +39,8 @@ in  { title = "SortableList"
         }
       }
     , values =
-      { gap = "var(--gap)"
+      { background-color = "transparent"
+      , gap = "var(--gap)"
       , item-gap = "var(--gap)"
       , item-transition-duration = "var(--duration-surface)"
       , item-transition-timing-function = "var(--easing)"
@@ -66,7 +66,7 @@ in  { title = "SortableList"
     , details =
       [ "An ordered list whose items, a part named item, are on the surface. An item is dragged with the pointer, mouse, pen or touch: it follows the pointer, and the others glide aside to make room as it passes their middle; let go, it settles into its place. An item moved by its buttons or keys glides to its new place in the same way. Every glide takes the item's transition duration and timing function, its component tokens, by default the surface duration and the easing; with reduced motion they are instant. Each item also has up and down buttons, tertiary Buttons, and, while it has focus, Alt with the up or down arrow moves it. Every move is announced to assistive technology. It needs no library of its own."
       ]
-    , stateEffects.disabled = "Half opacity; nothing can be moved."
+    , stateEffects.disabled = "It fades to half opacity; nothing can be moved."
     , related = [ "Button" ]
     , usage =
       [ ''

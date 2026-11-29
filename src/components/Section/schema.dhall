@@ -4,14 +4,10 @@ in  { title = "Section"
     , type = "object"
     , description = "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given in its slot. It is the full-width surface behind a call to action."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "surface"
-      , primary = "accent"
-      , tertiary = "base"
-      }
+    , variants = [ "tertiary", "secondary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -22,6 +18,7 @@ in  { title = "Section"
       , "gap"
       , "box-shadow"
       ]
+    , values.link-background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -39,14 +36,11 @@ in  { title = "Section"
       }
     , parts.link =
       { selector = "a"
-      , role = "clear"
       , themeableProperties =
         [ "color"
         , "text-decoration-color"
         , "text-decoration-thickness"
-        , "outline-color"
-        , "outline-width"
-        , "outline-offset"
+        , "outline"
         , "box-shadow"
         , "transition-duration"
         , "transition-timing-function"
@@ -54,7 +48,7 @@ in  { title = "Section"
       , structuralProperties.static =
         { `text-underline-offset` = "0.2em"
         , `outline-style` = "solid"
-        , `transition-property` = "color, text-decoration-color, outline-color, box-shadow"
+        , `transition-property` = "color, text-decoration-color, outline, box-shadow"
         }
       }
     , arguments =
@@ -76,12 +70,12 @@ in  { title = "Section"
               }
           }
     , details =
-      [ "The band spans the page; a center helper keeps its content to the reading measure. Its colour comes from the variant, while an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions and the primary variant."
+      [ "The band spans the page; a center helper keeps its content to the reading measure. Its colour comes from the variant, while an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions and the secondary variant."
       ]
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =
       [ ''
-        <Section variant="primary" centered title="Ready to Book Your Treatment?"
+        <Section variant="secondary" centered title="Ready to Book Your Treatment?"
           text="Contact us today to schedule your personalised spa experience."
           actions={[{ component: "Button", data: { variant: "primary", label: "Book Now", href: "/contact" } }]} />''
       ]

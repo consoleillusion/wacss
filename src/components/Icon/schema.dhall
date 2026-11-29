@@ -4,7 +4,7 @@ in  { title = "Icon"
     , type = "object"
     , description = "A small outline symbol drawn from the library's small set of paths. It takes the color and size of the text beside it, and stays hidden from assistive technology unless it is given a label of its own."
     , categories = [ "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "color"
@@ -12,6 +12,7 @@ in  { title = "Icon"
       , "line-height"
       , "opacity"
       ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { display = "inline-block"
       , `inline-size` = "1em"

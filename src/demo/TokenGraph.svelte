@@ -10,7 +10,7 @@
   import Select from "../components/Select/Select.svelte";
 
   type Token = { name: string; level: number; value: string; group: string; refs: string[] };
-  type Data = { tokens: Token[]; components: Record<string, { name: string }> };
+  type Data = { tokens: Token[]; components: Record<string, { name: string; variants: string[]; channels: Record<string, string[]> }> };
   let { data, titles, initial = "Button" }: { data: Data; titles: string[]; initial?: string } = $props();
 
   const byName = new Map(data.tokens.map((t) => [t.name, t]));
@@ -35,10 +35,14 @@
   };
 
   const scope = $derived.by(() => {
-    // Purpose: the component's own L3/L4 tokens and everything they reference, down to L1
-    const name = data.components[selected]!.name;
-    const own = data.tokens.filter((t) => t.level >= 3 && t.group === name).map((t) => t.name);
-    return walk(own, (n) => byName.get(n)!.refs);
+    // Purpose: the component's own L3 tokens, the L4 channels it uses, and everything they reference
+    const info = data.components[selected]!;
+    const own = data.tokens.filter((t) => t.level === 3 && t.group === info.name).map((t) => t.name);
+    const channels = [
+      ...info.variants.map((v) => `--${v}-background-color`),
+      ...Object.entries(info.channels).flatMap(([state, properties]) => properties.map((p) => `--${state}-${p}`)),
+    ].filter((n) => byName.has(n));
+    return walk([...own, ...channels], (n) => byName.get(n)!.refs);
   });
 
   // The picked token's relations: the tokens it affects (its dependents, recursively) and the

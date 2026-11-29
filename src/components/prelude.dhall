@@ -58,13 +58,13 @@ let chartStructure =
       }
 
 let controlStateEffects =
-      { hover = "The background moves toward the interaction color."
-      , focus = "An accent ring appears."
-      , disabled = "Half opacity; the pointer shows that it is not allowed."
+      { hover = "The hover ring is drawn with box-shadow."
+      , focus = "The focus ring is drawn with the outline, orthogonally to hover."
+      , disabled = "It fades; the pointer shows that it is not allowed."
       }
 
 let controlProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -72,9 +72,7 @@ let controlProperties =
       , "padding-block"
       , "padding-inline"
       , "font-size"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "box-shadow"
       , "opacity"
       , "transition-duration"
@@ -86,7 +84,7 @@ let controlStructure =
         { font = "inherit"
         , `border-style` = "solid"
         , `outline-style` = "solid"
-        , `transition-property` = "background, outline-color, box-shadow, opacity"
+        , `transition-property` = "background-color, outline, box-shadow, opacity"
         }
       , disabled.cursor = "not-allowed"
       }

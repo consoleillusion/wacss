@@ -5,13 +5,7 @@ in  { title = "Progress"
     , description = "How far a task has come: a native progress bar, with a label above it and a line of text below. Its bar takes the accent, or an intent color."
     , categories = [ "Display" ]
     , element = [ "progress" ]
-    , variants =
-      { secondary = "accent"
-      , positive = "positive"
-      , warning = "warning"
-      , danger = "danger"
-      , informational = "informational"
-      }
+    , variants = [ "tertiary", "secondary", "positive", "warning", "danger", "informational" ]
     , states = [ "static" ]
     , themeableProperties = [ "accent-color", "block-size" ]
     , values.block-size = "calc(var(--space) * 2)"
@@ -23,7 +17,7 @@ in  { title = "Progress"
           , max = P.numberWith 1.0 // { description = "How much there is to do." }
           , text = P.described "A line below the bar, such as 7 correct of 9 answered."
           , variant =
-                  P.choice [ "secondary", "positive", "warning", "danger", "informational" ] "secondary"
+                  P.choice [ "tertiary", "secondary", "positive", "warning", "danger", "informational" ] "tertiary"
               //  { description = "The bar's color: the accent, or an intent color." }
           }
     , details =

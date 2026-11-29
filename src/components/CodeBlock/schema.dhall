@@ -4,10 +4,10 @@ in  { title = "CodeBlock"
     , type = "object"
     , description = "A block of code, highlighted, with a button that copies it."
     , categories = [ "Display" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"

@@ -18,13 +18,13 @@ const PATHS: Record<string, string> = {
 const {
   name = "sparkles",
   label,
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
 const path = PATHS[name] ?? PATHS.sparkles!;
-const classes = ["icon", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["icon", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <svg
   class={classes}

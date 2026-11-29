@@ -4,14 +4,10 @@ in  { title = "Hero"
     , type = "object"
     , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a colour or over a photograph, with a wash that keeps its text readable."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "inverse"
-      , primary = "accent"
-      , tertiary = "surface"
-      }
+    , variants = [ "tertiary", "secondary", "inverse" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -52,7 +48,7 @@ in  { title = "Hero"
     , parts.eyebrow =
       { selector = "[data-hero-eyebrow]"
       , themeableProperties =
-        [ "background"
+        [ "background-color"
         , "color"
         , "border-color"
         , "border-width"

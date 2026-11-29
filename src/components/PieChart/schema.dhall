@@ -4,9 +4,10 @@ in  { title = "PieChart"
     , type = "object"
     , description = "A pie chart: one slice for each row, sized by its value."
     , categories = [ "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
+    , values.background-color = "transparent"
     , structuralProperties.static = P.chartStructure
     , arguments =
           P.commonAttributes

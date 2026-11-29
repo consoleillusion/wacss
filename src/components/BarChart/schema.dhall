@@ -4,9 +4,10 @@ in  { title = "BarChart"
     , type = "object"
     , description = "A bar chart: one bar for each row, or a group of bars, one for each series."
     , categories = [ "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
+    , values.background-color = "transparent"
     , structuralProperties.static = P.chartStructure
     , arguments =
           P.commonAttributes

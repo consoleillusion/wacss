@@ -22,13 +22,13 @@ const {
   text,
   actions = [],
   centered = false,
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   style,
   ...rest
 } = Astro.props as Record<string, any>;
 
-const classes = ["hero", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["hero", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 const styles = [
   image ? `--hero-image: url('${image}');` : "",
   centered ? "justify-items: center; text-align: center;" : "",

@@ -4,7 +4,7 @@ in  { title = "Stat"
     , type = "object"
     , description = "A number that matters, large, with a label beneath saying what it counts."
     , categories = [ "Display" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap", "font-size" ]
     , structuralProperties.static = { display = "grid", `justify-items` = "start" }
@@ -13,7 +13,8 @@ in  { title = "Stat"
       , themeableProperties = [ "font-size", "font-weight", "line-height" ]
       }
     , values =
-      { value-font-size = "var(--font-size-heading)"
+      { background-color = "transparent"
+      , value-font-size = "var(--font-size-heading)"
       , value-font-weight = "var(--font-weight-heading)"
       , value-line-height = "var(--line-height-heading)"
       , gap = "0"

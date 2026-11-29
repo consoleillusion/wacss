@@ -4,10 +4,10 @@ in  { title = "Card"
     , type = "object"
     , description = "A surface for one piece of content: a figure showing another component, then a header, text and a footer."
     , categories = [ "Display" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -47,7 +47,7 @@ in  { title = "Card"
       [ ''
         <Card
           header="Button"
-          text="An action, in four variants."
+          text="An action, in five variants."
           figure={{ component: "Button", data: { variant: "primary", label: "Save" } }}
           footer={{ component: "Button", data: { label: "Open component", href: "/component/button" } }}
         />''

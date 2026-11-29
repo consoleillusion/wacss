@@ -5,12 +5,12 @@ const {
   rating = 5,
   name,
   location,
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
-const classes = ["testimonial", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["testimonial", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 const stars = Math.max(0, Math.min(5, Number(rating) || 0));
 ---
 <figure class={classes} {...rest}>

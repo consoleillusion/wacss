@@ -5,9 +5,23 @@ in  { title = "TextInput"
     , description = "Text entered on one line: text, email, url, password, tel or search. A native input with its label."
     , categories = [ "Input" ]
     , element = [ "input:not([type])", "input[type=text]", "input[type=email]", "input[type=url]", "input[type=password]", "input[type=tel]", "input[type=search]" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
-    , themeableProperties = P.controlProperties
+    , themeableProperties =
+      [ "background-color"
+      , "color"
+      , "border-color"
+      , "border-width"
+      , "border-radius"
+      , "padding-block"
+      , "padding-inline"
+      , "font-size"
+      , "outline"
+      , "box-shadow"
+      , "opacity"
+      , "transition-duration"
+      , "transition-timing-function"
+      ]
     , structuralProperties = P.controlStructure
     , arguments =
           P.fieldAttributes
@@ -23,7 +37,11 @@ in  { title = "TextInput"
     , details =
       [ "Its label is above it and any help below, arranged by the stack layout helper."
       ]
-    , stateEffects = P.controlStateEffects
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
+      }
     , usage = [ "<TextInput label=\"Email\" type=\"email\" name=\"email\" required />"
       ]
     }

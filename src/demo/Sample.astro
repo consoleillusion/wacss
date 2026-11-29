@@ -7,8 +7,8 @@ import Card from "../components/Card/Card.astro";
 import Instance from "./Instance.astro";
 import { samples } from "./samples";
 
-const { title, variant = "secondary", framed = true } = Astro.props as { title: string; variant?: string; framed?: boolean };
-const data: Record<string, any> = { ...samples[title], ...(variant === "secondary" ? {} : { variant }) };
+const { title, variant = "tertiary", framed = true } = Astro.props as { title: string; variant?: string; framed?: boolean };
+const data: Record<string, any> = { ...samples[title], ...(variant === "tertiary" ? {} : { variant }) };
 ---
 {framed ? (
   <div class="demo-sample">

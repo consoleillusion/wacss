@@ -1,5 +1,5 @@
 // Shared by every page of the book: fonts, the label style and the page footer.
-// The book (book.typ) and the palette pages (aesthetics/palettes.typ) both import this file,
+// The book (index.typ) and the palette pages (palette-pages.typ) both import this file,
 // so a page's footer and labels are defined in one place only.
 //
 // Text is never set in block capitals: nothing here or anywhere in the book transforms text

@@ -5,9 +5,24 @@ in  { title = "TextArea"
     , description = "Text entered over several lines. A native textarea with its label."
     , categories = [ "Input" ]
     , element = [ "textarea" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
-    , themeableProperties = P.controlProperties # [ "line-height" ]
+    , themeableProperties =
+      [ "background-color"
+      , "color"
+      , "border-color"
+      , "border-width"
+      , "border-radius"
+      , "padding-block"
+      , "padding-inline"
+      , "font-size"
+      , "outline"
+      , "box-shadow"
+      , "opacity"
+      , "transition-duration"
+      , "transition-timing-function"
+      , "line-height"
+      ]
     , structuralProperties = P.controlStructure // { static = P.controlStructure.static // { resize = "vertical" } }
     , arguments =
           P.fieldAttributes
@@ -19,7 +34,11 @@ in  { title = "TextArea"
     , details =
       [ "Its label is above it and any help below, arranged by the stack layout helper. It can be resized vertically."
       ]
-    , stateEffects = P.controlStateEffects
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
+      }
     , usage = [ "<TextArea label=\"Message\" name=\"message\" rows={4} />"
       ]
     }

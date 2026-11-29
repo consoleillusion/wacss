@@ -2,12 +2,12 @@
 // PriceList: structure only. Each row is a pair of strings given as data.
 const {
   items = [],
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
-const classes = ["price-list", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["price-list", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <div class={classes} {...rest}>
   <div class="stack">

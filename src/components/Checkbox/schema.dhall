@@ -5,13 +5,11 @@ in  { title = "Checkbox"
     , description = "A choice that is on or off. A native checkbox with its label beside it; its tick takes the accent."
     , categories = [ "Input" ]
     , element = [ "input[type=checkbox]" ]
-    , variants.secondary = "accent"
+    , variants = [ "tertiary", "secondary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
     , themeableProperties =
       [ "accent-color"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "box-shadow"
       , "opacity"
       , "transition-duration"
@@ -24,7 +22,7 @@ in  { title = "Checkbox"
         , `block-size` = "1.1em"
         , cursor = "pointer"
         , `outline-style` = "solid"
-        , `transition-property` = "outline-color, box-shadow, opacity"
+        , `transition-property` = "outline, box-shadow, opacity"
         }
       , disabled.cursor = "not-allowed"
       }
@@ -35,9 +33,10 @@ in  { title = "Checkbox"
     , details =
       [ "Its label is beside it, arranged by the cluster layout helper, and any help below it. The tick takes the accent through accent-color."
       ]
-    , stateEffects = { hover = "No change of its own; the browser draws its hover."
-      , focus = "An accent ring appears."
-      , disabled = "Half opacity; the pointer shows that it is not allowed."
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
     , usage = [ "<Checkbox label=\"Send me updates\" name=\"updates\" checked />"
       ]

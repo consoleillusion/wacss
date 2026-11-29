@@ -78,7 +78,7 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
       type Info = { name: string; element?: string[]; variants: string[]; channels: Record<string, string[]> };
       const infos: Record<string, Info> = JSON.parse(document.getElementById("wacss-channels")!.textContent!);
       const ATTRIBUTES: Record<string, [string, string]> =
-        { disabled: ["aria-disabled", "true"], loading: ["aria-busy", "true"], open: ["aria-expanded", "true"], pressed: ["aria-pressed", "true"] };
+        { disabled: ["aria-disabled", "true"], buffering: ["aria-busy", "true"], open: ["aria-expanded", "true"], current: ["aria-current", "page"] };
       const applied = new Map<HTMLElement, { properties: string[]; attributes: [string, string | null][] }>();
       const clear = (el: HTMLElement) => {
         // Purpose: undo whatever the selector applied to an element
@@ -105,13 +105,8 @@ const channels = Object.fromEntries(Object.entries(data.components).map(([k, v]:
             record.attributes.push([attribute[0], el.getAttribute(attribute[0])]);
             el.setAttribute(attribute[0], attribute[1]);
           } else {
-            const variant = info.variants.find((v) => el.classList.contains(v)) ?? "secondary";
-            for (const token of info.channels[state] ?? []) {
-              const prefix = `--${info.name}-${variant}-`;
-              if (!token.startsWith(prefix)) continue;
-              const property = token.slice(prefix.length, -(state.length + 1));
-              if (property.startsWith("after-")) continue;
-              el.style.setProperty(property, `var(${token})`);
+            for (const property of info.channels[state] ?? []) {
+              el.style.setProperty(property, `var(--${state}-${property})`);
               record.properties.push(property);
             }
           }

@@ -5,14 +5,14 @@ in  { title = "Table"
     , description = "Rows of data under named columns, ruled into rows. Every table is styled as one."
     , categories = [ "Display" ]
     , element = [ "table" ]
-    , variants.secondary = "clear"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { `border-collapse` = "collapse", `inline-size` = "100%" }
     , parts.cell =
       { selector = "th, td"
-      , role = "base"
       , themeableProperties =
         [ "border-color", "border-block-end-width", "padding-block", "padding-inline" ]
       , structuralProperties.static.`border-block-end-style` = "solid"

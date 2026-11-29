@@ -8,11 +8,11 @@ const {
   height,
   loading = "lazy",
   decoding = "async",
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   ...rest
 } = Astro.props as Record<string, any>;
 
-const classes = ["image", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["image", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <img class={classes} src={src} alt={alt} width={width} height={height} loading={loading} decoding={decoding} {...rest} />

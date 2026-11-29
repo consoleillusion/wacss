@@ -1,77 +1,89 @@
-= The token hierarchy
-<tokens>
+# The token hierarchy
+<!--raw-typst <tokens> -->
 Every value in wacss is a CSS custom property, and every custom property
-belongs to one of four levels.
+belongs to one of four levels. Three levels flow from a decision to a
+property; the fourth is an alternative, orthogonal way to style a
+component ([channels](#channels)).
 
-== Levels
-<tokens:levels>
-#table(
-  columns: 4,
-  [Level], [Name pattern], [Example], [Origin],
-  [L1 primitive], [`--<name>`], [`--space-step`, `--hue-sakura`], [hand-written; the hues from `palettes.dhall`],
-  [L2 semantic], [`--<name>` or `--<property>`], [`--color-accent`, `--padding-inline`], [hand-written; the colors from `palettes.dhall`],
-  [L2 channel], [`--<state>-<property>`, with optional `-toward` and `-amount` suffixes], [`--focus-outline-color`], [hand-written],
-  [L3 component], [`--<component>-<variant>-<property>`], [`--button-primary-background`], [generated],
-  [L4 state], [`--<component>-<variant>-<property>-<state>`], [`--button-primary-background-hover`], [generated],
-)
+## Levels
+<!--raw-typst <tokens:levels> -->
+| Level | Name pattern | Example | Origin |
+| --- | --- | --- | --- |
+| L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | hand-written; the hues from `palettes.dhall` |
+| L2 semantic | `--<name>` or `--<property>` | `--color-accent`, `--padding-inline` | hand-written; the colors from `palettes.dhall` |
+| L3 component-property | `--<component>-<key>` | `--button-background-color` | generated, one per themable property |
+| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Color enters at the top, in `palettes.dhall`, and reaches a component
-only through L1 hues, the L2 colors and the component's own tokens; text
+through L1 hues, the L2 colors and the component's own background slot; text
 and borders exist only as component tokens
-(#link(<foundations:color>)[the color hierarchy]).
+([the color hierarchy](#foundations:color)).
 
 `<component>` is the component's name: its title in kebab case (a title
-`DatePicker` would become `date-picker`). `<property>` is a CSS property name; for a
-property of a pseudo-element it is prefixed with the pseudo-element's name
-without colons, so `transform` on `::after` becomes `after-transform`.
+`DatePicker` would become `date-picker`). `<key>` is the property slot: a
+CSS property name such as `background-color`; for a property of a
+pseudo-element it is prefixed with the pseudo-element's name without
+colons, so `rotate` on `::after` becomes `after-rotate`; for a part it is
+prefixed with the part's name. `<condition>` is a variant or a state, and
+`<property>` is the single CSS property that condition owns. Neither a
+variant nor a state appears in an L3 token name: one slot is reused, and a
+variant or state rule sets it to the condition's channel token.
 
-== What exists at each generated level
-<tokens:matrix>
-A component has one L3 token for each pair of a variant it declares and a
-themable property it declares. At L4 the matrix is full: every property
-of every variant has a token for every state the component declares,
-`static` included. A state's token for a property outside its channel
-(#link(<channels>)[channels]) equals the L3 token, as its `static` token
-does. The CSS rule for a state declares only the properties in its
-channel, so states that are true together never undo each other.
+## What exists at each level
+<!--raw-typst <tokens:matrix> -->
+A component has one L3 token per themable property of each of its targets
+(the component itself, each pseudo-element and each part). That token holds
+the static/base value of the slot. There are no per-variant L3 tokens and
+no state tokens, and there is no variant × state matrix. Instead, a
+non-default variant rule sets the slot from that variant's channel token,
+and a state rule sets it from that state's channel token. Each shipped
+variant and state has exactly one channel, one CSS property it owns, but
+that is a default rather than a limitation of the generator: a library
+user declares the channels in `channel.scss`
+([choosing your own channels](#channels:choosing)).
 
-The CSS reads only L4 tokens, always by their fully qualified names,
-`--<component>-<variant>-<property>-<state>`. This makes the stylesheet
-large; its size is reduced by mangling those names in the minified
-stylesheet (#link(<build:planned>)[planned]), never by shortening the
-hierarchy.
+Derived color tokens — a component's text, underline and border — reference
+that component's own background slot. A variant or state that changes the
+background therefore changes them too, without any extra tokens. A
+component that declares only the default variant, `tertiary`, and the
+default state, `static`, emits no variant or state rules.
 
-== References
-<tokens:references>
+The CSS reads only L3 slots and the hand-authored L4 channel tokens. This
+makes the names short enough to read; the minified stylesheet will shorten
+L3 names further ([planned](#build:planned)), never by adding a matrix of
+state tokens.
+
+## References
+<!--raw-typst <tokens:references> -->
 A token may refer only to the levels listed below. Every reference is a
 `var()` naming the referenced token.
 
-#table(
-  columns: 2,
-  [Level], [May refer to],
-  [L1], [nothing; it is a literal],
-  [L2], [L1 and other L2 tokens],
-  [L3], [L2 tokens, and the same component's default-variant L3 tokens],
-  [L4], [the same component's L3 token for the same property, and L2 channel tokens],
-)
+| Level | May refer to |
+| --- | --- |
+| L1 | nothing; it is a literal |
+| L2 | L1 and other L2 tokens |
+| L3 | L1 and L2 tokens, its own component's background slot for derived colors, and that component's default-variant L4 channels |
+| L4 | L1 and L2 tokens; it is hand-authored in `channel.scss` |
 
-L4's reference to channel tokens is the single place a level is skipped.
-A channel token is a state's effect, and it is read where the state is
-applied rather than copied down through each component.
+L3's reference to the default variant's channel is the single place a
+level is skipped. The default variant has no rule of its own, so its
+channels provide the base value of a slot where it has one; elsewhere the
+slot takes the schema's own value or the L2 property default. A non-default
+variant's channel is applied by a rule, not by copying it into an L3 token.
 
-== Themable and structural properties
-<tokens:properties>
-A themable property's value goes through the hierarchy: it has L3 and L4
-tokens and can be changed by changing a token. A structural property's
-value is a literal written in the component's schema: it has no tokens,
-never contains `var()`, and is the same in every palette. A property is
-structural when changing it would break the component (`display`,
-`overflow`, `position`, grid and flex structure, `appearance`, `cursor`).
-It is themable when a designer might reasonably change it, or when it
-differs between variants.
+## Themable and structural properties
+<!--raw-typst <tokens:properties> -->
+A themable property's value goes through the hierarchy: it has one L3 token
+and can be changed by changing a token or by a variant or state rule. A
+structural property's value is a literal written in the component's schema:
+it has no token, never contains `var()`, and is the same in every palette.
+A property is structural when changing it would break the component
+(`display`, `overflow`, `position`, grid and flex structure, `appearance`,
+`cursor`). It is themable when a designer might reasonably change it, or
+when it differs between variants or states.
 
-== Units
-<tokens:units>
+## Units
+<!--raw-typst <tokens:units> -->
 Lengths inside components — padding, gaps, radii, offsets — are expressed
 in `em`, so a component takes its size from the font size of its context.
 Page-level lengths and font sizes are expressed in `rem`. There is

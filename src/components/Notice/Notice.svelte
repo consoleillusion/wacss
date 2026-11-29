@@ -4,7 +4,7 @@
   let {
     heading,
     text,
-    variant = "secondary",
+    variant = "tertiary",
     role = "status",
     class: className = "",
     children,
@@ -12,14 +12,14 @@
   }: {
     heading?: string;
     text?: string;
-    variant?: "secondary" | "positive" | "warning" | "danger" | "informational";
+    variant?: "tertiary" | "secondary" | "positive" | "warning" | "danger" | "informational";
     role?: "status" | "alert" | "note";
     class?: string;
     children?: Snippet;
     [key: string]: unknown;
   } = $props();
   // The default variant has no class; any other is its class.
-  const classes = $derived(["notice", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" "));
+  const classes = $derived(["notice", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" "));
 </script>
 
 <div {...restProps} class={classes} {role}>

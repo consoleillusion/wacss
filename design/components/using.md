@@ -1,27 +1,29 @@
-#import "../data.typ": component-titles, listed, vocabulary, generated
-
-= Using components
-<using>
+# Using components
+<!--raw-typst <using> -->
 A component is used by passing it data. Every argument it accepts is
 listed in its schema. The chapters that follow are laid out from the
 schemas as this book compiles, so they always match the components' API
-(#link(<schema:chapters>)[component chapters]).
+([component chapters](#schema:chapters)).
 
-== Categories
-<using:categories>
+## Categories
+<!--raw-typst <using:categories> -->
 Every component belongs to one or more categories, which say what it is
 for. The categories are defined in `src/components/vocabulary.dhall`, and
 each schema names its own; the demo filters its components by them.
 
+<!--raw-typst
 #let members(name) = generated.components.pairs().filter(((t, c)) => name in c.at("categories", default: ())).map(((t, c)) => t).sorted()
+-->
+<!--raw-typst
 #table(
   columns: (auto, 1fr, 1fr),
   [Category], [What makes a component one], [Components],
   ..vocabulary.categories.map(c => (strong(c.name), c.description, members(c.name).join(", "))).flatten(),
 )
+-->
 
-== Passing data
-<using:data>
+## Passing data
+<!--raw-typst <using:data> -->
 In an Astro page, import the component from its folder and pass its
 arguments as attributes. Svelte components that are interactive need a
 client directive:
@@ -38,33 +40,41 @@ import Card from "wacss/components/Card/Card.astro";
 ```
 
 Every component also accepts `id` and `class`. A `class` is added to the
-component's root and is meant for layout helpers; it does not restyle the
-component.
+component's root and is meant for layout helpers; a non-default variant's
+class is added by the component itself. A user-supplied `class` does not
+restyle the component.
 
 A component that shows another component takes it as data,
 `{ component, data }`: the other component's title and the arguments it
-receives (#link(<schema:children>)[children]). Card's `figure` and
+receives ([children](#schema:children)). Card's `figure` and
 `footer` and an accordion item's `content` work this way.
 
-== Variants and states
-<using:variants>
+## Variants and states
+<!--raw-typst <using:variants> -->
 The `variant` argument selects one of the variants the component
-declares; the default variant, `secondary`, adds no class. States are
+declares; the default variant, `tertiary`, adds no class and uses the
+surface fill. The other variants are `secondary` (accent), `primary` (pop),
+the intent variants and `inverse`. A variant sets the component's slots
+from its channel; it does not select a separate set of tokens. States are
 never passed as styling. They follow from the element's real condition:
-the pointer, keyboard focus, `disabled`, `loading`, or an open item, as
-mapped by #link(<states:vocabulary>)[the state vocabulary].
+the pointer, keyboard focus, `disabled` or `buffering` (`aria-busy`), an
+open item, or the current page, as mapped by
+[the state vocabulary](#states:vocabulary). There is no `pressed` styling
+state.
 
-== Reading a component's tokens
-<using:tokens>
+## Reading a component's tokens
+<!--raw-typst <using:tokens> -->
 Each reference below lists the component's themable properties. For each
-variant `v` and property `p` there is a token `--<name>-v-p`, and for each
-state `s` that changes `p`, a token `--<name>-v-p-s`. These are listed so
-the hierarchy can be read; they are customised through the L1 and L2
-tokens they are made from (#link(<customising>)[customising]). The demo
+key `p` there is one token `--<name>-p`, holding the slot's base value.
+Variant and state rules set that slot from a shared L4 channel token,
+`--<variant>-<property>` or `--<state>-<property>`; there is no token named
+for a variant × state pair. These names are listed so the hierarchy can be
+read; they are customised through the L1, L2 and L4 tokens they are made
+from ([customising](#customising)). The demo
 site's design page shows every one of them in context.
 
-== More to come
-<using:more>
-#listed(component-titles) are the first components. Each further
+## More to come
+<!--raw-typst <using:more> -->
+<!--raw-typst #listed(component-titles) --> are the first components. Each further
 component follows the same schema and generation; its chapter appears here as soon
 as its folder, with its schema, exists in `src/components`.

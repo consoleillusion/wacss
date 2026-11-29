@@ -5,11 +5,10 @@ in  { title = "Button"
     , description = "An action. Wraps the bits-ui Button; renders a button, or an anchor when href is set. A button that discloses content (aria-expanded) draws a chevron that turns while open."
     , categories = [ "Action" ]
     , element = [ "button:not(.chip, [class^=\"lc-\"])", "a[data-button-root]" ]
-    , variants =
-      { secondary = "accent", primary = "pop", tertiary = "clear", danger = "danger", inverse = "inverse-clear" }
-    , states = [ "static", "hover", "focus", "active", "open", "disabled", "loading" ]
+    , variants = [ "tertiary", "secondary", "primary", "danger", "inverse" ]
+    , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -19,9 +18,7 @@ in  { title = "Button"
       , "gap"
       , "font-size"
       , "font-weight"
-      , "outline-color"
-      , "outline-width"
-      , "outline-offset"
+      , "outline"
       , "box-shadow"
       , "transform"
       , "opacity"
@@ -41,15 +38,14 @@ in  { title = "Button"
         , `outline-style` = "solid"
         , `line-height` = "1"
         , cursor = "pointer"
-        , `transition-property` = "background, color, border-color, outline-color, box-shadow, transform, opacity, filter"
+        , `transition-property` = "background-color, color, border-color, outline, box-shadow, transform, opacity, filter"
         }
       , disabled.cursor = "not-allowed"
-      , loading.cursor = "progress"
       }
     , pseudoElements.`::after` =
       { on = "[aria-expanded]"
       , themeableProperties =
-        [ "transform", "transition-duration", "transition-timing-function" ]
+        [ "rotate", "transition-duration", "transition-timing-function" ]
       , structuralProperties.static =
         { content = "\"\""
         , flex = "none"
@@ -58,13 +54,13 @@ in  { title = "Button"
         , `block-size` = "0.75em"
         , `background-color` = "currentColor"
         , `clip-path` = "polygon(0 30%, 12% 18%, 50% 56%, 88% 18%, 100% 30%, 50% 80%)"
-        , `transition-property` = "transform"
+        , `transition-property` = "rotate"
         }
       }
     , arguments =
           P.commonAttributes
       //  { variant =
-                  P.choice [ "secondary", "primary", "tertiary", "danger", "inverse" ] "secondary"
+                  P.choice [ "tertiary", "secondary", "primary", "danger", "inverse" ] "tertiary"
               //  { description = "Its emphasis." }
           , type =
                   P.choice [ "button", "submit", "reset" ] "button"
@@ -73,7 +69,7 @@ in  { title = "Button"
           , href = P.described "Renders an anchor that goes here, instead of a button."
           , loading =
                   P.booleanWith False
-              //  { description = "Marks the button busy (aria-busy), prevents activation and shows the loading state." }
+              //  { description = "Marks the button busy (aria-busy), prevents activation and shows the buffering state." }
           , disabled =
                   P.booleanWith False
               //  { description = "Prevents activation and shows the disabled state." }
@@ -84,11 +80,13 @@ in  { title = "Button"
     , argumentNotes = [ "Any other attribute is passed through to the element."
       ]
     , stateEffects =
-          P.controlStateEffects
-      //  { active = "The button scales down slightly."
-          , open = "The chevron turns half a turn."
-          , loading = "Half saturation; the pointer shows progress."
-          }
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , active = "The button scales down slightly."
+      , open = "The chevron turns half a turn."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
+      , buffering = "It desaturates while work is in progress."
+      }
     , usage =
       [ ''
         <Button label="Cancel" />

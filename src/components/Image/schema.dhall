@@ -4,14 +4,10 @@ in  { title = "Image"
     , type = "object"
     , description = "A picture: a native image, sized to the space it is given. It is the component a Card's figure expects when that figure holds a photograph."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "surface"
-      , primary = "base"
-      , tertiary = "clear"
-      }
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "border-color"
       , "border-width"
       , "border-radius"

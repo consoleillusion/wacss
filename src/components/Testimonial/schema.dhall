@@ -4,13 +4,10 @@ in  { title = "Testimonial"
     , type = "object"
     , description = "What one client said: their words, a rating, their name and where they are. Three or four of them side by side read as social proof for a service."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "surface"
-      , primary = "base"
-      }
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"

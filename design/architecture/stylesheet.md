@@ -1,84 +1,100 @@
-= The stylesheet
-<stylesheet>
+# The stylesheet
+<!--raw-typst <stylesheet> -->
 The CSS that applies tokens is generated from each component's schema. It
-contains only references to that component's own L4 tokens and the
-schema's structural literals.
+reads the component's own L3 slots and the hand-authored L4 channel tokens;
+there are no generated state tokens and no variant × state matrix.
 
-== Selectors
-<stylesheet:selectors>
-#table(
-  columns: 4,
-  [], [Element component], [Class component], [Example],
-  [Base], [`:where(<elements>)`], [`.<name>`], [`:where(button, a[data-button-root])`, `.card`],
-  [Variant], [base + `:where(.<variant>)`], [base + `.<variant>`], [`:where(button, …):where(.primary)`, `.card.primary`],
-  [State], [variant + `:where(<state selector>)`], [same], [`.card.primary:where(:hover)`],
-  [Part], [any of the above + a space + `:where(<selector>)`], [same], [`:where(table) :where(th, td)`, `.slider :where([data-slider-thumb])`],
-  [Pseudo-element], [any of the above + `:where(<on>)`, if given, + `::<pseudo>`], [same], [`:where(button, …):where([aria-expanded="true"], …):where([aria-expanded])::after`],
-)
+## Selectors
+<!--raw-typst <stylesheet:selectors> -->
+|  | Element component | Class component | Example |
+| --- | --- | --- | --- |
+| Base | `:where(<elements>)` | `.<name>` | `:where(button, a[data-button-root])`, `.card` |
+| Variant | base + `:where(.<variant>)` | base + `.<variant>` | `:where(button, …):where(.secondary)`, `.card.secondary` |
+| State | base + `:where(<state selector>)` | same | `:where(button, …):where(:hover)` |
+| Part | any of the above + a space + `:where(<selector>)` | same | `:where(table) :where(th, td)`, `.slider :where([data-slider-thumb])` |
+| Pseudo-element | any of the above + `:where(<on>)`, if given, + `::<pseudo>` | same | `:where(button, …):where([aria-expanded="true"], …):where([aria-expanded])::after` |
 
-The default variant uses the base selector, and `static` has no state
-selector. Element rules therefore have zero specificity and act only as
-defaults; class rules have the specificity of one or two classes.
+The default variant, `tertiary`, uses the base selector, and `static` has no
+state selector. State rules select the base, not a variant: one hover rule
+covers every variant. Element rules therefore have zero specificity and act
+only as defaults; class rules have the specificity of one or two classes.
 
-== Rules
-<stylesheet:rules>
-For each target of a component, and for each variant in schema order:
+## Rules
+<!--raw-typst <stylesheet:rules> -->
+For each target of a component, rules are written in this order:
 
-+ #strong[Base rule.] Select the variant (plus the pseudo-element or the
-  part's elements, if the target is one). Declare, for the default variant only, the target's
-  `static` structural literals; then, for every variant, each themable
-  property as `var(` its `static` token `)`.
-+ #strong[State rules.] For each state the schema declares, in vocabulary
-  order, skipping `static`: select the variant with the state selector
-  (plus the pseudo-element or the part's elements, so a part changes with
-  the component's state). Declare, for the default variant only, the
-  structural literals listed under that state; then each property the
-  state changes on this target as `var(` its L4 token `)`.
+1. **Base rule.** Select the component (plus the pseudo-element or the
+   part's elements, if the target is one). Declare the `static` structural
+   literals, then each themable property as `var(` its L3 token `)`.
+1. **Variant rules.** For each non-default variant in schema order, select
+   the variant (plus the pseudo-element or part, so a part changes with it)
+   and redeclare the target's L3 slot for each channel property it owns as
+   `var(--<variant>-<property>)`. With the shipped channels that is the
+   `background-color` slot; a user who adds a channel to the variant gets a
+   further slot declaration. A variant with no applicable channel writes no
+   rule.
+1. **State rules.** For each state the component declares in vocabulary
+   order, skipping `static`: select the base with the state selector (plus
+   the pseudo-element or part, so a part changes with the component's
+   state). Declare the structural literals listed under that state, then
+   redeclare the target's L3 slot for each channel property it owns as
+   `var(--<state>-<property>)`. The shipped channels give one slot per
+   state: `box-shadow`, `outline`, `transform`, `rotate`, `font-weight`,
+   `opacity` or `filter`.
 
 A rule with no declarations is not written. Structural literals are
-written once, on the default variant's rules, because every other
+written once, on the default variant's base rule, because every other
 variant's selector also matches those rules and structure does not vary by
-variant.
+variant. Within one specificity, later rules win: state rules follow
+variant rules, so a state overrides the slot it owns on every variant.
+Channels that can be true together own different properties, so the other
+slots survive.
 
-The result for Button's background (`B` stands for
+The result for Button's background and rings (`B` stands for
 `:where(button, a[data-button-root])`):
 
 ```css
-B { appearance: none; …; background: var(--button-secondary-background-static); … }
-B:where(:hover) { background: var(--button-secondary-background-hover); }
-B:where(.primary) { background: var(--button-primary-background-static); … }
-B:where(.primary):where(:hover) { background: var(--button-primary-background-hover); }
+B { appearance: none; …; background-color: var(--button-background-color);
+    box-shadow: var(--button-box-shadow); outline: var(--button-outline); … }
+B:where(.secondary) { --button-background-color: var(--secondary-background-color); }
+B:where(.primary)   { --button-background-color: var(--primary-background-color); }
+B:where(:is(a[href], button, …):hover) { --button-box-shadow: var(--hover-box-shadow); }
+B:where(:focus-visible) { --button-outline: var(--focus-outline); }
 ```
 
-Within one specificity, later rules win. Because a variant's base rule
-comes after the default variant's state rules, a primary button's own
-values replace the default hover values, and its own hover rule then
-follows.
+The variant and state rules redeclare the L3 slots on the matched element;
+the base rule reads those slots, so the computed properties follow. There
+is no `.secondary:hover` rule: hover changes the `box-shadow` slot on the
+base, and the secondary variant changes the `background-color` slot. Both
+rules set different slots in the same rule set, so a hovered, focused
+secondary button shows its accent fill, its hover ring and its focus
+outline at once. The derived text color follows
+`--button-background-color` automatically.
 
-== Cascade layers
-<stylesheet:layers>
+## Cascade layers
+<!--raw-typst <stylesheet:layers> -->
 ```css
 @layer wacss.reset, wacss.elements, wacss.components, wacss.layout;
 ```
 
-#table(
-  columns: 2,
-  [Layer], [Contents],
-  [`wacss.reset`], [The reset and the reduced-motion rule (#link(<helpers>)[helpers])],
-  [`wacss.elements`], [The rules of every element component],
-  [`wacss.components`], [The rules of every class component],
-  [`wacss.layout`], [The layout helpers],
-)
+| Layer | Contents |
+| --- | --- |
+| `wacss.reset` | The reset and the reduced-motion rule ([helpers](#helpers)) |
+| `wacss.elements` | The rules of every element component |
+| `wacss.components` | The rules of every class component |
+| `wacss.layout` | The layout helpers |
 
 Tokens are declared outside any layer, on `:root`. A class component
 outranks an element component regardless of specificity; a layout helper
 outranks both; and any CSS a product writes outside a layer outranks all
 of wacss.
 
-== The assembled file
-<stylesheet:assembly>
+## The assembled file
+<!--raw-typst <stylesheet:assembly> -->
 `dist/wacss.css` contains, in order: the layer statement above; the
-compiled primitives, semantic tokens and channel tokens; one `:root` block
-of every L3 token; one `:root` block of every L4 token; the compiled
-helpers; the `wacss.elements` layer; and the `wacss.components` layer.
-Within each layer, components appear in alphabetical order of folder name.
+compiled primitives; the compiled semantic tokens; the compiled channel
+tokens (L4); one `:root` block of every generated L3 token; the compiled
+helpers; the `wacss.elements` layer; and the `wacss.components` layer. There
+is no block of generated L4 tokens: L4 tokens are written by hand in
+`channel.scss`. Within each layer, components appear in alphabetical order
+of folder name.

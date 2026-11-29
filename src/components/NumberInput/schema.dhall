@@ -5,9 +5,23 @@ in  { title = "NumberInput"
     , description = "A number, typed or stepped. A native input with its label."
     , categories = [ "Input" ]
     , element = [ "input[type=number]" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
-    , themeableProperties = P.controlProperties
+    , themeableProperties =
+      [ "background-color"
+      , "color"
+      , "border-color"
+      , "border-width"
+      , "border-radius"
+      , "padding-block"
+      , "padding-inline"
+      , "font-size"
+      , "outline"
+      , "box-shadow"
+      , "opacity"
+      , "transition-duration"
+      , "transition-timing-function"
+      ]
     , structuralProperties = P.controlStructure
     , arguments =
           P.fieldAttributes
@@ -19,7 +33,11 @@ in  { title = "NumberInput"
     , details =
       [ "Its label is above it and any help below, arranged by the stack layout helper."
       ]
-    , stateEffects = P.controlStateEffects
+    , stateEffects =
+      { hover = "A box-shadow ring appears."
+      , focus = "The focus outline appears."
+      , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
+      }
     , usage = [ "<NumberInput label=\"Quantity\" name=\"quantity\" value={3} min={1} max={9} />"
       ]
     }

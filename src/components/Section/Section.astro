@@ -19,13 +19,13 @@ const {
   text,
   actions = [],
   centered = false,
-  variant = "secondary",
+  variant = "tertiary",
   class: className = "",
   style,
   ...rest
 } = Astro.props as Record<string, any>;
 
-const classes = ["section", variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ");
+const classes = ["section", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 const washStyle = wash ? `--section-wash: ${wash};` : "";
 const allStyles = [washStyle, style].filter(Boolean).join(" ") || undefined;
 ---

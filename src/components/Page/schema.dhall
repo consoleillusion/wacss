@@ -5,10 +5,11 @@ in  { title = "Page"
     , description = "The webpage: the body of the document, on the palette's base. Its text is made from its background, as every component's is, and every component on the page sits within it."
     , categories = [ "Display" ]
     , element = [ "body" ]
-    , variants.secondary = "base"
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background", "color", "font-family", "font-size", "line-height" ]
+      [ "background-color", "color", "font-family", "font-size", "line-height" ]
+    , values.background-color = "transparent"
     , structuralProperties.static.min-block-size = "100vh"
     , arguments = P.commonAttributes
     , details =

@@ -4,7 +4,7 @@
   import type { Snippet } from "svelte";
 
   let {
-    variant = "secondary",
+    variant = "tertiary",
     type = "button",
     href,
     disabled = false,
@@ -14,7 +14,7 @@
     children,
     ...restProps
   }: {
-    variant?: "secondary" | "primary" | "tertiary" | "danger";
+    variant?: "tertiary" | "secondary" | "primary" | "danger" | "inverse";
     type?: "button" | "submit" | "reset";
     href?: string;
     disabled?: boolean;
@@ -26,7 +26,7 @@
   } = $props();
 
   // The default variant has no class.
-  const classNames = $derived([variant === "secondary" ? "" : variant, className].filter(Boolean).join(" ") || undefined);
+  const classNames = $derived([variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ") || undefined);
 </script>
 
 <Button.Root

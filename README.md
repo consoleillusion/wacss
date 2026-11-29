@@ -1,44 +1,58 @@
 # wacss
 
-> **Work in progress.** This repository currently contains the specification and
-> early component prototypes. The token generator, generated stylesheet, demo
-> site and test suite are not implemented yet. APIs and file layout may change.
-
 `wacss` is a semantic, token-driven, class-light CSS system and Astro/Svelte
 component library inspired by wabi-sabi and Western editorial minimalism. The
 name comes from 和 (*wa*) — harmony, balance and belonging: harmony between
 users, developers and web standards.
 
-The idea is simple: hand-author a small set of foundational tokens and one
-schema per component. Everything else — component, variant and state tokens,
-plus the CSS that applies them — is generated. Components take data and render
-accessible UI, relying on native HTML and CSS wherever possible and using
-JavaScript only where the platform needs it.
+The idea is simple: hand-author a small set of foundational tokens, the
+channel tokens that say what variants and states do, and one `schema.dhall`
+per component. Everything else — component tokens and the CSS that applies
+them — is generated. Components take data and render accessible UI, relying on
+native HTML and CSS wherever possible and using JavaScript only where the
+platform needs it.
 
 ## Status
 
-Early. The token pipeline, the first three components (Accordion, Button,
-Card) and the demo site work. See `design/TASKS.md`.
+The token pipeline, the component library and the demo site work. The book in
+`design/` is the specification; see `design/TASKS.md` for what is done and
+what is planned.
 
 ## How it works
 
-Hand-authored SCSS defines L1 primitives, L2 semantic tokens and L2
-channel tokens (what each state does). Each component has one
-`schema.dhall` listing its variants, states, themable properties and
-structural literals. The generator turns those into:
+Four levels of CSS custom property carry every value:
 
-| Level | Pattern | Example |
-| --- | --- | --- |
-| L3 | `--<component>-<variant>-<property>` | `--button-primary-background` |
-| L4 | `--<component>-<variant>-<property>-<state>` | `--button-primary-background-hover` |
+| Level | Pattern | Example | Held in |
+| --- | --- | --- | --- |
+| L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | `src/styles/primitives.scss` |
+| L2 semantic | `--<name>` | `--color-accent`, `--padding-inline` | `src/styles/semantic.scss` |
+| L3 component-property | `--<component>-<key>` | `--button-background-color` | generated from each schema |
+| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | `src/styles/channel.scss` |
 
-and the CSS that applies them, in one stylesheet with cascade layers.
-Themes are root-only (`data-theme`, `data-palette` on `<html>`).
+L3 holds one slot per themable property, with no variant or state in its name.
+A variant or state rule sets that slot from its L4 channel token. There are no
+per-variant component tokens, no state tokens and no variant × state matrix.
+
+The shipped channels give every variant one property, `background-color`, and
+each state one CSS property: hover `box-shadow`, focus `outline`, active
+`transform`, open `rotate`, current `font-weight`, disabled `opacity` and
+buffering `filter`. Focus and hover own different properties, so a control
+that is both hovered and focused shows both rings. These defaults are not
+fixed limitations: edit `src/styles/channel.scss` to remap a channel or give a
+condition more than one, then rebuild with `bun run generate:tokens`. Keep
+channels orthogonal — conditions that can be true together must not claim the
+same property.
+
+The default variant is `tertiary` (the surface fill); the others are
+`secondary` (accent), `primary` (pop), the intent variants and `inverse`
+(black). `static` is the default state. The generator writes one stylesheet
+with cascade layers, and palette and mode are chosen on `<html>` with
+`data-palette` and `data-mode`.
 
 ## Repository layout
 
 ```text
-design/                 Specification (Typst) and compiled PDF
+design/                 Specification (Markdown chapters compiled to PDF by Typst)
 src/styles/             L1, L2, channel and helper SCSS
 src/components/<Name>/  schema.dhall, plus <Name>.svelte (bits-ui) or <Name>.astro
 src/lib/                The token generator
@@ -54,7 +68,7 @@ You need [Bun](https://bun.sh/). Typst is needed only to rebuild the book.
 ```sh
 bun install
 bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json
-bun run dev               # demo site: /components and /design
+bun run dev               # demo site: /component and /design
 bun run build             # demo site to demo-dist/
 bun run build:book        # design/wacss-spec.pdf and design/wacss-spec-light.pdf
 ```

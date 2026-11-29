@@ -2,12 +2,12 @@ let P = ../prelude.dhall
 
 in  { title = "Slider"
     , type = "object"
-    , description = "A value, or a range between two values, chosen by dragging along a track. Wraps the bits-ui Slider: a track on the surface, with the chosen range and its thumbs in the accent."
+    , description = "A value, or a range between two values, chosen by dragging along a track. Wraps the bits-ui Slider: a track with a chosen range and its thumbs."
     , categories = [ "Input" ]
-    , variants.secondary = "surface"
+    , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties =
-      [ "background", "border-color", "border-width", "border-radius", "block-size", "opacity" ]
+      [ "background-color", "border-color", "border-width", "border-radius", "block-size", "opacity" ]
     , values = { block-size = "calc(var(--space) * 2)", border-radius = "calc(var(--space) * 2)" }
     , structuralProperties =
       { static =
@@ -25,15 +25,13 @@ in  { title = "Slider"
     , parts =
       { range =
         { selector = "[data-slider-range]"
-        , role = "accent"
-        , themeableProperties = [ "background", "border-radius" ]
+        , themeableProperties = [ "background-color", "border-radius" ]
         , structuralProperties.static = { position = "absolute", `block-size` = "100%" }
         }
       , thumb =
         { selector = "[data-slider-thumb]"
-        , role = "accent"
         , themeableProperties =
-          [ "background", "border-color", "border-width", "inline-size", "block-size", "outline-color", "outline-width", "outline-offset" ]
+          [ "background-color", "border-color", "border-width", "inline-size", "block-size", "outline" ]
         , structuralProperties.static =
           { display = "block"
           , `border-radius` = "50%"
@@ -62,9 +60,9 @@ in  { title = "Slider"
               P.booleanWith False // { description = "Prevents input and shows the disabled state." }
           }
     , details =
-      [ "It wraps the bits-ui Slider, which gives the thumbs their keyboard control: the arrow keys move a thumb by a step, Page Up and Page Down by ten, Home and End to either end. The track is the component, on the surface; the chosen range and the thumbs are its parts, range and thumb, in the accent. Given two numbers as its value, it has two thumbs and chooses a range."
+      [ "It wraps the bits-ui Slider, which gives the thumbs their keyboard control: the arrow keys move a thumb by a step, Page Up and Page Down by ten, Home and End to either end. The track is the component; the chosen range and the thumbs are its parts, range and thumb. Given two numbers as its value, it has two thumbs and chooses a range."
       ]
-    , stateEffects.disabled = "Half opacity; the pointer shows that it is not allowed."
+    , stateEffects.disabled = "It fades to half opacity; the pointer shows that it is not allowed."
     , related = [ "NumberInput" ]
     , usage =
       [ ''

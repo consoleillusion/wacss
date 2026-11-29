@@ -19,9 +19,15 @@
   lower(title.replace(regex("([a-z0-9])([A-Z])"), m => m.captures.at(0) + "-" + m.captures.at(1)))
 }
 
-// The shared vocabulary (src/components/vocabulary.dhall): variants in order, and how a variant
-// in each color role looks.
+// The shared vocabulary (src/components/vocabulary.dhall): variants and states in order, with
+// what each is for; and the hand-authored L4 channels from the generated token data.
 #let vocabulary = json(dhall.decode(read("/src/components/vocabulary.dhall", encoding: none), bytes("{}")))
+#let channel-tokens = json("/dist/tokens.json").tokens.filter(t => t.group == "channel" and t.level == 4)
+#let channel-cell(condition) = {
+  // Purpose: the channel token names declared for one variant or state
+  let owned = channel-tokens.filter(t => t.name.starts-with("--" + condition + "-"))
+  if owned.len() == 0 { none } else { owned.map(t => raw(t.name)).join(linebreak()) }
+}
 
 #let is-child(a) = {
   // Purpose: whether an argument takes another component as data, { component, data }
@@ -85,15 +91,20 @@
   par[Categories: #s.categories.join(", ", last: " and ").]
 
   [#heading(depth: 2, "Variants and states")#label(name + ":states")]
+  // s.variants is an array of variant names, in vocabulary order, not a record of roles.
   let variants = vocabulary.variants.map(v => v.name).filter(v => v in s.variants)
-  table(columns: 3, [Variant], [Color role], [Look],
-    ..variants.map(v => (raw(v), raw(s.variants.at(v)), [#vocabulary.roles.at(s.variants.at(v)).look])).flatten())
+  table(columns: 3, [Variant], [Channel], [For],
+    ..variants.map(v => (
+      raw(v),
+      channel-cell(v),
+      vocabulary.variants.find(x => x.name == v).meaning,
+    )).flatten())
   let states = s.states.filter(x => x != "static")
   let effects = s.at("stateEffects", default: (:))
   if states.len() > 0 {
-    table(columns: 2, [State], [Effect], ..states.map(x => {
+    table(columns: 3, [State], [Channel], [Effect], ..states.map(x => {
       if x not in effects { panic(title + ": its schema gives no stateEffects entry for " + x) }
-      ([#x], [#effects.at(x)])
+      ([#x], channel-cell(x), [#effects.at(x)])
     }).flatten())
   } else {
     par[It has no state other than #raw("static").]
@@ -119,15 +130,15 @@
   for (pseudo, p) in s.at("pseudoElements", default: (:)).pairs().filter(((k, p)) => p.themeableProperties.len() > 0).to-dict() {
     par[On #raw(pseudo)#if "on" in p [, drawn when the element matches #raw(p.on)]: #p.themeableProperties.map(raw).join(", ").]
   }
-  // Parts: the descendant elements it styles, with their own tokens and, if named, their own role.
+  // Parts: the descendant elements it styles, with a token for each of their themable properties.
   for (part, p) in s.at("parts", default: (:)).pairs() {
     let props = p.at("themeableProperties", default: ())
-    par[Its part #raw(part), the elements #raw(p.selector) within it#if "role" in p [, in the #raw(p.role) role]#if props.len() > 0 [: #props.map(raw).join(", ").] else [, with structure only.]]
+    par[Its part #raw(part), the elements #raw(p.selector) within it#if props.len() > 0 [: #props.map(raw).join(", ").] else [, with structure only.]]
   }
-  // Values: which semantic token a component token of the default variant refers to.
+  // Values: slots the schema sets directly, taking precedence over the default variant's channel.
   let values = s.at("values", default: (:))
   if values.len() > 0 {
-    par[On the default variant, #values.pairs().map(((k, v)) => [#raw(k) is #raw(v)]).join(", ", last: " and ").]
+    par[The schema sets #values.pairs().map(((k, v)) => [#raw(k) to #raw(v)]).join(", ", last: " and ").]
   }
 
   [#heading(depth: 2, "Example")#label(name + ":example")]

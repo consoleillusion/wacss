@@ -4,13 +4,10 @@ in  { title = "PriceList"
     , type = "object"
     , description = "A short list of what something costs: a label on the left and its price on the right, one row per option. It suits a treatment's durations and its optional extras."
     , categories = [ "Display" ]
-    , variants =
-      { secondary = "clear"
-      , primary = "surface"
-      }
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
-      [ "background"
+      [ "background-color"
       , "color"
       , "border-color"
       , "border-width"
@@ -21,6 +18,7 @@ in  { title = "PriceList"
       , "line-height"
       , "box-shadow"
       ]
+    , values.background-color = "transparent"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
