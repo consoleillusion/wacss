@@ -24,8 +24,8 @@ related components.
 ## The token graph
 <!--raw-typst <page-component-single:graph> -->
 Before the arguments, a Select names the component and a graph shows
-every token it depends on, laid out by inheritance from top to bottom
-([the Design page](#page-design) no longer holds a graph). Choosing
+every token it depends on, laid out by inheritance from top to bottom.
+Choosing
 another component in the Select navigates to that component's page with
 a smooth transition; the graph, the variant line and the tables then
 belong to the new page. The page shell uses Astro's `ClientRouter`, and

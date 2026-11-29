@@ -14,28 +14,33 @@ components and layout helpers.
 
 ## The filter
 <!--raw-typst <page-component:filter> -->
-Above the grid, one SegmentedControl holds both groups of Chips on the
-same line, within a single bordered surface. The first group is the
-component's `level`, from the vocabulary: All, primitive, composite and
-block. The second is its `function`: All, display, input and action. Both
-are read from `src/components/vocabulary.dhall`, in vocabulary order.
+Above the grid, two SegmentedControls sit on the same line, each holding
+one group of Chips in its own surface, separated by a gap and sized to
+its contents rather than the page. The first filters the component's
+`level`, from the vocabulary: All, primitive, composite and block. The
+second filters its `function`: All, display, input and action. Both are
+read from `src/components/vocabulary.dhall`, in vocabulary order.
 
 - At first, All is selected in both groups and every component is shown.
 - Each group holds exactly one choice. Selecting a chip unselects the
   other chips in that group; selecting All shows every value of that kind
   again. The arrow keys, Home and End also move and choose within a group.
-- The two groups combine with AND: a figure is shown only when its level
+- The two controls combine with AND: a figure is shown only when its level
   and its function both match the chosen chips. There is no remembered
   selection and no OR filter.
 
-The control dispatches a bubbling `segmentedchange` event with
-`{ name, value }`; the demo's script listens for it and sets `hidden` on
+Each control dispatches a bubbling `segmentedchange` event with
+`{ name, value }`; the demo's script listens for both and sets `hidden` on
 the figures that do not match ([SegmentedControl](#segmented-control)).
 
 ## The grid
 <!--raw-typst <page-component:grid> -->
 The components are laid out with the `.grid` layout helper, in
-alphabetical order, each cell at least 20 rem wide. Each cell is one
+alphabetical order, each cell at least 20 rem wide. The grid page's
+centred measure is 144 rem, twice the demo's usual 72 rem, and the gap
+between cells is 4 rem rather than the helper's usual 1.5 rem. Both are
+overrides in `src/demo/demo.scss`, so the shared helper keeps its default
+for the rest of the library. Each cell is one
 `figure`, labelled by the component's title for assistive technology and
 holding a single instance of the component in its default variant,
 `tertiary`, with the demo's sample data from `src/demo/samples.ts`. There

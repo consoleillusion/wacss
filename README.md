@@ -69,7 +69,7 @@ You need [Bun](https://bun.sh/). Typst is needed only to rebuild the book.
 ```sh
 bun install
 bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json
-bun run dev               # demo site: /component and /design
+bun run dev               # demo site: /component and /component/<name>
 bun run build             # demo site to demo-dist/
 bun run build:book        # design/wacss-spec.pdf and design/wacss-spec-light.pdf
 ```

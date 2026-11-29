@@ -39,7 +39,7 @@ in  { title = "NavBar"
     , usage =
       [ ''
         <NavBar title="wacss" href="/" current="/component/button"
-          links={[{ href: "/component", label: "Component" }, { href: "/design", label: "Design" }]}
+          links={[{ href: "/component", label: "Component" }]}
           end={[{ component: "Select", data: { label: "Palette", options: ["kinari", "sakura"] } }]} />
         <NavBar current="/services"
           brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "MOBILE SPA" } }}

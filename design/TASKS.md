@@ -19,7 +19,7 @@
 - [x] Generate tokens for Button, Card, Accordion (`bun run generate:tokens`)
 - [x] Button wraps bits-ui Button; Accordion wraps bits-ui Accordion; Card is Astro structure
 - [x] Demo site as data (`src/site.ts`): navbar, palette toggle, palette picker, persistence, flash prevention
-- [x] `/design`: token graph per component, live editing, copy and reset
+- [x] Token graph per component page, live editing, copy and reset
 - [x] Palettes chapter: one page per palette, drawn in that palette from rendered colors (`bun run palette-swatches`); square corners
 - [x] Spec rewritten in four parts — Introduction, Architecture, Aesthetics, Components — describing the intended library, with unbuilt parts marked Planned
 - [x] Four palettes (kinari, matcha, aizome, shu), each with a light and a dark mode: base, surface, accent, pop, plus four status colors per mode; text derived from base; every pair ≥ 4.5:1
@@ -33,12 +33,12 @@
 - [x] Layout helpers `.box` (padding) and `.frame` (centred, clipped cell)
 - [x] Card has one variant, on the surface color
 - [x] Build checks reduced to conditions that would break the generated CSS
-- [x] Design page graph: laid out by inheritance, top to bottom, in the palette's colors; lines for every reference at any zoom; selecting a token highlights what it affects in the accent and what affects it in the pop
+- [x] Component page graph: laid out by inheritance, top to bottom, in the palette's colors; lines for every reference at any zoom; selecting a token highlights what it affects in the accent and what affects it in the pop
 - [x] Corner radius comes from one L2 token, `--border-radius`
 - [x] Accordion slides open and closed in CSS (grid row transition on the item; closed bodies stay mounted and inert)
 - [x] `/component`: a grid of cards, one per component in its default variant, each linking to `/component/<name>`
 - [x] `/component/<name>`: every variant in a card, the state selector, and the component's arguments
-- [x] Design page: variants side by side without cards
+- [x] Component pages: variants side by side without cards
 - [x] One spec chapter per demo page in `design/demo/`; spec chapters in one folder per part
 - [x] Default animation base duration 250 ms
 - [x] Each palette's base and surface are derived from its accent (the prima) with CSS relative color
@@ -46,7 +46,7 @@
 - [x] Color roles: each schema maps its variants to a role; color properties read `--<property>-<role>` (secondary Button = accent fill, Card and Accordion = surface); palette colors are `--palette-<role>`
 - [x] Full L4 matrix: every property has a token in every declared state
 - [x] "Palette" names a color scheme and "mode" light or dark, everywhere: `data-mode`, `--palette-<role>`, `palette-swatches`, the Palettes chapter
-- [x] Design graph highlights indirect relations in the muted text color
+- [x] Component graph highlights indirect relations in the muted text color
 - [x] Select component (native select, element component); the demo's palette, state and component selectors use it
 - [x] Link, NavBar and Table components; the demo's bar is a NavBar and its arguments table a Table
 - [x] Inputs: TextInput, NumberInput, DateInput, ColorInput, Checkbox, TextArea
@@ -99,12 +99,14 @@
 - [x] Component tokens use CSS property names: a part named `text` uses `--<component>-color`, not a made-up `text-color`, and Footer links are Links styled by `--link-color` rather than Footer-owned link tokens.
 - [x] Every schema declares a level (primitive, composite or block) and a function (display, input or action); the vocabulary defines both, the generator validates them, and the book lists them. A card is a composite display, a form a composite action, and NavBar, Footer, Hero, Section and Page are blocks.
 - [x] SegmentedControl: one bordered control holding groups of Chips, one choice per group; arrow keys, Home and End choose within a group, and `segmentedchange` reports `{ name, value }`.
-- [x] The demo component grid is figures without cards; one SegmentedControl holds the level and function groups on the same line, each single-choice with All, combining with AND, and the pressed chip is filled with the accent.
+- [x] The demo component grid is figures without cards; two separated SegmentedControls filter by level and function, each single-choice with All, combining with AND, and the pressed chip is filled with the accent.
 - [x] The book's Components part groups chapters under display, input and action, each with primitive, composite and block subsections, read from the vocabulary and the schemas.
 - [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1.
 - [x] Intent colors keep fixed hues, mixed in oklch with `intent.mix` percent of the prima's complement; all tokens now sit in a `wacss.tokens` layer, so a plain `:root` override of a decor or intent color wins in every mode.
-- [x] The token graph sits on each component's page before its arguments; `/design` is a gallery of variants. The graph's component Select navigates to the chosen component's page.
+- [x] The token graph sits on each component's page before its arguments; the graph's component Select navigates to the chosen component's page.
 - [x] The demo uses Astro's `ClientRouter` for smooth navigation; its page controls are bound again on `astro:page-load`.
+- [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
+- [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 4 rem gap between figures; the level and function filters are separate, content-sized controls.
 
 ## Next
 

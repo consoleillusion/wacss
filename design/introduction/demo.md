@@ -18,11 +18,10 @@ needs no list of its own ([outputs](#build:outputs)).
 
 ```ts
 { title: "wacss"
-, nav: [ "/component", "/design" ]
+, nav: [ "/component" ]
 , pages:
-  { "/component":        { title: "Component",  children: [ { component: "ComponentGrid", data: { titles: [ … ] } } ] }
-  , "/component/button": { title: "Button",     children: [ { component: "Showcase", data: { title: "Button" } }, { component: "ComponentApi", data: { title: "Button" } } ] }
-  , "/design":           { title: "Design",     children: [ { component: "Design", data: { initial: "Button" } } ] }
+  { "/component":        { title: "Component", children: [ { component: "ComponentGrid", data: { titles: [ … ] } } ] }
+  , "/component/button": { title: "Button",    children: [ { component: "ComponentPage", data: { title: "Button" } } ] }
   }
 }
 ```
@@ -34,12 +33,13 @@ component's name: `/component/accordion`, `/component/button`,
 ## Pages
 <!--raw-typst <demo:pages> -->
 Each kind of page has its own chapter: the
-[component grid](#page-component) at `/component`, a
+[component grid](#page-component) at `/component`, and a
 [component's own page](#page-component-single) at
-`/component/<name>`, and [Design](#page-design) at `/design`. The
-navigation bar links to the grid, labelled "Component" after its path,
-and to Design, and marks the grid's link as current on a component's own
-page too.
+`/component/<name>`. The navigation bar links to the grid, labelled
+"Component" after its path, and marks the grid's link as current on a
+component's own page too. There is no separate Design page: the token
+graph, live editing and the component's variants all live on its own
+page, before its API details.
 
 ## Every page
 <!--raw-typst <demo:chrome> -->
