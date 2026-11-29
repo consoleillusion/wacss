@@ -61,7 +61,7 @@ in  { palettes =
             , dark = { lightness = 0.19, chroma = 0.001 }
             }
           , { name = "surface"
-            , use = "For areas that are meant to draw attention. Raised surfaces such as cards, panels and inputs: a step lighter than the base in both modes, so a raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
+            , use = "Focus areas such as raised surfaces, cards, panels and inputs: a step lighter than the base in both modes. A raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
             , turn = 0
             , light = { lightness = 0.995, chroma = 0.0015 }
             , dark = { lightness = 0.21, chroma = 0.001 }
