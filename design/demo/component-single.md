@@ -15,10 +15,29 @@ condition. No card frames the component or any part of the page.
 <!--raw-typst <page-component-single:order> -->
 The page gives, in turn: the description and details; whether it is an
 element or a class component, and what its rules select; its level and
-function; its categories; its variants and states; its arguments, with the notes that
-follow them and any further sections; its themable properties, with a
-Link to the Design page, where every token can be explored; its examples
-of use, each a CodeBlock, highlighted and with a button that copies it; what is planned; and Links to the related components.
+function; its categories; its variants and states; its token graph; its
+arguments, with the notes that follow them and any further sections; its
+themable properties; its examples of use, each a CodeBlock, highlighted
+and with a button that copies it; what is planned; and Links to the
+related components.
+
+## The token graph
+<!--raw-typst <page-component-single:graph> -->
+Before the arguments, a Select names the component and a graph shows
+every token it depends on, laid out by inheritance from top to bottom
+([the Design page](#page-design) no longer holds a graph). Choosing
+another component in the Select navigates to that component's page with
+a smooth transition; the graph, the variant line and the tables then
+belong to the new page. The page shell uses Astro's `ClientRouter`, and
+its controls are bound again on every `astro:page-load`, so the palette,
+mode and state selectors keep working across pages.
+
+Selecting a token opens an editor and highlights what it affects in the
+accent, what affects it in the pop, and indirect relations in the muted
+text color. An edit is applied to the `html` element at once, so the live
+component above changes as you type. The component's tokens, or every
+token, can be copied with any edits as a `:root` block, and all edits can
+be reset.
 
 ## Variants and states
 <!--raw-typst <page-component-single:variants> -->

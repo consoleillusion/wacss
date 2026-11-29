@@ -1,40 +1,26 @@
 # The Design page
 <!--raw-typst <page-design> -->
-`/design` shows one component's token hierarchy and lets any token be
-edited live. Its data in `src/site.ts` is a title, a description and one
-`Design` child, with the component it opens on.
+`/design` is a gallery: every component in each of its variants, with a
+Link in each heading to that component's own page. Its data in
+`src/site.ts` is a title, a description and one `Design` child. The
+token graph no longer lives here: it sits on each component's page,
+before the API details ([a component's page](#page-component-single)).
 
-## Layout and editing
+## The gallery
 <!--raw-typst <page-design:graph> -->
-A Select chooses the component, from every component in the library. The page shows that
-component in every variant, side by side on one line, each under a small
-label naming the variant and without a card, above a graph of every token the component
-depends on, laid out by inheritance from top to bottom. Each token sits
-one layer below the deepest token it references, so primitives form the
-top layer and the component's L3 slots and the L4 channel tokens the bottom;
-a long layer wraps onto further rows, and each layer is ordered to keep lines short.
-The graph also shows, alongside the component tokens, each channel token
-the variants and states of that component use, read from the generator's
-`channels` field ([outputs](#build:outputs)). Each token shows its
-level, name and value. Each reference is drawn as a line from the
-referenced token down to the token that refers to it, so the hierarchy
-can be followed at any zoom. There are no state tokens or per-variant
-component tokens in the graph: a variant or state is a rule that sets a
-shared L3 slot from its channel ([channels](#channels)). The graph is drawn in the colors of the palette and mode in effect:
-its background is the base and its tokens are surfaces. Selecting a
-token opens an editor and highlights its relations: every token it
-affects, and the lines between them, in the accent; every token it is
-affected by, and the lines between them, in the pop; and every token
-related to it indirectly, and the lines between them, in the muted text
-color. A token is related indirectly when it shares a dependent with the
-selected token (an ancestor of one of its descendants, such as
-`--space-step` when `--space-base` is selected) or shares an ancestor
-with it (a descendant of one of its ancestors). Everything else fades. An edit is applied
-to the `html` element immediately, so the component above changes as it
-is typed. The component's tokens, or every token, can be copied with any
-edits as a `:root` block, and all edits can be reset.
+Titles are in name order. Under each one, that component appears in every
+variant, side by side on one line, each under a small label naming the
+variant and without a card, laid out by the `.cluster` helper. Variants
+are read from `dist/tokens.json`, in vocabulary order, so a new schema
+appears here without a change to the demo. There is no selector on this
+page: choose a component through its heading, or through the selector on
+any component page's token graph, which takes you straight to that
+component's page with a smooth transition
+([navigation](#page-component-single:order)).
 
-A channel's *value* can therefore be changed live, like any other token.
-Changing which CSS property a condition owns means editing
-`src/styles/channel.scss` and regenerating; that is a source change, not
-a live edit ([choosing your own channels](#channels:choosing)).
+Editing tokens, copying a `:root` block and resetting edits all happen in
+the graph on a component's page, where the token names and the component
+they belong to can be read together. A channel's *value* can be changed
+there live, like any other token. Changing which CSS property a condition
+owns means editing `src/styles/channel.scss` and regenerating; that is a
+source change, not a live edit ([choosing your own channels](#channels:choosing)).
