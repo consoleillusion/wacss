@@ -42,6 +42,7 @@ and a palette-specific one in a `[data-palette="…"]` block.
 | --- | --- |
 | One palette's hue, or an intent color's fixed hue | Its primitive, `--hue-<palette>` or `--hue-<intent>`; for good, its entry in `palettes.dhall` |
 | A decor or intent color in use, in either mode | Its L2 meaning, `--color-<color>`, in an unlayered `:root` block |
+| The webpage's fill, and Page's text with it | The L2 meaning `--webpage-background`, in an unlayered `:root` block |
 | The lightness or chroma of one color in one mode, in every palette | For good, its entry in `palettes.dhall`; at runtime, `--color-<color>-<mode>` |
 | How far each intent color is pushed from a prima near it | `intent.mix` in `palettes.dhall`, then regenerate |
 | How a color is derived, in every palette | The L2 meaning, such as `--color-ring`; for text, underlines and borders, the `derived` templates in `vocabulary.dhall` |

@@ -46,6 +46,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // The mode in effect: dark by default.
   @include mode(dark);
   --color-ring: var(--color-accent);
+  // The webpage's fill: the palette's base as a named meaning. Page uses it, so a product
+  // can restyle the whole page from one L2 token in either mode.
+  --webpage-background: var(--color-base);
   --color-overlay: color-mix(in oklch, var(--color-black) 50%, transparent);
 
   // Space.

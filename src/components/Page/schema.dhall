@@ -11,7 +11,7 @@ in  { title = "Page"
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color", "color", "font-family", "font-size", "line-height" ]
-    , values.background-color = "transparent"
+    , values.background-color = "var(--webpage-background)"
     , structuralProperties.static.min-block-size = "100vh"
     , arguments = P.commonAttributes
     , details =
