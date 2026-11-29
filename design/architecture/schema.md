@@ -54,24 +54,22 @@ arrange it in their own way.
 ## Component chapters
 <!--raw-typst <schema:chapters> -->
 The schema is the only description of a component. Each chapter of the
-Components part is not written by hand: as the book compiles, Typst
-evaluates the component's `schema.dhall`, through a plugin built from the
-Rust Dhall implementation (`design/dhall.wasm`), and
-`design/components/component.typ` lays the result out. The chapter's
-description and details, its arguments with their types, defaults and
-descriptions, its variants and their channels, its states and their
-effects, its themable properties and its examples all come from the schema
-and the shared token data, so the book and the component's API cannot
-diverge. To change a chapter, change the schema.
+Components part is not written by hand: the generator evaluates every
+`schema.dhall`, with the prelude it imports, and records it in
+`dist/tokens.json`; as the book compiles, `design/components/component.typ`
+lays that result out. The chapter's description and details, its arguments
+with their types, defaults and descriptions, its variants and their
+channels, its states and their effects, its themable properties and its
+examples all come from the schema and the shared token data, so the book
+and the component's API cannot diverge. To change a chapter, change the
+schema.
 
-A plugin cannot read files, so the book passes it each schema with the
-text of the prelude it imports. Typst cannot list a folder either, so
-the book takes the components from `dist/tokens.json`, where the generator
-lists every folder in `src/components` that has a schema; their chapters
-are in name order. The demo site lists them the same way.
-The book stops with a message when a state has no entry in
-`stateEffects`, when `usage` is empty, or when a schema's title differs from the name it is
-listed under.
+Typst reads the evaluated data rather than Dhall itself. The book takes
+the components from `dist/tokens.json`, where the generator lists every
+folder in `src/components` that has a schema; their chapters are in name
+order. The demo site lists them the same way. The book stops with a
+message when a state has no entry in `stateEffects`, when `usage` is empty,
+or when a schema's title differs from the name it is listed under.
 
 ## The shared vocabulary
 <!--raw-typst <schema:vocabulary> -->

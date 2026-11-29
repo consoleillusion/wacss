@@ -69,7 +69,7 @@
 - [x] Accents desaturated by 15% chroma, written in oklch; light surfaces lightened
 - [x] Globe component: orthographic SVG, turned by dragging, by hover and by the arrow keys; `map` color role; a role's own color for a state (`--<property>-<role>-<state>`)
 - [x] Badge component and `pressed` state; category filter of Badges above the component grid; `categories` in every schema
-- [x] Component chapters laid out from each schema.dhall as the book compiles (Dhall plugin for Typst); descriptive text moved into the schemas
+- [x] Component chapters laid out from each schema.dhall as the book compiles, from the schemas the generator evaluated into dist/tokens.json; descriptive text moved into the schemas
 - [x] `current` state (aria-current), `.spread` helper, `--accent-color-<role>` and `--text-decoration-color-<role>` role tokens
 - [ ] Demo pieces as library components: the token graph, its token nodes and lines, the token editor; then remove `src/demo/demo.scss`
 - [x] The name is written "wacss", in lowercase, everywhere (What wacss is)

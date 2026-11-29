@@ -1,17 +1,14 @@
-// The skeleton of every component chapter. A chapter is not written by hand: it is laid out
-// here from the component's src/components/<Name>/schema.dhall, which Typst evaluates through
-// the Dhall plugin (design/dhall.wasm, built from design/dhall-plugin). The schema holds the
-// metadata and plain text; this file holds only the arrangement.
+// The skeleton of every component chapter. A chapter is not written by hand: it is laid out here
+// from the component's schema, which the generator evaluated from src/components/<Name>/schema.dhall
+// into dist/tokens.json. The schema holds the metadata and plain text; this file holds only the
+// arrangement.
 
-#let dhall = plugin("/design/dhall.wasm")
-#let prelude = read("/src/components/prelude.dhall")
+#let generated = json("/dist/tokens.json")
 
 #let load-schema(title) = {
-  // Purpose: evaluate a component's schema.dhall, with the prelude it imports, to a dictionary
-  json(dhall.decode(
-    read("/src/components/" + title + "/schema.dhall", encoding: none),
-    bytes(json.encode(("../prelude.dhall": prelude))),
-  ))
+  // Purpose: the evaluated schema the generator recorded for this component
+  if title not in generated.components { panic("no generated schema for " + title) }
+  generated.components.at(title)
 }
 
 #let kebab(title) = {
@@ -19,10 +16,10 @@
   lower(title.replace(regex("([a-z0-9])([A-Z])"), m => m.captures.at(0) + "-" + m.captures.at(1)))
 }
 
-// The shared vocabulary (src/components/vocabulary.dhall): variants and states in order, with
-// what each is for; and the hand-authored L4 channels from the generated token data.
-#let vocabulary = json(dhall.decode(read("/src/components/vocabulary.dhall", encoding: none), bytes("{}")))
-#let channel-tokens = json("/dist/tokens.json").tokens.filter(t => t.group == "channel" and t.level == 4)
+// The shared vocabulary (src/components/vocabulary.dhall), evaluated into the token data:
+// variants and states in order, with what each is for; and the hand-authored L4 channels.
+#let vocabulary = generated.vocabulary
+#let channel-tokens = generated.tokens.filter(t => t.group == "channel" and t.level == 4)
 #let channel-cell(condition) = {
   // Purpose: the channel token names declared for one variant or state
   let owned = channel-tokens.filter(t => t.name.starts-with("--" + condition + "-"))

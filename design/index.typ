@@ -28,7 +28,7 @@
 #import "palette-data.typ" as palette-data
 #import "palette-pages.typ": palette-pages
 
-// Each component's chapter is laid out by components/component.typ from its schema.dhall.
+// Each component's chapter is laid out by components/component.typ from its evaluated schema.
 // Typst cannot list a folder, so the components are named here, in the order of their chapters.
 // Every component, in name order, read from what the generator found in src/components.
 #let components = data.component-titles

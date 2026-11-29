@@ -1,11 +1,9 @@
-// The data the book is written from, read once: the shared vocabulary and the color
-// configuration (evaluated from Dhall), and what the generator writes to dist/tokens.json — every
-// token and every component. Chapters import what they need from here rather than restating it.
-#let dhall-plugin = plugin("/design/dhall.wasm")
-#let load-dhall(path) = json(dhall-plugin.decode(read(path, encoding: none), bytes(json.encode((:)))))
-#let vocabulary = load-dhall("/src/components/vocabulary.dhall")
-#let colors = load-dhall("/src/styles/palettes.dhall")
+// The data the book is written from, read once: what the generator evaluated from Dhall and wrote
+// to dist/tokens.json — the shared vocabulary, the color configuration, every token and every
+// component. Chapters import what they need from here rather than restating it.
 #let generated = json("/dist/tokens.json")
+#let vocabulary = generated.vocabulary
+#let colors = generated.colors
 #let tokens = generated.tokens
 // Every component's title, in name order: the folders in src/components with a schema.
 #let component-titles = generated.components.keys().sorted()
