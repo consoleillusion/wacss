@@ -49,6 +49,16 @@ so they stay distinct when a prima happens to lie near one of them. A
 palette reads as a single idea because its decor shares one origin and
 its intent colors are pushed away from it.
 
+Deriving everything from the hue is the default, not a limit. A one-hue
+palette works by giving only its hue; any decor or intent color can also be
+given by hand, in either mode, and replaces the derived one. Every color made
+from it, such as the focus ring, the intent tints and the text on it,
+follows the given color as it follows a derived one. At runtime this is a
+redeclaration of `--color-<color>` or `--color-<color>-<mode>`
+([changing a value at runtime](#customising:runtime)); for a palette that
+wacss ships, the colors are given in its entry in `palettes.dhall`, so the
+configuration stays the top of the color hierarchy (planned).
+
 ## Character
 <!--raw-typst <palettes:character> -->
 Every palette is elegant and restrained, in keeping with the palette of

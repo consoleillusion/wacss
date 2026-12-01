@@ -141,3 +141,4 @@
 - [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
 - [ ] One shared child loader instead of a copy of `load` in each Astro component
 - [x] Blocks and composites are borderless by default, through the L2 token `--border-width-container`
+- [ ] `palettes.dhall`: optional `decor` and `intent` colors in a palette's entry, per mode, replacing the colors derived from its hue; written into its `data-palette` rule and checked by `palette-swatches` like any other color
