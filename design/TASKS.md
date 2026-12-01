@@ -147,7 +147,6 @@
 - [x] The demo has a theme selector; choosing a theme resets the palette to the theme's own
 - [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
 - [x] A variant rule redeclares the derived colors made from its fill, so text follows a dark fill as well as a light one
-- [ ] Palette tones: decide deeper fills, a stronger base-to-surface step and the pop's role now that text follows the fill
 
 ## Token levels: L1 quantized values, L2 defaults by use, L3 component defaults
 
@@ -158,3 +157,4 @@
 - [ ] Move the map colors and map primitives into Globe and StreetMap, the syntax colors into CodeBlock, the chart and LayerChart variables into the charts, and the intent tints into Notice
 - [ ] Decide whether L1 records each scale as a base and a step or as its steps (`--space-1` …)
 - [x] Large surfaces are never saturated: Hero, Section and Footer offer only the tertiary variant; a call to action is colored by its Button alone
+- [x] Palette tones: near-neutral base and surface with a clear step between them; the accent deep in light mode and light in dark; the pop the accent's hue, deeper and stronger; the secondary variant a soft wash of the accent (`--wash`); every fill still passes WCAG AAA

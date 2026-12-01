@@ -20,7 +20,7 @@
 
 { variants =
       [ { name = "tertiary", meaning = "The quiet default. The surface fill; no variant class." }
-      , { name = "secondary", meaning = "The accent fill." }
+      , { name = "secondary", meaning = "A soft wash of the accent on the surface." }
       , { name = "primary", meaning = "The main action or emphasis in a region; the pop fill." }
       , { name = "positive", meaning = "Success or confirmation, in the positive color." }
       , { name = "warning", meaning = "Caution; a risk that can be undone, in the warning color." }

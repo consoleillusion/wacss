@@ -138,7 +138,7 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 ```css
 /* L4 channels, hand-authored in channel.scss */
 --tertiary-background-color: var(--color-surface);
---secondary-background-color: var(--color-accent);
+--secondary-background-color: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface));
 --hover-box-shadow:
   0 0 0 var(--ring-gap) var(--color-base),
   0 0 0 calc(var(--ring-gap) + var(--outline-width)) var(--ring);

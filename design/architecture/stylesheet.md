@@ -67,7 +67,7 @@ the base rule reads those slots, so the computed properties follow. There
 is no `.secondary:hover` rule: hover changes the `box-shadow` slot on the
 base, and the secondary variant changes the `background-color` slot. Both
 rules set different slots in the same rule set, so a hovered, focused
-secondary button shows its accent fill, its hover ring and its focus
+secondary button shows its washed accent fill, its hover ring and its focus
 outline at once. The derived text color follows
 `--button-background-color` automatically.
 
