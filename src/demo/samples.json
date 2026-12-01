@@ -4,8 +4,8 @@
   },
   "Brand": {
     "href": "#",
-    "name": "Soulful Beauty",
-    "subtitle": "MOBILE SPA"
+    "name": "Beauty",
+    "subtitle": "SPA"
   },
   "PriceList": {
     "items": [
@@ -42,7 +42,7 @@
     ]
   },
   "Testimonial": {
-    "quote": "\"Christina's treatments are absolutely divine. The convenience of having spa-quality services at home is incredible!\"",
+    "quote": "\"Sara's treatments are absolutely divine. The convenience of having spa-quality services at home is incredible!\"",
     "rating": 5,
     "name": "Sarah M.",
     "location": "Auckland CBD"
@@ -116,7 +116,7 @@
         "data": {
           "variant": "tertiary",
           "label": "Call Us",
-          "href": "tel:+642102757259"
+          "href": "tel:+642102157179"
         }
       }
     ]
@@ -162,8 +162,8 @@
     "contact": [
       {
         "label": "Contact Us",
-        "value": "+64 21 027 57259",
-        "href": "tel:+642102757259"
+        "value": "+64 21 027 51249",
+        "href": "tel:+642102717159"
       }
     ],
     "copyright": "© 2026 Soulful Beauty. All rights reserved.",
