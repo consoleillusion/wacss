@@ -22,6 +22,9 @@ in  { title = "Footer"
       , "box-shadow"
       ]
     , values.border-width = "var(--border-width-container)"
+    , values.max-inline-size = "var(--max-inline-size-band)"
+    , values.padding-block = "calc(var(--padding-band-block) / 2)"
+    , values.padding-inline = "0"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

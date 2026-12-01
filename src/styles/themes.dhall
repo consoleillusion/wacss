@@ -86,13 +86,12 @@ in  { themes =
           , { name = "kaku"
             , kanji = "角"
             , description =
-                "Corner: a bold theme. Space Grotesk in heavy weights, two-pixel borders on every block and control, tight headings and quick motion. Confident and graphic, for trades, gyms and studios that want to stand out."
+                "Corner: a bold theme. Space Grotesk in heavy weights, two-pixel borders on controls, tight headings and quick motion. Confident and graphic, for trades, gyms and studios that want to stand out."
             , palette = "matcha"
             , tokens =
               [ { name = "--font-sans", value = "\"Space Grotesk\", system-ui, sans-serif" }
               , { name = "--font-heading", value = "\"Space Grotesk\", system-ui, sans-serif" }
               , { name = "--border-width-base", value = "2px" }
-              , { name = "--border-width-container", value = "var(--border-width)" }
               , { name = "--font-size-ratio", value = "1.25" }
               , { name = "--font-weight-step", value = "150" }
               , { name = "--letter-spacing-heading", value = "-0.03em" }

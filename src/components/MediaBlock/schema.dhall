@@ -20,13 +20,17 @@ in  { title = "MediaBlock"
       ]
     , values =
       { background-color = "transparent"
-      , eyebrow-font-size = "var(--font-size-small)"
-      , eyebrow-font-weight = "var(--font-weight-ui)"
-      , heading-font-size = "var(--font-size-heading)"
+      , eyebrow-color = "var(--color-accent)"
+      , eyebrow-font-size = "var(--font-size-eyebrow)"
+      , eyebrow-font-weight = "var(--font-weight-eyebrow)"
+      , heading-font-size = "var(--font-size-lede)"
       , heading-font-weight = "var(--font-weight-heading)"
       , heading-line-height = "var(--line-height-heading)"
       }
     , values.border-width = "var(--border-width-container)"
+    , values.padding = "0"
+    , values.frame-background-color = "var(--color-wash)"
+    , values.frame-border-width = "0"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

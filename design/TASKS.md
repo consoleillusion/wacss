@@ -158,3 +158,4 @@
 - [ ] Decide whether L1 records each scale as a base and a step or as its steps (`--space-1` …)
 - [x] Large surfaces are never saturated: Hero, Section and Footer offer only the tertiary variant; a call to action is colored by its Button alone
 - [x] Palette tones: near-neutral base and surface with a clear step between them; the accent deep in light mode and light in dark; the pop the accent's hue, deeper and stronger; the secondary variant a soft wash of the accent (`--wash`); every fill still passes WCAG AAA
+- [x] Decluttered marketing pages: Hero, Section and Footer span the page with content on `--measure-band` and band spacing `--padding-band-block`; eyebrows are accent text, not boxes; Hero's introduction at `--font-size-lede`; MediaBlock icons on `--color-wash` without a border; NavBar links without underlines; Kaku keeps two-pixel borders on controls only; Section's link part no longer selects Buttons

@@ -22,6 +22,8 @@
   --line-height-base: 1.5;
   --line-height-step: 0.125;
   --measure-base: 68ch;
+  // The width the content of a page band is held to.
+  --measure-band-base: 72rem;
   // The system's own fonts: the default theme, wa, loads none. Other themes in themes.dhall
   // replace these with fonts they bundle.
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

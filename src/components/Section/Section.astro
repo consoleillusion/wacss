@@ -30,7 +30,7 @@ const washStyle = wash ? `--section-wash: ${wash};` : "";
 const allStyles = [washStyle, style].filter(Boolean).join(" ") || undefined;
 ---
 <Tag class={classes} style={allStyles} {...rest}>
-  <div class="center stack" style={centered ? "text-align: center" : undefined}>
+  <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 6", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
     {title && <h2>{title}</h2>}
     {text && <p>{text}</p>}
     <slot />

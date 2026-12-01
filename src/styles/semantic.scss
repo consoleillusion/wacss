@@ -46,6 +46,8 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // The mode in effect: dark by default.
   @include mode(dark);
   --color-ring: var(--color-accent);
+  // A soft wash of the accent on the surface: the secondary fill and an icon's tile.
+  --color-wash: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface));
   // How much of the accent the secondary wash carries.
   --wash: 14%;
   // The webpage's fill: the palette's base as a named meaning. Page uses it, so a product
@@ -66,14 +68,27 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --font-size-body: var(--font-size-base);
   --font-size-small: calc(var(--font-size-base) / var(--font-size-ratio));
   --font-size-heading: calc(var(--font-size-base) * var(--font-size-ratio) * var(--font-size-ratio));
-  // The size of a page's one main heading, such as a Hero's: two steps above a heading.
-  --font-size-display: calc(var(--font-size-heading) * var(--font-size-ratio) * var(--font-size-ratio));
+  // An introduction under a page's main heading: one step above body text.
+  --font-size-lede: calc(var(--font-size-base) * var(--font-size-ratio));
+  // The size of a page's one main heading, such as a Hero's: three steps above a heading.
+  --font-size-display: calc(var(--font-size-heading) * var(--font-size-ratio) * var(--font-size-ratio) * var(--font-size-ratio));
   --font-weight-body: var(--font-weight-base);
   --font-weight-ui: calc(var(--font-weight-base) + var(--font-weight-step));
   --font-weight-heading: calc(var(--font-weight-base) + var(--font-weight-step) * 2);
   --line-height-body: var(--line-height-base);
   --line-height-heading: calc(var(--line-height-base) - var(--line-height-step) * 2);
   --measure: var(--measure-base);
+  // Page bands: they span the page, hold their content to --measure-band, and are separated by
+  // generous space above and below. A band's inline padding centres its content on that measure.
+  --measure-band: var(--measure-band-base);
+  --max-inline-size-band: none;
+  --padding-band-block: calc(var(--space-page) * 24);
+  --padding-band-inline: max(calc(var(--space-page) * 6), calc((100% - var(--measure-band)) / 2));
+  // The space between a heading, its introduction and what follows them.
+  --gap-intro: calc(var(--space-page) * 6);
+  // An eyebrow: a short label above a heading, set as small text in the accent, never boxed.
+  --font-size-eyebrow: var(--font-size-small);
+  --font-weight-eyebrow: var(--font-weight-ui);
 
   // Shape and depth.
   --shadow-surface:

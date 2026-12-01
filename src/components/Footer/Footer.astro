@@ -31,7 +31,7 @@ const brandData = brand?.data ?? {};
 const classes = ["footer", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
 ---
 <footer class={classes} {...rest}>
-  <div class="center stack">
+  <div class="center stack" style="--center-measure: var(--measure-band)">
     <div class="grid">
       <div class="stack">
         {Brand && <Brand {...brandData} />}

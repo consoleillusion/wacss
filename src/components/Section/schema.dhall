@@ -25,6 +25,10 @@ in  { title = "Section"
     , values.heading-font-size = "var(--font-size-heading)"
     , values.heading-font-weight = "var(--font-weight-heading)"
     , values.heading-line-height = "var(--line-height-heading)"
+    , values.max-inline-size = "var(--max-inline-size-band)"
+    , values.padding-block = "var(--padding-band-block)"
+    , values.padding-inline = "0"
+    , values.gap = "var(--gap-intro)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -41,7 +45,7 @@ in  { title = "Section"
       , themeableProperties = [ "font-size", "line-height" ]
       }
     , parts.link =
-      { selector = "a"
+      { selector = "a:not([data-button-root])"
       , themeableProperties =
         [ "color"
         , "text-decoration-color"

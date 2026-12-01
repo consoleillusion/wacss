@@ -13,6 +13,11 @@ in  { title = "NavBar"
     , values.border-block-end-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block", `border-block-end-style` = "solid" }
+    , parts.link =
+      { selector = "a:not([data-button-root])"
+      , themeableProperties = [ "text-decoration-color" ]
+      }
+    , values.link-text-decoration-color = "transparent"
     , arguments =
           P.commonAttributes
       //  { title = P.described "The site's name, shown first, when no brand is given."

@@ -53,6 +53,23 @@ told apart by shadow (a theme may raise cards and testimonials with
 `--box-shadow-container`); a shadow appears as a ring around an interactive
 control in reply to the pointer.
 
+## Bands
+<!--raw-typst <form:bands> -->
+A marketing page is a column of bands: a Hero, Sections and a Footer.
+Each band spans the page and holds its content to one width,
+`--measure-band`, so every band's content starts on the same left edge.
+Bands are separated by generous space above and below,
+`--padding-band-block`, not by lines or fills. Within a band, the space
+between a heading, its introduction and what follows them is `--gap-intro`.
+
+Nothing that labels is drawn as a box. An eyebrow above a heading is small
+text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`. An
+introduction beneath a page's main heading is one step larger than body
+text, `--font-size-lede`. A media block's icon sits on a soft wash of the
+accent, `--color-wash`, without a border, and its heading is set at the
+lede size, a step below the heading of the band it is in. Links in a
+navigation bar are not underlined; links in running text are.
+
 ## Arrangement
 <!--raw-typst <form:arrangement> -->
 Pages are arranged with the layout helpers ([layout
