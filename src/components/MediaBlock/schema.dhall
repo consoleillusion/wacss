@@ -26,6 +26,7 @@ in  { title = "MediaBlock"
       , heading-font-weight = "var(--font-weight-heading)"
       , heading-line-height = "var(--line-height-heading)"
       }
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

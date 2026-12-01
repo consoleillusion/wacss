@@ -50,6 +50,7 @@ and a palette-specific one in a `[data-palette="…"]` block.
 | The lightness or chroma of one color in one mode, in every palette | For good, its entry in `palettes.dhall`; at runtime, `--color-<color>-<mode>` |
 | How far each intent color is pushed from a prima near it | `intent.mix` in `palettes.dhall`, then regenerate |
 | How a color is derived, in every palette | The L2 meaning, such as `--color-ring`; for text, underlines and borders, the `derived` templates in `vocabulary.dhall` |
+| The border of every block and composite, none by default | The L2 token `--border-width-container` |
 | Spacing, type, radii, shadows or timing everywhere | The L1 step or base, or the L2 meaning built from it |
 | The default value of one non-color property for every component | Its L2 property default, `--<property>` |
 | The fill of one variant everywhere | Its L4 channel, `--<variant>-background-color` |

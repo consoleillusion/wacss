@@ -21,6 +21,7 @@ in  { title = "Hero"
       , "gap"
       , "box-shadow"
       ]
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { position = "relative"
       , display = "grid"

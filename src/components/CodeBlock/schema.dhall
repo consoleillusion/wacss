@@ -18,6 +18,7 @@ in  { title = "CodeBlock"
       , "padding-inline"
       , "font-size"
       ]
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "flex"
       , `flex-direction` = "column"

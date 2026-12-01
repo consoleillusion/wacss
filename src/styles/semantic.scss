@@ -147,6 +147,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --max-inline-size: var(--measure);
   --border-width: var(--border-width-base);
   --border-block-end-width: var(--border-width);
+  // The border of a block or a composite: none by default, so sections and the items in them
+  // are told apart by space and tone. Primitives and controls keep --border-width.
+  --border-width-container: 0;
   --border-radius: calc((var(--border-radius-base) + var(--border-radius-step) * 2) * 1em);
   --outline-color: transparent;
   --outline-width: calc(var(--border-width-base) * 2);

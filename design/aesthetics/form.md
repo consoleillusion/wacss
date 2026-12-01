@@ -30,9 +30,14 @@ case; emphasis comes from size, weight and spacing instead.
 ## Shape and depth
 <!--raw-typst <form:shape> -->
 Corners are square: the radius step is zero, so the border radius derived
-from it is zero too. Surfaces are told apart by a small change of tone and a
-hairline border rather than by shadow; a shadow appears as a ring around
-an interactive control in reply to the pointer.
+from it is zero too. Blocks and composites are borderless by default: a
+section, a card, a media block or a testimonial is set apart by space and
+by a small change of tone, never by a line around it. Their border width is
+the L2 token `--border-width-container`, zero, so one redeclaration
+draws every one of them again. Primitives and controls, such as a button
+or a text input, keep the hairline border of `--border-width`. Nothing is
+told apart by shadow; a shadow appears as a ring around an interactive
+control in reply to the pointer.
 
 ## Arrangement
 <!--raw-typst <form:arrangement> -->

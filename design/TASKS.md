@@ -140,3 +140,4 @@
 - [ ] A quieter band than the surface, so neighbouring Sections can alternate base and surface, and one shared band padding
 - [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
 - [ ] One shared child loader instead of a copy of `load` in each Astro component
+- [x] Blocks and composites are borderless by default, through the L2 token `--border-width-container`

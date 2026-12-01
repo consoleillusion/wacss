@@ -20,6 +20,7 @@ in  { title = "MobileNav"
     , values.background-color = "transparent"
     , values.toggle-background-color = "transparent"
     , values.link-background-color = "transparent"
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

@@ -21,6 +21,7 @@ in  { title = "Footer"
       , "line-height"
       , "box-shadow"
       ]
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

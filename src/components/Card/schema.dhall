@@ -17,6 +17,7 @@ in  { title = "Card"
       , "font-size"
       , "line-height"
       ]
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "grid"
       , `grid-template-rows` = "3fr 4fr"

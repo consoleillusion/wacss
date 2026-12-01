@@ -21,6 +21,7 @@ in  { title = "CheckList"
       , "box-shadow"
       ]
     , values.background-color = "transparent"
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

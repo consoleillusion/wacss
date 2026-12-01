@@ -21,6 +21,7 @@ in  { title = "Section"
       , "box-shadow"
       ]
     , values.link-background-color = "transparent"
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

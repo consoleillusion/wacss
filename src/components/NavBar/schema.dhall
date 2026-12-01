@@ -10,6 +10,7 @@ in  { title = "NavBar"
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color", "color", "border-color", "border-block-end-width", "padding-block" ]
+    , values.border-block-end-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "block", `border-block-end-style` = "solid" }
     , arguments =

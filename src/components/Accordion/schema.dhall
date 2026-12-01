@@ -15,6 +15,7 @@ in  { title = "Accordion"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.border-block-end-width = "var(--border-width-container)"
     , structuralProperties =
       { static =
         { display = "grid"

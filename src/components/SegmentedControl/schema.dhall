@@ -18,6 +18,7 @@ in  { title = "SegmentedControl"
       , "padding-inline"
       , "gap"
       ]
+    , values.border-width = "var(--border-width-container)"
     , structuralProperties.static =
       { display = "inline-flex"
       , `flex-wrap` = "wrap"
