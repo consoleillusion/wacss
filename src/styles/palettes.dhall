@@ -59,13 +59,13 @@ in  { palettes =
             , use = "Least emphasized. The background of the page. Close to neutral, with a trace of the palette's hue."
             , turn = 0
             , light = { lightness = 0.975, chroma = 0.003 }
-            , dark = { lightness = 0.18, chroma = 0.004 }
+            , dark = { lightness = 0.18, chroma = 0.0012 }
             }
           , { name = "surface"
             , use = "Focus areas such as raised surfaces, cards, panels and inputs: a step lighter than the base in both modes. A raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
             , turn = 0
             , light = { lightness = 0.995, chroma = 0.002 }
-            , dark = { lightness = 0.215, chroma = 0.005 }
+            , dark = { lightness = 0.215, chroma = 0.0015 }
             }
           , { name = "accent"
             , use = "For components that are meant to draw focus. The color the palette is named for, deep in light mode and light in dark, so it stands clear of the page: the focus ring, a checked control, a selected segment and a link in code. The secondary variant takes a soft wash of it, not the color itself."
