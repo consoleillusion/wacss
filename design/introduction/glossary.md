@@ -8,9 +8,10 @@ group as a whole.
 <!-- it, are adjacent; their group and subgroup cells are merged down the rows they share. -->
 <!--raw-typst
 #let entries = (
-  ("Palette", "", "Palette", [Every color of the semantic level: the decor colors and the intent colors of a light and a dark mode. A palette is named after its accent, whose hue is its prima: #title-case(colors.palettes.first().name) is both a palette and its accent. The palettes are #listed(colors.palettes.map(p => title-case(p.name))), listed in `palettes.dhall` and chosen with `data-palette`. Spacing, type, shape and motion are not part of a palette.]),
+  ("Theme", "", "Theme", [Every style of wacss together: the palette in effect, the fonts, type sizes and weights, spacing, border radius, shadows, motion and what each variant and state does. A theme is the values of the hand-written tokens, L1, L2 and L4, and is changed by redeclaring them (#link(<customising:runtime>)[changing a value at runtime]). It contains a palette, and the palette its modes; it does not contain layouts.]),
+  ("Palette", "", "Palette", [Every color of the semantic level: the decor colors and the intent colors, in a light and a dark mode. The accent is central: a palette is named after its accent, whose hue is its prima, and every decor color is made from that hue. #title-case(colors.palettes.first().name) is both a palette and its accent. The palettes are #listed(colors.palettes.map(p => title-case(p.name))), listed in `palettes.dhall` and chosen with `data-palette`. A palette is one part of a theme: spacing, type, shape and motion belong to the theme, not to the palette.]),
   ("Palette", "", "Prima", [The palette's hue, `--hue-accent`, from which its decor colors are made. The only token that knows which palette is in effect.]),
-  ("Palette", "", "Mode", [Light or dark, chosen with `data-mode`. A mode chooses the lightness and chroma of every color of the palette.]),
+  ("Palette", "", "Mode", [Light or dark, chosen with `data-mode`. Every palette has both modes. A mode chooses the lightness and chroma of every color of the palette in effect, and changes nothing but color.]),
   ("Palette", "", "Color configuration", [`src/styles/palettes.dhall`: the palettes, the decor colors and the intent colors. The top of the color hierarchy; nothing else holds a color value.]),
   ("Palette", "Decor", "Decor colors", [The colors a page is made of, made from the palette's hue: #listed(colors.decor.map(c => c.name)).]),
   ("Palette", "Decor", "Base", [The background of the page.]),
@@ -22,6 +23,8 @@ group as a whole.
   ("Palette", "Intent", "Informational", [A neutral notice: something to know, with nothing to do.]),
   ("Palette", "Intent", "Positive", [Success or confirmation: a right answer, a saved change.]),
   ("Palette", "Intent", "Warning", [Caution: a risk that can still be reversed.]),
+  ("Layout", "", "Layout", [The way a page is structured: where its components sit and how they reflow. A layout is built from layout helpers in the page's markup, never from component styles or tokens, and is not part of a theme (#link(<form:arrangement>)[arrangement]).]),
+  ("Layout", "", "Layout helper", [One class in `helpers.scss`, such as `.stack` or `.grid`, that sets only layout properties (#link(<helpers:layout>)[layout helpers]).]),
   ("Token", "", "Design token", [A CSS custom property of wacss, at one of the four levels. In this book, "token" alone always means a design token.]),
   ("Token", "", [_AI token_], [A unit of text read or written by a language model; the measure of an AI agent's cost. Unrelated to design tokens.]),
   ("Token", "Level", "Primitive token (L1)", [A literal: a base, a step, a ratio or a hue. Hues come from the color configuration; the rest are hand-written.]),

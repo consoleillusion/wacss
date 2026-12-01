@@ -117,7 +117,10 @@ groups.
 
 ## Choosing a palette and a mode
 <!--raw-typst <foundations:switching> -->
-The palette and mode are attributes of the `html` element:
+The palette and the mode are the two parts of a theme chosen by
+attribute rather than by redeclaring tokens. Every palette has a light
+and a dark mode, so the two are chosen independently. They are
+attributes of the `html` element:
 
 ```html
 <html data-palette="sakura" data-mode="light">

@@ -61,9 +61,19 @@ behaviour.
 
 ## Theming happens at the root
 <!--raw-typst <philosophy:root> -->
-A palette and a light or dark mode are chosen on the `html` element and
-nowhere else. Every generated token resolves on the root, so a change
-there reaches the whole page.
+Four things are kept apart. A *theme* is every style together — the
+palette, the fonts, spacing, border radius, shadows and motion — and is
+the values of the hand-written tokens. A *palette* is the theme's colors,
+made from its accent. A *mode*, light or dark, is how a palette is shown;
+every palette has both. A *layout* is how a page is structured, and is
+not part of the theme.
+
+The theme's tokens are redeclared on `:root`, and the palette and mode
+are chosen on the `html` element with `data-palette` and `data-mode`;
+none of them is set anywhere else. Every generated token resolves on the
+root, so a change there reaches the whole page. A layout is the one
+exception: it is written into each page with layout helpers, so changing
+the theme, palette or mode never moves anything.
 
 ## Mechanism and taste are separate
 <!--raw-typst <philosophy:separation> -->

@@ -23,6 +23,10 @@ animation to an instant; it is the only rule in wacss that uses
 
 ## Layout helpers
 <!--raw-typst <helpers:layout> -->
+A layout is the way a page is structured. It is written into the page
+with layout helpers and belongs to the page, not to the theme: changing
+the theme, the palette or the mode never changes a layout.
+
 A layout helper arranges a page, not a component. It sets only layout
 properties — `display`, flex and grid structure, gaps, margins and
 `max-inline-size` — never color or type. Each helper is one class.

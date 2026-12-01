@@ -33,6 +33,10 @@ whatever the mode:
 }
 ```
 
+A theme is made this way: a `:root` block that redeclares the tokens
+whose values it changes, palette and mode included or left to
+`data-palette` and `data-mode`. Layouts are not part of it.
+
 A decor or intent color set here is the color in use in both modes. The
 shipped `--color-<color>-dark` and `--color-<color>-light` values still
 exist: a mode-specific override can be made in a `[data-mode="…"]` block,

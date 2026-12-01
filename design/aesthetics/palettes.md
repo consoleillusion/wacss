@@ -14,8 +14,10 @@ show each palette's modes.
 <!--raw-typst <palettes:anatomy> -->
 A palette is every color of the semantic level: the colors a page is
 made of. It is named after its accent, whose hue is the prima from which
-its colors are made; Kinari is both a palette and its accent. It has a
-light mode and a dark mode, and each mode has
+its colors are made; Kinari is both a palette and its accent. A palette
+is only the colors of a theme: fonts, spacing, border radius, shadows and
+motion belong to the theme, and are the same whichever palette is chosen.
+Every palette has a light mode and a dark mode, and each mode has
 <!--raw-typst #(decor.len() + intent.colors.len()) --> colors in two groups:
 
 - the *decor colors*, <!--raw-typst #listed(decor.map(c => c.name)) -->, made from the
