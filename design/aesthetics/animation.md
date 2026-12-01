@@ -46,7 +46,7 @@ the eye should follow them. `--duration-turn`, <!--raw-typst #str(calc.round(tur
 turns, such as a Globe; it is the default `--animation-duration`.
 
 Something that turns does so while its `animation-play-state` is
-`running`, its L2 default. A Globe's hover state draws a box-shadow ring,
+`running`, its own default. A Globe's hover state draws a box-shadow ring,
 as any other interactive component's does; it does not start or stop the
 turn. Every change of speed is a transition like any other: a Globe that
 speeds up or slows down does so over the base duration and along

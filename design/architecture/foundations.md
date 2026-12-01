@@ -65,9 +65,9 @@ given to the background slot, not a variant. There are no
 tokens between `--color-<color>` and the component's own slot, and no
 per-component color role maps. A library user can change which color a
 variant uses by editing `channel.scss`
-([choosing your own channels](#channels:choosing)). Each intent color also
-has an L2 tint, `--color-<intent>-tint`, available to a custom channel or a
-component's own `values` entry; a Notice may use one for its background.
+([choosing your own channels](#channels:choosing)). A component that
+wants an intent color washed into the base, such as a Notice, mixes it in
+its own `values` entry.
 
 Text and borders are not palette colors, and no token above a component
 holds them: a text color depends on what the text sits on, which only the
@@ -91,9 +91,9 @@ value for a property in its schema's `values`.
 The webpage is a component, Page, whose element is `body`; text outside any
 other component is the page's text. A component
 without a text token of its own inherits the text of the component it is
-in. Where an L2 token stands for text (a syntax color, a chart's labels),
-it is `currentColor` or mixed from it, the text of the
-component it is used in, never a color of its own. The same choice of
+in. Where a component's own value stands for text (a syntax color, a
+chart's labels), it is `currentColor` or mixed from it, the component's
+own text, never a color of its own. The same choice of
 near-black or near-white makes the text of selected text from the pop. The
 contrast the text template gives on each fill is measured in
 [legibility](#palettes:legibility).
@@ -106,14 +106,18 @@ groups.
 | Group | Contents |
 | --- | --- |
 | Colors | The prima, `--hue-accent`; each color in each mode, `--color-<color>-<mode>`; and each color in use, `--color-<color>` ([the color hierarchy](#foundations:color)). |
-| Meanings | Named design values: the webpage's fill, `--webpage-background`, the palette's base; colors derived from the colors in use (`--color-ring`, and each intent color's tint, `--color-<intent>-tint`, the intent color washed into the base by `--tint`); space (`--space`, `--space-page`), type (`--font-size-heading`), depth (`--shadow-overlay`) and motion (`--duration-interaction`, `--easing`). |
-| Map colors | A map's sea and land, which a component can give its `color` and `fill` through its own values or a custom channel: `--color-sea` and `--color-land` at rest, `--color-sea-hover` and `--color-land-hover` under the pointer. At rest the sea lies on the scale from the base to the surface and the land is a blue-grey. Under the pointer each takes only a hue, mixed in oklch: `--map-tone`, halfway from the accent to the pop, mixed with the L1 primitive `--map-sea`, a teal, for the sea and `--map-land`, a yellow-green, for the land, the palette's share being `--map-tone-share`; so every palette tints its globe while the sea stays blue and the land green. Their chroma is `--map-sea-chroma` and `--map-land-chroma`, and their lightness `--map-sea-lightness` and `--map-land-lightness` for each mode, so a globe is neither dark in light mode nor glaring in dark. While alive a globe also glows with its atmosphere, `--atmosphere`: the sea's hue at `--atmosphere-lightness` and `--atmosphere-chroma`, spread over `--atmosphere-size`. The glow is a `drop-shadow`; the resting `--filter` is a transparent one written in oklab, so the glow fades in with its own color. Their values are in the token reference ([token reference](#reference)). |
-| Chart colors | The colors a chart gives its series, in order: `--chart-1` to `--chart-6`, the palette's accent and pop, then the intent colors, so every palette draws its charts in its own colors and its first two series in its decor. The charts are drawn by LayerChart, which reads its own variables; wacss sets them from its tokens: `--color-primary` is `--chart-1`, `--color-surface-content` (axis labels and legend text) is `currentColor`, the chart's own text, and `--color-surface-100`, `-200` and `-300` (the tooltip, the plot behind it and the grid lines) are the palette's surface, its base, and the chart's text faded. |
-| Property defaults | One token per non-color CSS property a component may make themable, named after the property: `--padding-inline`, `--transition-duration`. A property with no channel or schema value takes its L2 default. `transform`, `box-shadow` and `filter` default to values that change nothing, so that channels can start from them. |
+| Meanings | Defaults by use, which components reference: the webpage's fill, `--webpage-background`, the palette's base; colors derived from the colors in use, such as `--color-ring`; space (`--space`, `--space-page`), type (`--font-size-heading`), depth (`--shadow-overlay`) and motion (`--duration-interaction`, `--easing`). |
 | Interaction amounts | The quantities channels are built from: `--ring` and `--ring-gap` for the two rings, `--scale-active`, `--opacity-disabled` and `--font-weight-heading`. `--interaction` and `--mix-hover` remain available for custom channels; the shipped hover channel draws a ring rather than mixing a color. |
 
 `channel.scss` holds the L4 channel tokens; they are described in
 [channels](#channels).
+
+No semantic token is named after a CSS property, such as `--padding` or
+`--font-size`, and none holds a value that only one component uses. A
+map's sea and land, a code block's syntax colors, a chart's series colors
+and the variables of the library it draws with, and a notice's tinted
+background are the L3 defaults of Globe and StreetMap, CodeBlock, the
+charts and Notice, written in their schemas' `values` from the L2 colors.
 
 ## Choosing a theme
 <!--raw-typst <foundations:theme> -->

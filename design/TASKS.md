@@ -148,3 +148,12 @@
 - [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
 - [x] A variant rule redeclares the derived colors made from its fill, so text follows a dark fill as well as a light one
 - [ ] Palette tones: decide deeper fills, a stronger base-to-surface step and the pop's role now that text follows the fill
+
+## Token levels: L1 quantized values, L2 defaults by use, L3 component defaults
+
+- [x] Spec: each level's job stated in the token hierarchy; no L2 token is named after a CSS property or used by one component; no fallback to `--<property>`
+- [ ] Remove the property-named L2 defaults (`--padding`, `--gap`, `--font-size`, `--background-color`, …) and the generator's fallback to them; a property without a schema value stops the build
+- [ ] Add the L2 defaults by use that replace them (control, card and band space; text sizes by role; text strength; control and container shape; elevation), and shared value sets in `prelude.dhall`
+- [ ] Give every schema explicit `values` that reference them
+- [ ] Move the map colors and map primitives into Globe and StreetMap, the syntax colors into CodeBlock, the chart and LayerChart variables into the charts, and the intent tints into Notice
+- [ ] Decide whether L1 records each scale as a base and a step or as its steps (`--space-1` …)

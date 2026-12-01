@@ -80,10 +80,7 @@ adds no second token, because it uses the component's `color` slot:
 1. If the default variant declares a channel for `p`, that channel token:
    the base value of a slot with a default-variant channel comes from the
    channel, even though the default variant has no rule of its own.
-1. For a non-color property, its L2 property default, `var(--p)`.
-1. For `background-color`, the L2 default `--background-color`, or
-   `transparent` if there is none.
-1. For another color property, the `derived` template from
+1. For a color property other than `background-color`, the `derived` template from
    `vocabulary.dhall`, with `{background}` replaced by the target's own
    background token when it has one, otherwise the component's, otherwise
    `var(--color-base)`; or its L2 color default if no template exists.
@@ -149,7 +146,7 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 /* L3: one slot per themable property, no variant or state in the name */
 --button-background-color: var(--tertiary-background-color);
 --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
---button-box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;  /* L2 default */
+--button-box-shadow: var(--box-shadow-rest);  /* the schema's value, an L2 default */
 
 /* CSS: the base rule reads the slots */
 :where(button, a[data-button-root]) {
@@ -192,6 +189,7 @@ from each condition's channels. These records are written to
 The build stops, naming the component, only where the CSS it would write
 would be broken: a schema whose title differs from its folder, a missing
 default variant, an unknown variant or state, and a themable property with
-no schema value, no L2 default, no derived template and no channel on the
-default variant. Everything else is left to the person choosing the
+no schema value, no derived template and no channel on the default
+variant. There is no fallback to a token named after the property: a
+property the schema gives no value would have nothing to refer to. Everything else is left to the person choosing the
 tokens and channels ([checks](#schema:checks)).

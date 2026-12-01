@@ -10,8 +10,25 @@ component ([channels](#channels)).
 | Level | Name pattern | Example | Origin |
 | --- | --- | --- | --- |
 | L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | hand-written; the hues from `palettes.dhall` |
-| L2 semantic | `--<name>` or `--<property>` | `--color-accent`, `--padding-inline` | hand-written; the colors from `palettes.dhall` |
+| L2 semantic | `--<name>` | `--color-accent`, `--font-size-heading` | hand-written; the colors from `palettes.dhall` |
 | L3 component-property | `--<component>-<property>` | `--button-background-color` | generated, one per themable property |
+
+Each level has one job:
+
+- **L1 defines quantized values.** A primitive is a literal on one of a
+  few scales: space, type, radius, border, depth, motion and hue. It
+  belongs to no component.
+- **L2 defines defaults that components can reference.** A semantic token
+  is a design decision that holds across the library, such as the accent
+  in use, the size of a heading or the padding of a control. It is named
+  for what it means, never for a CSS property, and never for one
+  component: a value only one component uses is that component's own L3
+  default, not an L2 token.
+- **L3 defines component defaults that reference L2.** Every styled
+  property of every component has its own L3 token, and its value
+  references an L2 default chosen for that use. The value is generated
+  from the component's schema; the generator never picks a default the
+  schema did not choose.
 | L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Color enters at the top, in `palettes.dhall`, and reaches a component
@@ -68,7 +85,7 @@ A token may refer only to the levels listed below. Every reference is a
 L3's reference to the default variant's channel is the single place a
 level is skipped. The default variant has no rule of its own, so its
 channels provide the base value of a slot where it has one; elsewhere the
-slot takes the schema's own value or the L2 property default. A non-default
+slot takes the schema's own value, or a derived color. A non-default
 variant's channel is applied by a rule, not by copying it into an L3 token.
 
 ## Themable and structural properties

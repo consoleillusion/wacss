@@ -32,7 +32,7 @@ helpers for writing the `arguments` field.
 | `structuralProperties` | no | Literal declarations, keyed by state. `static` holds what always applies; another state holds what applies only in that state. |
 | `pseudoElements` | no | A record keyed by pseudo-element (`` `::after` ``), each with its own `themeableProperties` and `structuralProperties`, and optionally `on`: a selector the element must match for the pseudo-element to be drawn. |
 | `parts` | no | A record keyed by part name (`cell`), each a set of descendant elements the component styles: `selector`, the elements within the component (`` "th, td" ``); its own `themeableProperties` and `structuralProperties` ([targets](#generation:targets)). |
-| `values` | no | The component's own value of a themable property, keyed as the token is (`font-size`, `after-rotate`, `cell-padding-block`), written in L1 and L2 tokens: which semantic token the slot refers to, such as `var(--font-size-heading)` for a Stat's number. Without it, the slot takes the default variant's channel, the property's L2 default, or a derived color. |
+| `values` | no | The component's own value of a themable property, keyed as the token is (`font-size`, `after-rotate`, `cell-padding-block`), written in L1 and L2 tokens: which semantic token the slot refers to, such as `var(--font-size-heading)` for a Stat's number. Every themable property needs one, unless the default variant's channel or a derived color gives its value; shared sets of values live in `prelude.dhall`. |
 | `arguments` | yes | A JSON Schema for each argument the component accepts. |
 | `required` | no | The arguments that must be given. |
 | `details` | no | Paragraphs of plain text that follow the description in the component's chapter: how it is built and how it behaves. |
@@ -151,7 +151,7 @@ otherwise be broken:
    have no default-variant channel and no classless rule.
 1. A variant or a state is not in the vocabulary. There would be no place
    for it in rule order, or no selector for it.
-1. A themable property has no schema value, no L2 default, no derived
+1. A themable property has no schema value, no derived
    template and no channel on the default variant. Its L3 token would refer
    to a value that does not exist.
 1. A level, a function or a category is not in the shared vocabulary. It

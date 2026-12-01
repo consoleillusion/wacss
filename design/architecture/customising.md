@@ -52,7 +52,7 @@ and a palette-specific one in a `[data-palette="…"]` block.
 | How a color is derived, in every palette | The L2 meaning, such as `--color-ring`; for text, underlines and borders, the `derived` templates in `vocabulary.dhall` |
 | The border of every block and composite, none by default | The L2 token `--border-width-container` |
 | Spacing, type, radii, shadows or timing everywhere | The L1 step or base, or the L2 meaning built from it |
-| The default value of one non-color property for every component | Its L2 property default, `--<property>` |
+| The value one kind of component shares, such as every control's padding | The L2 default its schemas reference |
 | The fill of one variant everywhere | Its L4 channel, `--<variant>-background-color` |
 | What a state does everywhere | Its L4 channel, `--<state>-<property>` |
 | How a component's text is made from its background | The `color` template in `vocabulary.dhall`, then regenerate |
@@ -125,10 +125,11 @@ the tokens, the demo and the Palettes chapter follow.
    ([fields](#schema:fields)). Choose its variants and states from
    the vocabulary, list its themable and structural properties, and
    describe its arguments.
-1. Make sure every themable property has a value: a schema `values` entry,
-   an L2 default, a derived template, or a channel on the default variant.
-   If a property is new to the library, add `--<property>` to the property
-   defaults in `semantic.scss`.
+1. Give every themable property a value in `values`, referencing the L2
+   default chosen for that use or a shared set from `prelude.dhall`,
+   unless the default variant's channel or a derived color gives it. If no
+   L2 default fits a new kind of use, add one to `semantic.scss`, named for
+   its meaning, not for the property.
 1. Write the component: a Svelte wrapper around bits-ui if it needs
    behaviour, or an Astro file if it is structure only. Put the variant
    class on its root element, omitting it for the default variant,

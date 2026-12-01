@@ -139,7 +139,6 @@ derived from the palette:
 | --- | --- | --- |
 | Ring | The accent | The focus outline |
 | Selection | The pop, with near-black or near-white text | Selected text, everywhere |
-| Intent tint, `--color-<intent>-tint` | The intent color washed into the base by `--tint`: <!--raw-typst #resolved("--tint-base") --> in light mode, and `--tint-step` more in dark | A background a component may choose for itself, such as a Notice's: given in its schema's `values` or by a user's channel. Its text is made from it, as every component's is |
 
 ## Legibility and distinction
 <!--raw-typst <palettes:legibility> -->
