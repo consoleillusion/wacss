@@ -217,8 +217,19 @@ export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: 
       const owned = Object.keys(channels[v] ?? {}).filter((p) => t.themeableProperties.includes(p));
       if (owned.length === 0) continue;
       used[v] = R.uniq([...(used[v] ?? []), ...owned]);
+      // A custom property's var() is substituted where it is declared, so a derived color
+      // declared on :root reads the default background, not this variant's. Redeclaring it here
+      // makes the text, underline and border follow the variant's own fill.
+      const fill = owned.includes("background-color") ? `var(${l3("background-color")})` : "";
+      // The parts whose colors are made from the same fill follow it too; custom properties
+      // inherit, so declaring their tokens on the variant's element reaches them.
+      const followers = fill === "" ? [] : targets.flatMap((u) => u.themeableProperties
+        .filter((p) => vocabulary.derived[p] && !meta.values?.[propertyOf(u, p)])
+        .map((p) => [`--${c}-${propertyOf(u, p)}`, baseValue(vocabulary, meta, targets, u, p, l2, channels)] as const))
+        .filter(([, value]) => value.includes(fill));
       css += rule(`${variantSelector(v)}${tail}`,
-        R.fromPairs(owned.map((p) => [l3(p), `var(${channels[v]![p]})`])));
+        { ...R.fromPairs(owned.map((p) => [l3(p), `var(${channels[v]![p]})`]))
+        , ...R.fromPairs(followers) });
     }
 
     // A state takes exactly one channel into the slot for that property. Different states own

@@ -89,8 +89,11 @@ adds no second token, because it uses the component's `color` slot:
    `var(--color-base)`; or its L2 color default if no template exists.
 
 The token name holds no variant or state. A derived color token therefore
-references the component's own background slot, and follows a variant or
-state rule that changes it.
+references the component's own background slot. A custom property's
+`var()` is resolved on the element that declares it, so a derived token
+declared on `:root` reads the default background; the variant rule below
+declares it again on the variant's element, where it reads that variant's
+fill.
 
 ## Rules
 <!--raw-typst <generation:l4> -->
@@ -107,7 +110,11 @@ For each target, in order, write:
    themable on this target: `var(--<variant>-<property>)`. With the shipped
    channels this is one declaration of the `background-color` slot; a user
    who declares another channel gets another declaration, without a change
-   to the generator. A variant with no channel on this target writes no rule.
+   to the generator. When the variant owns the `background-color` slot,
+   the rule also redeclares, with the same value, every derived color token
+   of the component and its parts that is made from that slot and has no
+   schema value, so text, underlines and borders follow the variant's fill.
+   A variant with no channel on this target writes no rule.
 1. **State rules.** For each state the component declares other than
    `static`, in vocabulary order, select the component with
    `:where(` the state selector `)`. Declare the structural literals listed

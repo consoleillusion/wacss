@@ -146,3 +146,5 @@
 - [x] Theme levers: `--font-heading`, `--letter-spacing-heading`, `--box-shadow-container` and `--font-size-display`; Hero's title at the display size and Section's heading at the heading size
 - [x] The demo has a theme selector; choosing a theme resets the palette to the theme's own
 - [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
+- [x] A variant rule redeclares the derived colors made from its fill, so text follows a dark fill as well as a light one
+- [ ] Palette tones: decide deeper fills, a stronger base-to-surface step and the pop's role now that text follows the fill
