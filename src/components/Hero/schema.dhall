@@ -22,6 +22,9 @@ in  { title = "Hero"
       , "box-shadow"
       ]
     , values.border-width = "var(--border-width-container)"
+    , values.title-font-size = "var(--font-size-display)"
+    , values.title-font-weight = "var(--font-weight-heading)"
+    , values.title-line-height = "var(--line-height-heading)"
     , structuralProperties.static =
       { position = "relative"
       , display = "grid"

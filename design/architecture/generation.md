@@ -16,6 +16,13 @@ implementation is `src/lib/generateTokens.ts`, driven by
    and chroma per mode), the intent colors' hues, and the intent
    colors' lightness and chroma per mode. The primitives and the semantic
    tokens read these maps ([the color hierarchy](#foundations:color)).
+1. Load the theme configuration, `src/styles/themes.dhall`. Check that
+   there is at least one theme, that no name appears twice, that every name
+   is lowercase letters, digits and hyphens, that every default palette is
+   one of the palettes, and that every font file exists. Write a font face
+   for each font file, before the token layer, and one rule per theme in the
+   token layer after the semantic tokens ([choosing a theme](#foundations:theme)),
+   and copy the font files to `dist/fonts`.
 1. Load the shared vocabulary, `src/components/vocabulary.dhall`: the
    variants, the states with their selectors and pointer flags, the `derived`
    templates, the interactive elements, the color properties, the component

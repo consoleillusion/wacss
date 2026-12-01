@@ -16,8 +16,10 @@ in  { title = "Card"
       , "border-radius"
       , "font-size"
       , "line-height"
+      , "box-shadow"
       ]
     , values.border-width = "var(--border-width-container)"
+    , values.box-shadow = "var(--box-shadow-container)"
     , structuralProperties.static =
       { display = "grid"
       , `grid-template-rows` = "3fr 4fr"

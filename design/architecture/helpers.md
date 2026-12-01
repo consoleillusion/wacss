@@ -13,7 +13,7 @@ colors selected text with `--selection` and `--selection-ink` (the pop,
 with near-black or near-white text), leaves a button that no component styles plain,
 makes media
 block-level and no wider than its container, lets form controls inherit
-the document font, and sets the root's font family and line height. The
+the document font, sets the root's font family and line height, and sets headings in the heading font, `--font-family-heading`, with the heading weight, line height and tracking, `--letter-spacing-heading`. The
 body's background, text, font size and line height are not set here: the
 body is the Page component, which makes its text from its background as
 every component does ([the color hierarchy](#foundations:color)). One rule, inside

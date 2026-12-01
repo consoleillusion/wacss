@@ -10,6 +10,8 @@ result.
 | File | Holds | Maintenance |
 | --- | --- | --- |
 | `src/styles/palettes.dhall` | The color configuration: the palettes, the decor colors and the intent colors | maintained |
+| `src/styles/themes.dhall` | The theme configuration: the themes, their default palettes, the levers they set and the fonts they bundle | maintained |
+| `src/fonts/<family>/` | The open-source fonts the packaged themes bundle, each with its license | maintained |
 | `src/styles/_palettes.scss` | The color configuration as Sass maps, for the primitives and the semantic tokens | generated |
 | `src/styles/primitives.scss` | L1 primitive tokens, including the hue of every palette and every intent color | maintained |
 | `src/styles/semantic.scss` | L2 semantic tokens and the palette and mode switching | maintained |
@@ -22,6 +24,7 @@ result.
 | `src/lib/generateTokens.ts` | The generator | maintained |
 | `scripts/generate-tokens.ts` | The build that runs it | maintained |
 | `dist/wacss.css` | The complete stylesheet | generated |
+| `dist/fonts/` | The bundled fonts, beside the stylesheet that points to them | generated |
 | `dist/tokens.css` | Every token on `:root` | generated |
 | `dist/tokens.json` | Every token with its references, the color configuration, the vocabulary, and each component's metadata | generated |
 

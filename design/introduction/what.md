@@ -88,6 +88,7 @@ and the vocabulary used throughout. **Architecture** specifies the
 machinery precisely enough to implement or extend it: the token
 hierarchy, how tokens and CSS are generated, the component schema, and
 how to customise the library. **Aesthetics** describes the default
-theme — its intent, the palettes, animation, and space, type and form —
+theme and the themes shipped beside it — its intent, the palettes, the
+themes, animation, and space, type and form —
 every part of which is a token value and can be changed.
 **Components** documents the API of each component.

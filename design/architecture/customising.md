@@ -83,6 +83,21 @@ add `--hover-outline`, for instance: hover and focus would cancel each
 other. Choose a property no simultaneous condition owns, and check that the
 components you want to affect declare it as themable.
 
+## Adding a theme
+<!--raw-typst <customising:theme> -->
+1. Add an entry to `src/styles/themes.dhall`: its name, its name in
+   Japanese, a description, its default palette, the levers it sets and
+   the fonts it bundles ([levers](#themes:levers)). A theme sets L1 and L2
+   tokens only, never a component token.
+1. Put each font file it bundles, a `woff2` under an open-source license,
+   in `src/fonts/<family>/` with its license, and list it in the theme's
+   `fonts` with its family, weight range and style.
+1. Run `bun run generate:tokens`, which writes the theme's rule and font
+   faces and copies its fonts to `dist/fonts`. The demo's theme selector
+   and the Themes chapter read the list, so the theme appears in each.
+
+The theme is then selected with `data-theme="<theme>"`.
+
 ## Adding a palette
 <!--raw-typst <customising:palette> -->
 1. Add an entry to `src/styles/palettes.dhall`: its name, its name in

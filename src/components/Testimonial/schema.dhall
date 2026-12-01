@@ -19,6 +19,7 @@ in  { title = "Testimonial"
       , "box-shadow"
       ]
     , values.border-width = "var(--border-width-container)"
+    , values.box-shadow = "var(--box-shadow-container)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

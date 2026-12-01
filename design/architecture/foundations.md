@@ -115,6 +115,25 @@ groups.
 `channel.scss` holds the L4 channel tokens; they are described in
 [channels](#channels).
 
+## Choosing a theme
+<!--raw-typst <foundations:theme> -->
+The theme is an attribute of the `html` element, beside the palette and
+mode:
+
+```html
+<html data-theme="hon" data-palette="aizome" data-mode="light">
+```
+
+The build writes one rule per theme in `themes.dhall`, on
+`:root:where([data-theme="<theme>"])`, in the tokens layer after the
+semantic tokens. The rule sets the prima to the theme's default palette,
+`--hue-accent: var(--hue-<palette>)`, and redeclares the levers the theme
+sets. `:where()` keeps the rule as specific as `:root`, so it outranks the
+default tokens only by coming after them, and a `data-palette` rule, which
+is more specific, still chooses the palette. With no `data-theme`, the
+default tokens are in effect: those of the default theme, in the first
+palette.
+
 ## Choosing a palette and a mode
 <!--raw-typst <foundations:switching> -->
 The palette and the mode are the two parts of a theme chosen by

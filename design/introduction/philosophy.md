@@ -68,9 +68,10 @@ made from its accent. A *mode*, light or dark, is how a palette is shown;
 every palette has both. A *layout* is how a page is structured, and is
 not part of the theme.
 
-The theme's tokens are redeclared on `:root`, and the palette and mode
-are chosen on the `html` element with `data-palette` and `data-mode`;
-none of them is set anywhere else. Every generated token resolves on the
+The theme, the palette and the mode are chosen on the `html` element with
+`data-theme`, `data-palette` and `data-mode`, and a theme's own tokens
+can also be redeclared on `:root`; none of them is set anywhere else. A
+theme brings a default palette, which `data-palette` overrides. Every generated token resolves on the
 root, so a change there reaches the whole page. A layout is the one
 exception: it is written into each page with layout helpers, so changing
 the theme, palette or mode never moves anything.

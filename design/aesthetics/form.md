@@ -18,9 +18,14 @@ Components measure space in `em` and pages in `rem`
 ## Type
 <!--raw-typst <form:type> -->
 Type sizes come from one base and a ratio of 1.2, a minor third, which
-separates headings from body text without shouting. Three weights come
+separates headings from body text without shouting. Headings are two steps
+above body text, and a page's one main heading, such as a Hero's, is set at
+the display size, two steps above a heading. Three weights come
 from one base and a step of 100: body, interface and heading. Body text
-is held to about 68 characters per line, with a line height of 1.5.
+is held to about 68 characters per line, with a line height of 1.5. The
+default theme sets text and headings in the system's own sans-serif font;
+other themes change the font, the ratio and the weights
+([themes](#themes)).
 
 Text is never set in block capitals: no label, heading, button, footer or
 table head is written or transformed into upper case, in components, in
@@ -35,8 +40,9 @@ section, a card, a media block or a testimonial is set apart by space and
 by a small change of tone, never by a line around it. Their border width is
 the L2 token `--border-width-container`, zero, so one redeclaration
 draws every one of them again. Primitives and controls, such as a button
-or a text input, keep the hairline border of `--border-width`. Nothing is
-told apart by shadow; a shadow appears as a ring around an interactive
+or a text input, keep the hairline border of `--border-width`. In the default theme nothing is
+told apart by shadow (a theme may raise cards and testimonials with
+`--box-shadow-container`); a shadow appears as a ring around an interactive
 control in reply to the pointer.
 
 ## Arrangement

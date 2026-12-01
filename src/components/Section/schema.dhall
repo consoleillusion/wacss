@@ -22,6 +22,9 @@ in  { title = "Section"
       ]
     , values.link-background-color = "transparent"
     , values.border-width = "var(--border-width-container)"
+    , values.heading-font-size = "var(--font-size-heading)"
+    , values.heading-font-weight = "var(--font-weight-heading)"
+    , values.heading-line-height = "var(--line-height-heading)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"

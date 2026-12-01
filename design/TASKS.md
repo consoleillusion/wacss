@@ -142,3 +142,7 @@
 - [ ] One shared child loader instead of a copy of `load` in each Astro component
 - [x] Blocks and composites are borderless by default, through the L2 token `--border-width-container`
 - [ ] `palettes.dhall`: optional `decor` and `intent` colors in a palette's entry, per mode, replacing the colors derived from its hue; written into its `data-palette` rule and checked by `palette-swatches` like any other color
+- [x] Themes: `themes.dhall` with a default palette, levers and bundled fonts per theme, chosen with `data-theme`; the default theme, Wa, uses system fonts, and Maru, Hon and Kaku bundle OFL fonts (Nunito, Fraunces, Source Serif 4, Space Grotesk)
+- [x] Theme levers: `--font-heading`, `--letter-spacing-heading`, `--box-shadow-container` and `--font-size-display`; Hero's title at the display size and Section's heading at the heading size
+- [x] The demo has a theme selector; choosing a theme resets the palette to the theme's own
+- [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
