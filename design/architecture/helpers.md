@@ -45,6 +45,7 @@ measured in `rem`.
 | `.box` | Padding on every side: the L2 `--padding` | `--box-padding` |
 | `.spread` | Two groups at either end of a row, wrapping when space runs out | `--spread-space` |
 | `.frame` | A cell that centres its content and clips what overflows | none |
+| `.switcher` | Children side by side in equal shares, all stacked at once when the container is narrower than the threshold, so none sits beside and some below | `--switcher-threshold`, `--switcher-space` |
 | `.center` | A centred column with a maximum width | `--center-measure`, `--center-gutter` |
 | `.grid` | Equal cells that fit as many per row as the space allows | `--grid-min` |
 

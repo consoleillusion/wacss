@@ -58,7 +58,7 @@ in  { title = "Section"
       //  { `as` =
                   P.choice [ "section", "div", "article" ] "section"
               //  { description = "The band's root element." }
-          , wash = P.described "A CSS image, such as a gradient, laid over the band's colour. Passed as data, not as a styling class."
+          , wash = P.described "A CSS image, such as a gradient, laid over the band's color. Passed as data, not as a styling class."
           , title = P.described "The band's heading."
           , text = P.described "A line beneath the heading."
           , actions =
@@ -72,7 +72,7 @@ in  { title = "Section"
               }
           }
     , details =
-      [ "The band spans the page; a center helper keeps its content to the reading measure. Its colour comes from the variant, while an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions and the secondary variant."
+      [ "The band spans the page; a center helper keeps its content to the reading measure. Its color comes from the variant, while an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions and the secondary variant."
       ]
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =

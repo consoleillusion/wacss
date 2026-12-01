@@ -1,0 +1,58 @@
+---
+// MediaBlock: structure only. Its figure, list and actions are other components, given as data
+// ({ component, data }) and loaded by title; the MediaBlock imports none of them.
+const modules = import.meta.glob<{ default: any }>(["../*/*.svelte", "../*/*.astro"], { eager: true });
+
+type Child = { component?: string; data?: Record<string, unknown> };
+
+const load = (child?: Child) => {
+  /** Purpose: the component a child names, or undefined. */
+  const name = child?.component;
+  if (typeof name !== "string" || !/^[A-Z][A-Za-z0-9]*$/.test(name)) return undefined;
+  return (modules[`../${name}/${name}.svelte`] ?? modules[`../${name}/${name}.astro`])?.default;
+};
+
+const {
+  figure,
+  placement = "top",
+  eyebrow,
+  title,
+  text,
+  list,
+  actions = [],
+  variant = "tertiary",
+  class: className = "",
+  ...rest
+} = Astro.props as Record<string, any>;
+
+const Figure = load(figure);
+const List = load(list);
+const beside = placement === "start" || placement === "end";
+const framed = figure?.component === "Icon";
+const classes = ["media-block", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
+---
+<div class={classes} {...rest}>
+  <div class={beside ? "switcher" : "stack"}>
+    {Figure && placement !== "end" && (
+      <div data-media-figure>{framed ? <div data-media-frame><Figure {...figure?.data ?? {}} /></div> : <Figure {...figure?.data ?? {}} />}</div>
+    )}
+    <div class="stack">
+      {eyebrow && <span data-media-eyebrow>{eyebrow}</span>}
+      {title && <h3>{title}</h3>}
+      {text && <p>{text}</p>}
+      {List && <List {...list?.data ?? {}} />}
+      <slot />
+      {actions.length > 0 && (
+        <div class="cluster">
+          {actions.map((action: Child) => {
+            const Action = load(action);
+            return Action && <Action {...action.data ?? {}} />;
+          })}
+        </div>
+      )}
+    </div>
+    {Figure && placement === "end" && (
+      <div data-media-figure>{framed ? <div data-media-frame><Figure {...figure?.data ?? {}} /></div> : <Figure {...figure?.data ?? {}} />}</div>
+    )}
+  </div>
+</div>

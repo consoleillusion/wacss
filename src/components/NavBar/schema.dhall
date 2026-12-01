@@ -42,7 +42,7 @@ in  { title = "NavBar"
           links={[{ href: "/component", label: "Component" }]}
           end={[{ component: "Select", data: { label: "Palette", options: ["kinari", "sakura"] } }]} />
         <NavBar current="/services"
-          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "MOBILE SPA" } }}
+          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "Mobile spa" } }}
           links={[{ href: "/services", label: "Services" }]}
           mobile={{ component: "MobileNav", data: { label: "Toggle menu", links: [{ href: "/services", label: "Services" }] } }} />''
       ]

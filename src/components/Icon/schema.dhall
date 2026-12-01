@@ -38,7 +38,7 @@ in  { title = "Icon"
     , details =
       [ "The paths are hand-authored constants in the component, so an Icon needs no assets and no network request. The symbols are outlines: their stroke is currentColor and their fill is none."
       ]
-    , related = [ "Feature", "CheckList", "Button" ]
+    , related = [ "MediaBlock", "CheckList", "Button" ]
     , usage =
       [ ''
         <Icon name="sparkles" />

@@ -69,6 +69,6 @@ in  { title = "Brand"
     , related = [ "NavBar", "Footer", "Link" ]
     , usage =
       [ ''
-        <Brand href="/" logo="/logo.svg" name="Soulful Beauty" subtitle="MOBILE SPA" />''
+        <Brand href="/" logo="/logo.svg" name="Soulful Beauty" subtitle="Mobile spa" />''
       ]
     }

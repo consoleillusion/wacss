@@ -93,6 +93,20 @@
     padding-inline: calc(var(--space-page) * var(--center-gutter, 6));
   }
 
+  // Children side by side in equal shares, all stacked at once when the container is narrower
+  // than the threshold; never some beside and some below.
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-page) * var(--switcher-space, 6));
+  }
+
+  .switcher > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--switcher-threshold, 40rem) - 100%) * 999);
+    min-inline-size: 0;
+  }
+
   // Auto-fitting grid of equal cells.
   .grid {
     display: grid;

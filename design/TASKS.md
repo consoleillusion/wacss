@@ -122,7 +122,21 @@
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
 - [ ] Contrast check in the build (currently checked by hand from design/palettes.json)
 - [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
-- [ ] Remaining layout helpers if needed (sidebar, switcher, cover, reel)
+- [ ] Remaining layout helpers if needed (sidebar, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
 - [ ] Form: fields for `object` and `array` properties (today they have none)
 - [ ] `load-object` and `dhall-wasm` are GitHub dependencies; pin them to commits or publish them
+
+## Marketing and small-business components
+
+- [x] MediaBlock: a figure (Image, Icon, Stat or map) with an eyebrow, heading, text, an optional list and actions; the figure placed on top, at the start or at the end. It replaces Feature.
+- [x] `.switcher` layout helper, which places a MediaBlock's figure beside its text
+- [ ] Section: an eyebrow, `items` (an array of children) and an `arrangement` (stack, grid, switcher or cluster), so every marketing band is described as data
+- [ ] One heading group (eyebrow, title, text) shared through `prelude.dhall` by Hero, Section and MediaBlock
+- [ ] PricingPlan: name, price, period, a CheckList of what is included, an action, and a highlighted option
+- [ ] ContactDetails: address, phone, email and opening hours
+- [ ] SocialLinks, Breadcrumbs, Video
+- [ ] An L2 display size for Hero's heading, a heading letter-spacing token and a display font token
+- [ ] A quieter band than the surface, so neighbouring Sections can alternate base and surface, and one shared band padding
+- [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
+- [ ] One shared child loader instead of a copy of `load` in each Astro component

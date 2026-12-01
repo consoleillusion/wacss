@@ -94,7 +94,7 @@ in  { title = "Footer"
     , usage =
       [ ''
         <Footer
-          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "MOBILE SPA" } }}
+          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "Mobile spa" } }}
           description="Beauty treatments in the comfort of your own space."
           columns={[{ heading: "Services", links: [{ href: "/services", label: "Massage" }] }]}
           copyright="© 2026 Soulful Beauty. All rights reserved." />''

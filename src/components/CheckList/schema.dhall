@@ -61,7 +61,7 @@ in  { title = "CheckList"
     , details =
       [ "The list is a native ul: the marks are not bullets but another component, an Icon by default, loaded by title. Each item is a flex row, so its tick stays beside the first line of a wrapped point."
       ]
-    , related = [ "Icon", "Feature", "Table" ]
+    , related = [ "Icon", "MediaBlock", "Table" ]
     , usage =
       [ ''
         <CheckList items={["Relieves muscle tension", "Improves blood circulation", "Promotes better sleep"]} />''

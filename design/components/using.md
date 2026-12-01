@@ -53,6 +53,29 @@ though it contains inputs. The demo's function chips filter by them.
 )
 -->
 
+## Marketing sections
+<!--raw-typst <using:marketing> -->
+wacss is meant to cover generic marketing and small-business websites with
+a few reusable components rather than one component per classic block. A
+page is made of blocks; a block holds composites given as data.
+
+- **Hero** is a block of its own: the opening of a page, with the page's
+  one `h1`, a display-sized heading and an optional background photograph.
+  It is not a Section.
+- **Section** is the block for every other band of a marketing page.
+  A features grid, a testimonials row, a pricing table, a stats band or a
+  call to action is a Section holding different composites.
+- **MediaBlock** is the composite for a figure with its explanation: a
+  service, a selling point, a step, a team member or an about-us passage.
+  It takes the place of a separate feature component: a feature is a
+  MediaBlock whose figure is an Icon, placed on top.
+
+Marketing components take their function from what they do, like every
+other component, and have no function or category of their own. A
+marketing component is a display unless it takes input or carries out an
+action: a MediaBlock, a Testimonial or a pricing plan displays, even when
+it holds a Button, and a newsletter signup is a Form, an action.
+
 ## Passing data
 <!--raw-typst <using:data> -->
 In an Astro page, import the component from its folder and pass its

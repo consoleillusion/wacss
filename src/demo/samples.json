@@ -55,7 +55,8 @@
       "Promotes better sleep"
     ]
   },
-  "Feature": {
+  "MediaBlock": {
+    "eyebrow": "Why us",
     "figure": {
       "component": "Icon",
       "data": {
@@ -127,7 +128,7 @@
       "data": {
         "href": "#",
         "name": "Soulful Beauty",
-        "subtitle": "MOBILE SPA"
+        "subtitle": "Mobile spa"
       }
     },
     "description": "Experience personalised beauty treatments in the comfort of your own space.",
@@ -487,7 +488,7 @@
       "component": "Brand",
       "data": {
         "name": "Soulful Beauty",
-        "subtitle": "MOBILE SPA"
+        "subtitle": "Mobile spa"
       }
     },
     "mobile": {
