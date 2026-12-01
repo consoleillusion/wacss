@@ -58,6 +58,7 @@ in  { themes =
               , { name = "--font-size-ratio", value = "1.25" }
               , { name = "--font-weight-step", value = "150" }
               , { name = "--box-shadow-container", value = "var(--shadow-overlay)" }
+              , { name = "--padding-card", value = "2rem" }
               , { name = "--duration-base", value = "300ms" }
               ]
             , fonts =

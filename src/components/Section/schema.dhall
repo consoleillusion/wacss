@@ -22,13 +22,15 @@ in  { title = "Section"
       ]
     , values.link-background-color = "transparent"
     , values.border-width = "var(--border-width-container)"
-    , values.heading-font-size = "var(--font-size-heading)"
+    , values.heading-font-size = "var(--font-size-title)"
     , values.heading-font-weight = "var(--font-weight-heading)"
     , values.heading-line-height = "var(--line-height-heading)"
     , values.max-inline-size = "var(--max-inline-size-band)"
     , values.padding-block = "var(--padding-band-block)"
     , values.padding-inline = "0"
     , values.gap = "var(--gap-intro)"
+    , values.description-color = "color-mix(in oklch, var(--section-color) var(--ink-soft), transparent)"
+    , values.description-font-size = "var(--font-size-lede)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -40,9 +42,9 @@ in  { title = "Section"
       { selector = "h2"
       , themeableProperties = [ "font-size", "font-weight", "line-height" ]
       }
-    , parts.text =
+    , parts.description =
       { selector = "p"
-      , themeableProperties = [ "font-size", "line-height" ]
+      , themeableProperties = [ "color", "font-size", "line-height" ]
       }
     , parts.link =
       { selector = "a:not([data-button-root])"

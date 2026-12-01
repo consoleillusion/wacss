@@ -30,10 +30,10 @@ const washStyle = wash ? `--section-wash: ${wash};` : "";
 const allStyles = [washStyle, style].filter(Boolean).join(" ") || undefined;
 ---
 <Tag class={classes} style={allStyles} {...rest}>
-  <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 6", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
+  <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 7", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
     {title && <h2>{title}</h2>}
     {text && <p>{text}</p>}
-    <slot />
+    {Astro.slots.has("default") && <div style="margin-block-start: var(--gap-band-items)"><slot /></div>}
     {actions.length > 0 && (
       <div class="cluster" style={centered ? "--cluster-justify: center" : undefined}>
         {actions.map((action: Child) => {

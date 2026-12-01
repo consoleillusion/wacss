@@ -70,22 +70,37 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --font-size-heading: calc(var(--font-size-base) * var(--font-size-ratio) * var(--font-size-ratio));
   // An introduction under a page's main heading: one step above body text.
   --font-size-lede: calc(var(--font-size-base) * var(--font-size-ratio));
-  // The size of a page's one main heading, such as a Hero's: three steps above a heading.
-  --font-size-display: calc(var(--font-size-heading) * var(--font-size-ratio) * var(--font-size-ratio) * var(--font-size-ratio));
+  // The heading of a page band, such as a Section's: two steps above a heading.
+  --font-size-title: calc(var(--font-size-heading) * var(--font-size-ratio) * var(--font-size-ratio));
+  // The size of a page's one main heading, such as a Hero's: five steps above a heading, held
+  // below a ceiling so a wide ratio does not overflow the page.
+  --font-size-display: min(
+    calc(var(--font-size-heading) * var(--font-size-ratio) * var(--font-size-ratio) * var(--font-size-ratio) * var(--font-size-ratio) * var(--font-size-ratio)),
+    calc(var(--font-size-base) * 5)
+  );
   --font-weight-body: var(--font-weight-base);
   --font-weight-ui: calc(var(--font-weight-base) + var(--font-weight-step));
   --font-weight-heading: calc(var(--font-weight-base) + var(--font-weight-step) * 2);
   --line-height-body: var(--line-height-base);
-  --line-height-heading: calc(var(--line-height-base) - var(--line-height-step) * 2);
+  --line-height-heading: calc(var(--line-height-base) - var(--line-height-step) * 3);
+  // A display heading sits on tight leading, so its lines read as one shape.
+  --line-height-display: calc(var(--line-height-base) - var(--line-height-step) * 5);
   --measure: var(--measure-base);
   // Page bands: they span the page, hold their content to --measure-band, and are separated by
   // generous space above and below. A band's inline padding centres its content on that measure.
   --measure-band: var(--measure-band-base);
   --max-inline-size-band: none;
-  --padding-band-block: calc(var(--space-page) * 24);
+  --padding-band-block: calc(var(--space-page) * 36);
   --padding-band-inline: max(calc(var(--space-page) * 6), calc((100% - var(--measure-band)) / 2));
   // The space between a heading, its introduction and what follows them.
-  --gap-intro: calc(var(--space-page) * 6);
+  --gap-intro: calc(var(--space-page) * 7);
+  // The space between a band's introduction and the items that follow it.
+  --gap-band-items: calc(var(--space-page) * 16);
+  // Supporting text is softer than headings: the share of the text color it keeps.
+  --ink-soft: 72%;
+  // A card's inner padding: none by default, so a flat card's text lines up with the band; a
+  // theme that raises cards gives them room.
+  --padding-card: 0rem;
   // An eyebrow: a short label above a heading, set as small text in the accent, never boxed.
   --font-size-eyebrow: var(--font-size-small);
   --font-weight-eyebrow: var(--font-weight-ui);
@@ -179,8 +194,8 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // Padding: --padding around a block of content (a card's body, an accordion's), and
   // --padding-block and --padding-inline inside a control, in ch so they follow its text.
   --padding: 2rem;
-  --padding-block: 1ch;
-  --padding-inline: 1.5ch;
+  --padding-block: 1.5ch;
+  --padding-inline: 2.75ch;
   --padding-block-end: calc(var(--space) * 4);
   --gap: calc(var(--space) * 2);
   --min-block-size: calc(var(--space) * 9);

@@ -22,7 +22,7 @@ separates headings from body text without shouting. Headings are two steps
 above body text, and a page's one main heading, such as a Hero's, is set at
 the display size, two steps above a heading. Three weights come
 from one base and a step of 100: body, interface and heading. Body text
-is held to about 68 characters per line, with a line height of 1.5. The
+is held to about 68 characters per line, with a line height of 1.65. The
 default theme sets text and headings in the system's own sans-serif font;
 other themes change the font, the ratio and the weights
 ([themes](#themes)).
@@ -59,8 +59,21 @@ A marketing page is a column of bands: a Hero, Sections and a Footer.
 Each band spans the page and holds its content to one width,
 `--measure-band`, so every band's content starts on the same left edge.
 Bands are separated by generous space above and below,
-`--padding-band-block`, not by lines or fills. Within a band, the space
-between a heading, its introduction and what follows them is `--gap-intro`.
+`--padding-band-block`, nine times the page's base space, not by lines or
+fills. Within a band, the space between a heading and its introduction is
+`--gap-intro`, and the space between the introduction and the items that
+follow it is `--gap-band-items`, wider still; items in a grid stand well
+apart.
+
+Headings step down clearly: a page's main heading at `--font-size-display`
+on tight leading, `--line-height-display`; a band's heading at
+`--font-size-title`; an item's at `--font-size-heading`. Supporting text,
+such as an introduction, an item's description or a quotation, is softer
+than its heading: it keeps `--ink-soft` of the text color. Body text is set
+on generous leading, a line height of 1.65. Controls have room around their
+label, so a button reads as a calm, deliberate target. A card is flat and
+unpadded unless a theme raises it, so its text lines up with the band's
+edge; `--padding-card` gives a raised card its room.
 
 Nothing that labels is drawn as a box. An eyebrow above a heading is small
 text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`. An

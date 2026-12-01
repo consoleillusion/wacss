@@ -23,14 +23,17 @@ in  { title = "MediaBlock"
       , eyebrow-color = "var(--color-accent)"
       , eyebrow-font-size = "var(--font-size-eyebrow)"
       , eyebrow-font-weight = "var(--font-weight-eyebrow)"
-      , heading-font-size = "var(--font-size-lede)"
+      , heading-font-size = "var(--font-size-heading)"
       , heading-font-weight = "var(--font-weight-heading)"
       , heading-line-height = "var(--line-height-heading)"
+      , description-color = "color-mix(in oklch, var(--media-block-color) var(--ink-soft), transparent)"
       }
     , values.border-width = "var(--border-width-container)"
     , values.padding = "0"
     , values.frame-background-color = "var(--color-wash)"
     , values.frame-border-width = "0"
+    , values.frame-padding-block = "0"
+    , values.frame-padding-inline = "0"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -74,7 +77,7 @@ in  { title = "MediaBlock"
       { selector = "h3"
       , themeableProperties = [ "color", "font-size", "font-weight", "line-height" ]
       }
-    , parts.text =
+    , parts.description =
       { selector = "p"
       , themeableProperties = [ "color", "font-size", "line-height" ]
       }

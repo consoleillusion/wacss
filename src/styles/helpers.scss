@@ -115,7 +115,7 @@
   // Auto-fitting grid of equal cells.
   .grid {
     display: grid;
-    gap: calc(var(--space-page) * 6);
+    gap: calc(var(--space-page) * var(--grid-space, 14));
     grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
   }
 
