@@ -157,3 +157,4 @@
 - [ ] Give every schema explicit `values` that reference them
 - [ ] Move the map colors and map primitives into Globe and StreetMap, the syntax colors into CodeBlock, the chart and LayerChart variables into the charts, and the intent tints into Notice
 - [ ] Decide whether L1 records each scale as a base and a step or as its steps (`--space-1` …)
+- [x] Large surfaces are never saturated: Hero, Section and Footer offer only the tertiary variant; a call to action is colored by its Button alone

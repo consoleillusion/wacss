@@ -6,7 +6,7 @@ in  { title = "Footer"
     , categories = [ "Navigation" ]
     , level = "block"
     , function = "action"
-    , variants = [ "tertiary", "secondary" ]
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color"

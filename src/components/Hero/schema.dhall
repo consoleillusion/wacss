@@ -6,7 +6,7 @@ in  { title = "Hero"
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"
-    , variants = [ "tertiary", "secondary" ]
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color"

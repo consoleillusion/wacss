@@ -6,7 +6,7 @@ in  { title = "Section"
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"
-    , variants = [ "tertiary", "secondary" ]
+    , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color"
@@ -76,12 +76,12 @@ in  { title = "Section"
               }
           }
     , details =
-      [ "The band spans the page; a center helper keeps its content to the reading measure. Its color comes from the variant, while an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions and the secondary variant."
+      [ "The band spans the page; a center helper keeps its content to the reading measure. It sits on the near-neutral surface, never on a saturated fill; an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions, centered, whose color comes only from its primary Button."
       ]
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =
       [ ''
-        <Section variant="secondary" centered title="Ready to Book Your Treatment?"
+        <Section centered title="Ready to Book Your Treatment?"
           text="Contact us today to schedule your personalised spa experience."
           actions={[{ component: "Button", data: { variant: "primary", label: "Book Now", href: "/contact" } }]} />''
       ]
