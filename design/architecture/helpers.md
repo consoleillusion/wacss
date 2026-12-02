@@ -50,6 +50,9 @@ measured in `rem`.
 | `.frame` | A cell that centres its content and clips what overflows | none |
 | `.switcher` | Children side by side in equal shares, all stacked at once when the container is narrower than the threshold, so none sits beside and some below | `--switcher-threshold`, `--switcher-space` |
 | `.center` | A centred column with a maximum width | `--center-measure`, `--center-gutter` |
-| `.grid` | Equal cells that fit as many per row as the space allows | `--grid-min` |
 
 Helper class names never coincide with a component or variant name.
+Equal cells that fit as many to a row as the space allows are not a
+helper but a block component, Grid, which lays out the components it is
+given as data; any element with the class `grid` is laid out as a Grid
+([Grid](#grid)).

@@ -1,0 +1,30 @@
+---
+// Prose: a heading, paragraphs and a line of links, arranged by the stack layout helper.
+import Link from "../Link/Link.astro";
+
+const {
+  heading,
+  level = "2",
+  paragraphs = [],
+  links = [],
+  linksLabel = "See also",
+  variant = "tertiary",
+  class: className = "",
+  ...rest
+} = Astro.props as Record<string, any>;
+
+const classes = ["prose", "stack", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
+const Heading = level === "1" ? "h1" : "h2";
+---
+<div class={classes} {...rest}>
+  {heading && <Heading>{heading}</Heading>}
+  {paragraphs.map((text: string) => <p>{text}</p>)}
+  {links.length > 0 && (
+    <p>
+      {linksLabel}{" "}
+      {links.map((link: { href: string; label: string }, i: number) => (
+        <>{i > 0 && (i === links.length - 1 ? " and " : ", ")}<Link href={link.href} label={link.label} /></>
+      ))}.
+    </p>
+  )}
+</div>

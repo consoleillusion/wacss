@@ -1,0 +1,80 @@
+---
+// Specimen: a state Select, then the component in each variant under a label. The instances are
+// drawn by the shared renderer, so a component that responds to input stays interactive.
+import Select from "../Select/Select.svelte";
+import Render from "../../lib/Render.astro";
+
+const {
+  component,
+  data = {},
+  variants = ["tertiary"],
+  states = ["static"],
+  channels = {},
+  selector = "",
+  children = [],
+  stateLabel = "State",
+  variant = "tertiary",
+  class: className = "",
+  ...rest
+} = Astro.props as Record<string, any>;
+
+const classes = ["specimen", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
+---
+<div class={classes} data-specimen={JSON.stringify({ channels, selector })} {...rest}>
+  <Select label={stateLabel} options={states} disabled={states.length < 2} data-specimen-state />
+  {variants.map((v: string) => (
+    <figure data-specimen-instance>
+      <figcaption>{v}</figcaption>
+      <Render items={[{ component, data: v === "tertiary" ? data : { ...data, variant: v }, children }]} />
+    </figure>
+  ))}
+</div>
+
+<script>
+  const ATTRIBUTES: Record<string, [string, string]> =
+    { disabled: ["aria-disabled", "true"], buffering: ["aria-busy", "true"], open: ["aria-expanded", "true"], current: ["aria-current", "page"] };
+  type Record_ = { properties: string[]; attributes: [string, string | null][] };
+  const applied = new WeakMap<HTMLElement, Record_>();
+
+  const clear = (el: HTMLElement) => {
+    /** Purpose: undo whatever a Specimen applied to an element. */
+    const was = applied.get(el);
+    if (!was) return;
+    for (const p of was.properties) el.style.removeProperty(p);
+    for (const [name, value] of was.attributes) value === null ? el.removeAttribute(name) : el.setAttribute(name, value);
+    applied.delete(el);
+  };
+
+  const apply = (box: HTMLElement, state: string) => {
+    /** Purpose: put every instance in a Specimen into one state. */
+    const { channels, selector } = JSON.parse(box.dataset.specimen!) as { channels: Record<string, string[]>; selector: string };
+    const targets = [...box.querySelectorAll<HTMLElement>("[data-specimen-instance]")].flatMap((figure) =>
+      selector ? [...figure.querySelectorAll<HTMLElement>(selector)] : []);
+    for (const el of targets) {
+      clear(el);
+      if (state === "static") continue;
+      const record: Record_ = { properties: [], attributes: [] };
+      const attribute = ATTRIBUTES[state];
+      if (attribute) {
+        record.attributes.push([attribute[0], el.getAttribute(attribute[0])]);
+        el.setAttribute(attribute[0], attribute[1]);
+      } else {
+        for (const property of channels[state] ?? []) {
+          el.style.setProperty(property, `var(--${state}-${property})`);
+          record.properties.push(property);
+        }
+      }
+      applied.set(el, record);
+    }
+  };
+
+  const bind = () => {
+    /** Purpose: connect each Specimen's Select to its instances. */
+    for (const box of document.querySelectorAll<HTMLElement>("[data-specimen]")) {
+      const select = box.querySelector<HTMLSelectElement>("[data-specimen-state]");
+      if (select) select.onchange = () => apply(box, select.value);
+    }
+  };
+  document.addEventListener("astro:page-load", bind);
+  if (document.readyState !== "loading") bind(); else document.addEventListener("DOMContentLoaded", bind);
+</script>

@@ -10,7 +10,7 @@
 @property --center-measure { syntax: "*"; inherits: false; }
 @property --center-gutter { syntax: "*"; inherits: false; }
 @property --switcher-space { syntax: "*"; inherits: false; }
-@property --grid-space { syntax: "*"; inherits: false; }
+// The Grid component's narrowest cell, set on its root, is registered the same way.
 @property --grid-min { syntax: "*"; inherits: false; }
 
 // Helpers. Hand-authored. Not components: a minimal reset and layout primitives.
@@ -125,13 +125,6 @@
     flex-grow: 1;
     flex-basis: calc((var(--switcher-threshold, 40rem) - 100%) * 999);
     min-inline-size: 0;
-  }
-
-  // Auto-fitting grid of equal cells.
-  .grid {
-    display: grid;
-    gap: calc(var(--space-page) * var(--grid-space, 14));
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
   }
 
   // Show a group only on one side of the narrow-screen breakpoint.

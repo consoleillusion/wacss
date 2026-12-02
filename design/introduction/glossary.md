@@ -26,7 +26,7 @@ group as a whole.
   ("Palette", "Intent", "Positive", [Success or confirmation: a right answer, a saved change.]),
   ("Palette", "Intent", "Warning", [Caution: a risk that can still be reversed.]),
   ("Layout", "", "Layout", [The way a page is structured: where its components sit and how they reflow. A layout is built from layout helpers in the page's markup, never from component styles or tokens, and is not part of a theme (#link(<form:arrangement>)[arrangement]).]),
-  ("Layout", "", "Layout helper", [One class in `helpers.scss`, such as `.stack` or `.grid`, that sets only layout properties (#link(<helpers:layout>)[layout helpers]).]),
+  ("Layout", "", "Layout helper", [One class in `helpers.scss`, such as `.stack` or `.cluster`, that sets only layout properties (#link(<helpers:layout>)[layout helpers]).]),
   ("Token", "", "Design token", [A CSS custom property of wacss, at one of the four levels. In this book, "token" alone always means a design token.]),
   ("Token", "", [_AI token_], [A unit of text read or written by a language model; the measure of an AI agent's cost. Unrelated to design tokens.]),
   ("Token", "Level", "Primitive token (L1)", [A quantized value: a literal on one of a few scales — space, type, radius, border, depth, motion or hue. It belongs to no component. Hues come from the color configuration; the rest are hand-written.]),

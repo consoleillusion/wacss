@@ -1,0 +1,50 @@
+---
+// Render: draws components given as data. Each item is { component, data, children }: the
+// component is found by its title, given the data, and given its children, rendered the same
+// way, in its default slot. A component that responds to input in the browser is hydrated;
+// Astro can hydrate only a component it imports by name, so those are imported here.
+import Accordion from "../components/Accordion/Accordion.svelte";
+import BarChart from "../components/BarChart/BarChart.svelte";
+import Chip from "../components/Chip/Chip.svelte";
+import Globe from "../components/Globe/Globe.svelte";
+import LineChart from "../components/LineChart/LineChart.svelte";
+import MobileNav from "../components/MobileNav/MobileNav.svelte";
+import ModeToggle from "../components/ModeToggle/ModeToggle.svelte";
+import PieChart from "../components/PieChart/PieChart.svelte";
+import SegmentedControl from "../components/SegmentedControl/SegmentedControl.svelte";
+import Slider from "../components/Slider/Slider.svelte";
+import SortableList from "../components/SortableList/SortableList.svelte";
+import StreetMap from "../components/StreetMap/StreetMap.svelte";
+import TokenGraph from "../components/TokenGraph/TokenGraph.svelte";
+import Toolbar from "../components/Toolbar/Toolbar.svelte";
+
+export type Item = { component: string; data?: Record<string, unknown>; children?: Item[] };
+
+const modules = import.meta.glob<{ default: any }>(["../components/*/*.svelte", "../components/*/*.astro"], { eager: true });
+const { items = [] } = Astro.props as { items?: Item[] };
+
+const find = (title: string) => {
+  /** Purpose: the component a title names, or undefined. */
+  if (!/^[A-Z][A-Za-z0-9]*$/.test(title)) return undefined;
+  return (modules[`../components/${title}/${title}.svelte`] ?? modules[`../components/${title}/${title}.astro`])?.default;
+};
+---
+{items.map(({ component: title, data = {}, children = [] }) => {
+  const Component = find(title);
+  const Inner = Astro.self;
+  return title === "Accordion" ? <Accordion client:load {...data} />
+    : title === "BarChart" ? <BarChart client:load {...data} />
+    : title === "Chip" ? <Chip client:load {...data} />
+    : title === "Globe" ? <Globe client:load {...data} />
+    : title === "LineChart" ? <LineChart client:load {...data} />
+    : title === "MobileNav" ? <MobileNav client:load {...data} />
+    : title === "ModeToggle" ? <ModeToggle client:load {...data} />
+    : title === "PieChart" ? <PieChart client:load {...data} />
+    : title === "SegmentedControl" ? <SegmentedControl client:load {...data} />
+    : title === "Slider" ? <Slider client:load {...data} />
+    : title === "SortableList" ? <SortableList client:load {...data} />
+    : title === "StreetMap" ? <StreetMap client:load {...data} />
+    : title === "TokenGraph" ? <TokenGraph client:only="svelte" {...data} />
+    : title === "Toolbar" ? <Toolbar client:load {...data}><Inner items={children} /></Toolbar>
+    : Component && (children.length ? <Component {...data}><Inner items={children} /></Component> : <Component {...data} />);
+})}

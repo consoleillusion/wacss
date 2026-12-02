@@ -1,0 +1,68 @@
+---
+// ThemeSwitcher: a theme Select, a palette Select and a ModeToggle. Every choice is set on the
+// html element and remembered; the inline script restores them before the page is drawn.
+import Select from "../Select/Select.svelte";
+import ModeToggle from "../ModeToggle/ModeToggle.svelte";
+
+const {
+  themes = [],
+  palettes = [],
+  themeLabel = "Theme",
+  paletteLabel = "Palette",
+  variant = "tertiary",
+  class: className = "",
+  ...rest
+} = Astro.props as Record<string, any>;
+
+const names = themes.map((t: { name: string }) => t.name);
+const themePalettes = Object.fromEntries(themes.map((t: { name: string; palette: string }) => [t.name, t.palette]));
+const classes = ["theme-switcher", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
+---
+<script is:inline define:vars={{ names, palettes }}>
+  try {
+    const root = document.documentElement;
+    const mode = localStorage.getItem("wacss:mode"), theme = localStorage.getItem("wacss:theme");
+    const palette = localStorage.getItem("wacss:palette");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+    if (theme && names.includes(theme)) root.dataset.theme = theme;
+    if (palette && palettes.includes(palette)) root.dataset.palette = palette;
+  } catch {}
+</script>
+<div class={classes} data-theme-switcher={JSON.stringify(themePalettes)} {...rest}>
+  <Select label={themeLabel} options={names} data-theme-switcher-theme />
+  <Select label={paletteLabel} options={palettes} data-theme-switcher-palette />
+  <ModeToggle client:load />
+</div>
+
+<script>
+  const bind = () => {
+    /** Purpose: connect every ThemeSwitcher on the page to the html element and to storage. */
+    const root = document.documentElement;
+    const remember = (key: string, value: string | null) => {
+      /** Purpose: store a choice, or forget it, where the browser allows storage. */
+      try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {}
+    };
+    for (const box of document.querySelectorAll<HTMLElement>("[data-theme-switcher]")) {
+      const themePalettes: Record<string, string> = JSON.parse(box.dataset.themeSwitcher!);
+      const theme = box.querySelector<HTMLSelectElement>("[data-theme-switcher-theme]")!;
+      const palette = box.querySelector<HTMLSelectElement>("[data-theme-switcher-palette]")!;
+      theme.value = root.dataset.theme ?? theme.options[0]!.value;
+      palette.value = root.dataset.palette ?? themePalettes[theme.value] ?? palette.options[0]!.value;
+      theme.onchange = () => {
+        // A new theme brings its own palette, so a palette chosen before is dropped.
+        root.dataset.theme = theme.value;
+        delete root.dataset.palette;
+        remember("wacss:theme", theme.value);
+        remember("wacss:palette", null);
+        palette.value = themePalettes[theme.value] ?? palette.options[0]!.value;
+      };
+      palette.onchange = () => {
+        root.dataset.palette = palette.value;
+        remember("wacss:palette", palette.value);
+      };
+    }
+  };
+  // With Astro's ClientRouter the body is replaced on navigation, so the controls are bound again.
+  document.addEventListener("astro:page-load", bind);
+  if (document.readyState !== "loading") bind(); else document.addEventListener("DOMContentLoaded", bind);
+</script>
