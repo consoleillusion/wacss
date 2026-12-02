@@ -60,9 +60,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --space-page: calc((var(--space-base) + var(--space-step)) * 1rem);
 
   // Type.
-  --font-family: var(--font-sans);
-  --font-family-code: var(--font-mono);
-  --font-family-heading: var(--font-heading);
+  --font-family-body: var(--font-family-sans);
+  --font-family-heading: var(--font-family-serif);
+  --font-family-code: var(--font-family-mono);
   // The tracking of headings: none by default; a theme may tighten large type.
   --letter-spacing-heading: 0;
   --font-size-body: var(--font-size-base);

@@ -53,8 +53,8 @@ in  { themes =
                 "Round: soft corners, generous spacing and cards raised by a gentle shadow, set in Nunito. Friendly and approachable, for salons, cafés and services for families."
             , palette = "sakura"
             , tokens =
-              [ { name = "--font-sans", value = "\"Nunito\", system-ui, sans-serif" }
-              , { name = "--font-heading", value = "\"Nunito\", system-ui, sans-serif" }
+              [ { name = "--font-family-body", value = "\"Nunito\", system-ui, sans-serif" }
+              , { name = "--font-family-heading", value = "\"Nunito\", system-ui, sans-serif" }
               , { name = "--border-radius-step", value = "0.25" }
               , { name = "--space-step", value = "0.3" }
               , { name = "--font-size-ratio", value = "1.25" }
@@ -73,8 +73,8 @@ in  { themes =
                 "Book: an editorial theme. Fraunces headings over Source Serif 4 text, a wide type scale with tightened headings, and square corners. Considered and literary, for studios, practices and anyone who writes."
             , palette = "aizome"
             , tokens =
-              [ { name = "--font-sans", value = "\"Source Serif 4\", Georgia, serif" }
-              , { name = "--font-heading", value = "\"Fraunces\", Georgia, serif" }
+              [ { name = "--font-family-body", value = "\"Source Serif 4\", Georgia, serif" }
+              , { name = "--font-family-heading", value = "\"Fraunces\", Georgia, serif" }
               , { name = "--font-size-ratio", value = "1.333" }
               , { name = "--font-weight-step", value = "50" }
               , { name = "--letter-spacing-heading", value = "-0.015em" }
@@ -92,8 +92,8 @@ in  { themes =
                 "Corner: a bold theme. Space Grotesk in heavy weights, two-pixel borders on controls, tight headings and quick motion. Confident and graphic, for trades, gyms and studios that want to stand out."
             , palette = "matcha"
             , tokens =
-              [ { name = "--font-sans", value = "\"Space Grotesk\", system-ui, sans-serif" }
-              , { name = "--font-heading", value = "\"Space Grotesk\", system-ui, sans-serif" }
+              [ { name = "--font-family-body", value = "\"Space Grotesk\", system-ui, sans-serif" }
+              , { name = "--font-family-heading", value = "\"Space Grotesk\", system-ui, sans-serif" }
               , { name = "--border-width-base", value = "2px" }
               , { name = "--font-size-ratio", value = "1.25" }
               , { name = "--font-weight-step", value = "150" }
@@ -107,8 +107,8 @@ in  { themes =
           ]
         : List Theme
     , levers =
-          [ { name = "--font-sans", changes = "The font of text and controls." }
-          , { name = "--font-heading", changes = "The font of headings." }
+          [ { name = "--font-family-body", changes = "The font of text and controls." }
+          , { name = "--font-family-heading", changes = "The font of headings." }
           , { name = "--font-size-ratio", changes = "How much larger each step of the type scale is: the distance between body, heading and display sizes." }
           , { name = "--font-weight-step", changes = "How much heavier interface text and headings are than body text." }
           , { name = "--letter-spacing-heading", changes = "The tracking of headings; negative tightens large type." }

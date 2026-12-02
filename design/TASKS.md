@@ -162,3 +162,4 @@
 - [x] Dark base and surface at chroma 0.0012 and 0.0015, so dark backgrounds read as neutral grey in every palette
 - [x] Spacious defaults: band spacing `--padding-band-block` at 9rem, `--gap-band-items` before a band's items, a wider grid gap, roomier control padding, body leading 1.65; a clear heading scale (`--font-size-display` with `--line-height-display`, `--font-size-title`, `--font-size-heading`); supporting text at `--ink-soft`; containers flat and unpadded unless a theme sets the L1 `--container-inset`
 - [x] A theme sets only levers that apply across the library; no lever is named for or used by one component
+- [x] Font primitives: the systemfontstack.com stacks as `--font-family-serif`, `--font-family-sans` and `--font-family-mono`; semantic `--font-family-body` (sans), `--font-family-heading` (serif) and `--font-family-code` (mono)

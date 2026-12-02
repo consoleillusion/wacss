@@ -23,7 +23,10 @@ above body text, and a page's one main heading, such as a Hero's, is set at
 the display size, two steps above a heading. Three weights come
 from one base and a step of 100: body, interface and heading. Body text
 is held to about 68 characters per line, with a line height of 1.65. The
-default theme sets text and headings in the system's own sans-serif font;
+fonts are L1 primitives, the system font stacks `--font-family-sans`,
+`--font-family-serif` and `--font-family-mono`; the semantic tokens choose
+among them, `--font-family-body` for text and `--font-family-heading` for
+headings, by default the sans and the serif stack;
 other themes change the font, the ratio and the weights
 ([themes](#themes)).
 

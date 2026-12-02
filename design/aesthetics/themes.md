@@ -31,8 +31,10 @@ shown in any palette, and in either mode.
 ## The default theme
 <!--raw-typst <themes:default> -->
 The first theme, Wa, is the default and sets no token: its values are the
-primitive and semantic tokens themselves. It uses the system's own fonts,
-`system-ui` and `ui-monospace`, so a page in the default theme looks native
+primitive and semantic tokens themselves. It uses the system font stacks
+from systemfontstack.com, the L1 primitives `--font-family-sans`,
+`--font-family-serif` and `--font-family-mono`, so a page in the default
+theme looks native
 on every device and loads no font.
 
 ## Packaged themes

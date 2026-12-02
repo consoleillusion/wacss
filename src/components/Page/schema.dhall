@@ -12,6 +12,7 @@ in  { title = "Page"
     , themeableProperties =
       [ "background-color", "color", "font-family", "font-size", "line-height" ]
     , values.background-color = "var(--webpage-background)"
+    , values.font-family = "var(--font-family-body)"
     , structuralProperties.static.min-block-size = "100vh"
     , arguments = P.commonAttributes
     , details =

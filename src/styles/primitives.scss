@@ -28,11 +28,10 @@
   // by default, so a flat container's text lines up with the band; a theme that raises
   // containers gives them room.
   --container-inset: 0;
-  // The system's own fonts: the default theme, wa, loads none. Other themes in themes.dhall
-  // replace these with fonts they bundle.
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  // The system font stacks from systemfontstack.com: the default theme, wa, loads no font.
+  --font-family-serif: Iowan Old Style, Apple Garamond, Baskerville, Times New Roman, Droid Serif, Times, Source Serif Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
+  --font-family-sans: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, Adwaita Sans, Cantarell, Ubuntu, roboto, noto, helvetica, arial, sans-serif;
+  --font-family-mono: Menlo, Consolas, Monaco, Adwaita Mono, Liberation Mono, Lucida Console, monospace;
 
   // A map's colors when it comes alive: a teal sea and a yellow-green land.
   --map-sea: oklch(0.6 0.1 215);
