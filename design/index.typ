@@ -294,45 +294,64 @@
 
 // Contents entries link to an explicit page position rather than a named
 // destination, so every PDF viewer follows them.
-#let target(it) = {
-  let loc = it.element.location()
+#let target(h) = {
+  let loc = h.location()
   (page: loc.page(), x: 0pt, y: loc.position().y)
 }
 
-#show outline.entry.where(level: 1): it => {
-  v(5mm, weak: true)
-  block(below: 2.5mm, link(
-    target(it),
-    grid(
+// The contents list parts and chapters, each chapter with its sections run on
+// beneath it as one muted line, so the whole book fits on few pages and reads
+// at a glance. A part's heading stays on the page of its first chapter, and a
+// chapter never splits from its sections.
+#let contents = context {
+  let parts = ()
+  for entry in query(heading.where(outlined: true)).filter(e => e.level <= 3) {
+    if entry.level == 1 {
+      parts.push((heading: entry, chapters: ()))
+    } else if entry.level == 2 and parts.len() > 0 {
+      parts.at(-1).chapters.push((heading: entry, sections: ()))
+    } else if entry.level == 3 and parts.len() > 0 and parts.at(-1).chapters.len() > 0 {
+      parts.at(-1).chapters.at(-1).sections.push(entry)
+    }
+  }
+  let page-of(e) = counter(page).at(e.location()).first()
+  for part in parts {
+    let ph = part.heading
+    block(sticky: true, above: 10mm, below: 4.5mm, link(target(ph), grid(
       columns: (12mm, 1fr, auto),
-      label-text(it.prefix(), size: 6.8pt, fill: c.faint),
-      text(font: serif, size: 11.5pt, it.element.body),
-      text(size: 8pt, fill: c.faint, it.page()),
-    ),
-  ))
+      align: (left + bottom, left + bottom, right + bottom),
+      label-text(numbering("I", ..counter(heading).at(ph.location())), size: 7pt, fill: c.accent),
+      text(font: serif, size: 14pt, fill: c.ink, ph.body),
+      text(size: 8pt, fill: c.faint, str(page-of(ph))),
+    )))
+    for chapter in part.chapters {
+      let ch = chapter.heading
+      block(breakable: false, above: 0pt, below: 5mm, inset: (left: 12mm), {
+        link(target(ch), grid(
+          columns: (1fr, auto),
+          column-gutter: 4mm,
+          text(size: 9.6pt, fill: c.ink, ch.body),
+          text(size: 8pt, fill: c.faint, str(page-of(ch))),
+        ))
+        if chapter.sections.len() > 0 {
+          block(above: 1.6mm, below: 0pt, width: 88%, par(leading: 0.55em, justify: false, text(
+            size: 7.6pt,
+            fill: c.muted,
+            chapter.sections.map(s => link(target(s), s.body)).join(text(fill: c.faint)[#h(0.45em)·#h(0.45em)]),
+          )))
+        }
+      })
+    }
+  }
 }
 
-#show outline.entry.where(level: 2): it => block(
-  below: 0pt,
-  stroke: (bottom: 0.6pt + c.accent.transparentize(65%)),
-  inset: (y: 3.9pt),
-  link(
-    target(it),
-    grid(
-      columns: (1fr, auto),
-      text(size: 8.4pt, it.element.body),
-      text(size: 8pt, fill: c.faint, it.page()),
-    ),
-  ),
-)
-
 #page[
-  #block(below: 8mm, width: 100%)[
+  #block(below: 6mm, width: 100%)[
     #text(font: serif, size: 23pt)[Contents]
     #v(4.5mm, weak: true)
     #line(length: 100%, stroke: 0.6pt + c.rule)
   ]
-  #outline(title: none, depth: 3, indent: 0pt)
+  #contents
 ]
 
 // ---------------------------------------------------------------------------
