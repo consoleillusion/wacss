@@ -10,6 +10,7 @@ in  { title = "BarChart"
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
     , values.background-color = "transparent"
+    , values.font-size = "var(--font-size-body)"
     , structuralProperties.static = P.chartStructure
     , arguments =
           P.commonAttributes
@@ -25,7 +26,7 @@ in  { title = "BarChart"
     , required = [ "data" ]
     , details =
       [ "BarChart is written in Svelte and drawn by LayerChart, a Svelte charting library, as SVG. It fills the width it is given at a ratio of 16 to 9, with axes, a grid, and a legend when there is more than one series, and shows each value under the pointer in a tooltip."
-      , "Its colors are the palette's: each series takes --chart-1, --chart-2 and so on, the accent first and then the palette's informational, positive, warning, danger and pop colors, round again after six. Its text and rules take the page's text and hairline, through the variables LayerChart reads (--color-primary, --color-surface-content and the --color-surface tokens), which L2 sets from the palette."
+      , "Its colors are the palette's: each series takes --chart-1, --chart-2 and so on, the accent first, then the informational, positive, warning and danger colors, and the pop last, since it shares the accent's hue; round again after six. Its text and rules take the page's text and hairline, through the variables LayerChart reads (--color-primary, --color-surface-content and the --color-surface tokens), which the chart's own rule sets on its root from the palette."
       , "It is drawn on the server, so it is seen before any JavaScript runs; JavaScript sizes it to its frame and adds the tooltip, so hydrate it with client:load."
       ]
     , usage = [ "<BarChart client:load data={sales} x=\"quarter\" y={[\"north\", \"south\"]} />" ]

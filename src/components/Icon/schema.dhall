@@ -15,6 +15,9 @@ in  { title = "Icon"
       , "opacity"
       ]
     , values.background-color = "transparent"
+    , values.font-size = "var(--font-size-body)"
+    , values.line-height = "var(--line-height-body)"
+    , values.opacity = "var(--opacity-rest)"
     , structuralProperties.static =
       { display = "inline-block"
       , `inline-size` = "1em"

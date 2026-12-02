@@ -20,6 +20,9 @@ in  { title = "Card"
       ]
     , values.border-width = "var(--border-width-container)"
     , values.box-shadow = "var(--box-shadow-container)"
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.font-size = "var(--font-size-body)"
+    , values.line-height = "var(--line-height-body)"
     , structuralProperties.static =
       { display = "grid"
       , `grid-template-rows` = "3fr 4fr"

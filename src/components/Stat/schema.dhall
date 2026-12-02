@@ -9,6 +9,7 @@ in  { title = "Stat"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap", "font-size" ]
+    , values.font-size = "var(--font-size-body)"
     , structuralProperties.static = { display = "grid", `justify-items` = "start" }
     , parts.value =
       { selector = "data"

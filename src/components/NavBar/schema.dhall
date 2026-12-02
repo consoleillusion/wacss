@@ -11,6 +11,7 @@ in  { title = "NavBar"
     , themeableProperties =
       [ "background-color", "color", "border-color", "border-block-end-width", "padding-block" ]
     , values.border-block-end-width = "var(--border-width-container)"
+    , values.padding-block = "var(--padding-control-block)"
     , structuralProperties.static =
       { display = "block", `border-block-end-style` = "solid" }
     , parts.link =

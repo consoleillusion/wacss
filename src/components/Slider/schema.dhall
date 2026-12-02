@@ -11,6 +11,10 @@ in  { title = "Slider"
     , themeableProperties =
       [ "background-color", "border-color", "border-width", "border-radius", "block-size", "opacity" ]
     , values = { block-size = "calc(var(--space) * 2)", border-radius = "calc(var(--space) * 2)" }
+    , values.border-width = "var(--border-width-hairline)"
+    , values.opacity = "var(--opacity-rest)"
+    , values.thumb-border-width = "var(--border-width-hairline)"
+    , values.thumb-outline = "var(--outline-rest)"
     , structuralProperties =
       { static =
         { position = "relative"

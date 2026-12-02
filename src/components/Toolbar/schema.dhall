@@ -10,7 +10,7 @@ in  { title = "Toolbar"
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
     , values.background-color = "transparent"
-    , values.gap = "var(--gap)"
+    , values.gap = "var(--gap-content)"
     , structuralProperties.static =
       { display = "flex", `flex-wrap` = "wrap", `align-items` = "center" }
     , arguments =

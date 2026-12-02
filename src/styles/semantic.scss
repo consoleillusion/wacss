@@ -10,12 +10,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   @each $name in $mode-colors {
     --color-#{$name}: var(--color-#{$name}-#{$mode});
   }
-  --atmosphere-size: var(--atmosphere-size-#{$mode});
-  --map-sea-lightness: var(--map-sea-lightness-#{$mode});
-  --map-land-lightness: var(--map-land-lightness-#{$mode});
 }
 
-// L2 — Semantic. Hand-authored meanings and property defaults.
+// L2 — Semantic. Hand-authored defaults that components can reference, each named for its use.
 // May reference L1 and L2. Consumers restyle here.
 :root {
   color-scheme: dark;
@@ -121,107 +118,48 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --easing: var(--ease-out);
   --easing-ambient: var(--ease-in-out);
 
-  // A map. At rest, its sea lies on the scale from the base to the surface, and its land is a
-  // blue-grey. Under the pointer both take the palette's own tone, halfway from its accent to its
-  // pop, mixed with blue for the sea and with green for the land. The map role gives these to a
-  // component's color (the sea) and fill (the land).
-  --map-tone: color-mix(in oklch, var(--color-accent), var(--color-pop));
-  --color-sea: color-mix(in oklab, var(--color-surface) 50%, var(--color-base));
-  --color-land: color-mix(in oklab, var(--color-informational) 32%, var(--color-surface));
-  // Their lightness is fixed, so the globe is neither dark in light mode nor glaring in dark.
-  --color-sea-hover: oklch(from color-mix(in oklch, var(--map-tone) var(--map-tone-share), var(--map-sea)) var(--map-sea-lightness) var(--map-sea-chroma) h);
-  --color-land-hover: oklch(from color-mix(in oklch, var(--map-tone) var(--map-tone-share), var(--map-land)) var(--map-land-lightness) var(--map-land-chroma) h);
-  // A globe's atmosphere: a soft glow in the hue of its lit sea around it while it is alive.
-  --atmosphere: oklch(from var(--color-sea-hover) var(--atmosphere-lightness) var(--atmosphere-chroma) h);
-  // Syntax highlighting (CodeBlock): Shiki's css-variables theme colors each token with one of
-  // these. Text is never set here: it is the text of the component they are in, currentColor,
-  // and the palette's colors mixed into it.
-  --syntax-foreground: currentColor;
-  --syntax-background: transparent;
-  --syntax-token-keyword: var(--color-accent);
-  --syntax-token-string: color-mix(in oklab, var(--color-positive) 45%, currentColor);
-  --syntax-token-string-expression: color-mix(in oklab, var(--color-positive) 45%, currentColor);
-  --syntax-token-constant: color-mix(in oklab, var(--color-informational) 45%, currentColor);
-  --syntax-token-function: color-mix(in oklab, var(--color-warning) 45%, currentColor);
-  --syntax-token-parameter: currentColor;
-  --syntax-token-punctuation: color-mix(in oklch, currentColor 68%, transparent);
-  --syntax-token-comment: color-mix(in oklch, currentColor 68%, transparent);
-  --syntax-token-link: var(--color-accent);
-  --syntax-token-inserted: color-mix(in oklab, var(--color-positive) 45%, currentColor);
-  --syntax-token-deleted: color-mix(in oklab, var(--color-danger) 45%, currentColor);
-  --syntax-token-changed: color-mix(in oklab, var(--color-warning) 45%, currentColor);
-  // Charts (LineChart, BarChart, PieChart): the color of each series, in order. The first two
-  // are the palette's own, its accent and its pop; the rest are the intent colors, so
-  // neighbouring series stay distinct.
-  --chart-1: var(--color-accent);
-  --chart-2: var(--color-pop);
-  --chart-3: var(--color-informational);
-  --chart-4: var(--color-positive);
-  --chart-5: var(--color-warning);
-  --chart-6: var(--color-danger);
-  // LayerChart, which draws the charts, reads its colors from these variables: its default
-  // mark, its text (the chart's own, currentColor), the surfaces of its tooltips and plot, and
-  // its rules, the text faded.
-  --color-primary: var(--chart-1);
-  --color-surface-content: currentColor;
-  --color-surface-100: var(--color-surface);
-  --color-surface-200: var(--color-base);
-  --color-surface-300: color-mix(in oklch, currentColor 20%, transparent);
-  // Intent tints: each intent color washed into the base, a quiet background for a notice.
-  --tint: calc(var(--tint-base) + var(--tint-step));
-  @each $name, $hue in $intent-hues {
-    --color-#{$name}-tint: color-mix(in oklab, var(--color-#{$name}) var(--tint), var(--color-base));
-  }
 
-  // Property defaults, for properties that are not colors.
-  --text-decoration-thickness: max(1px, 0.06em);
-  --background-color: transparent;
-  --accent-color: var(--color-accent);
-  --fill: currentColor;
-  --rotate: none;
-  --outline: var(--outline-width) solid transparent;
-  --max-inline-size: var(--measure);
-  --border-width: var(--border-width-base);
-  --border-block-end-width: var(--border-width);
+  // Defaults by use, which component defaults reference. Each is named for what it is for,
+  // never for a CSS property; a keyword such as none, transparent or currentColor is written in
+  // the component's own value.
+  // The underline of a link.
+  --underline-thickness: max(1px, 0.06em);
+  // The hairline border of a control or a primitive.
+  --border-width-hairline: var(--border-width-base);
   // The border of a block or a composite: none by default, so sections and the items in them
-  // are told apart by space and tone. Primitives and controls keep --border-width.
+  // are told apart by space and tone. Primitives and controls keep --border-width-hairline.
   --border-width-container: 0;
-  --border-radius: calc((var(--border-radius-base) + var(--border-radius-step) * 2) * 1em);
-  --outline-color: transparent;
-  --outline-width: calc(var(--border-width-base) * 2);
-  --outline-offset: calc(var(--border-width-base) * 2);
-  // Padding: --padding around a block of content (a card's body, an accordion's), and
-  // --padding-block and --padding-inline inside a control, in ch so they follow its text.
-  --padding: 2rem;
-  --padding-block: 1.5ch;
-  --padding-inline: 2.75ch;
-  --padding-block-end: calc(var(--space) * 4);
-  --gap: calc(var(--space) * 2);
-  --min-block-size: calc(var(--space) * 9);
-  --aspect-ratio: 3 / 4;
-  --object-fit: cover;
-  --font-size: var(--font-size-body);
-  --font-weight: var(--font-weight-body);
-  --line-height: var(--line-height-body);
+  // The rounding of every corner.
+  --border-radius-corner: calc((var(--border-radius-base) + var(--border-radius-step) * 2) * 1em);
+  // The focus outline: its width and offset, and its resting form, transparent until focus.
+  --outline-width-focus: calc(var(--border-width-base) * 2);
+  --outline-offset-focus: calc(var(--border-width-base) * 2);
+  --outline-rest: var(--outline-width-focus) solid transparent;
+  // Padding: --padding-content around a block of content (a card's body, an accordion's), and
+  // --padding-control-block and --padding-control-inline inside a control, in ch so they follow
+  // its text.
+  --padding-content: 2rem;
+  --padding-control-block: 1.5ch;
+  --padding-control-inline: 2.75ch;
+  // The space between the parts of a component.
+  --gap-content: calc(var(--space) * 2);
+  // The smallest height of a target that can be pressed.
+  --min-block-size-target: calc(var(--space) * 9);
+  // The shape of a picture whose own shape is not kept.
+  --aspect-ratio-media: 3 / 4;
   // At rest, the hover ring (two shadows: its gap, in the page's color, and the ring itself)
   // sits at the edge, transparent, so hover can move it out and fade it in.
-  --box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
+  --box-shadow-rest: 0 0 0 0 transparent, 0 0 0 0 transparent;
   // The resting shadow of every container with a surface of its own: none by default, so
   // surfaces are told apart by tone; a theme may raise them.
-  --box-shadow-container: var(--box-shadow);
+  --box-shadow-container: var(--box-shadow-rest);
   --ring-gap: 0.125rem;
-  --transform: translate(0);
-  // A filter that changes nothing, and that a glow or a desaturation can grow from.
-  // Its color is written in oklab, as a glow's is, so the two interpolate directly.
-  --filter: drop-shadow(0 0 0 oklab(0 0 0 / 0));
-  --opacity: var(--opacity-base);
-  --transition-duration: var(--duration-interaction);
-  // The length of one cycle of a repeating animation: one full turn.
-  --animation-duration: var(--duration-turn);
-  --transition-timing-function: var(--easing);
-  --animation-name: none;
-  // A repeating animation runs; nothing outside the component changes it.
-  --animation-play-state: running;
+  // At rest: no movement, a filter that changes nothing (one that a glow or a desaturation can
+  // grow from, written in oklab as a glow's color is, so the two interpolate directly), and full
+  // opacity.
+  --transform-rest: translate(0);
+  --filter-rest: drop-shadow(0 0 0 oklab(0 0 0 / 0));
+  --opacity-rest: var(--opacity-base);
 
   // Interaction parameters.
   --interaction: var(--color-white);
@@ -241,7 +179,6 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
 @mixin light {
   color-scheme: light;
   @include mode(light);
-  --tint: var(--tint-base);
   --interaction: var(--color-black);
 }
 

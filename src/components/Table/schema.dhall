@@ -11,6 +11,10 @@ in  { title = "Table"
     , states = [ "static" ]
     , themeableProperties = [ "color", "font-size" ]
     , values.background-color = "transparent"
+    , values.cell-border-block-end-width = "var(--border-width-hairline)"
+    , values.cell-padding-block = "var(--padding-control-block)"
+    , values.cell-padding-inline = "var(--padding-control-inline)"
+    , values.font-size = "var(--font-size-body)"
     , structuralProperties.static =
       { `border-collapse` = "collapse", `inline-size` = "100%" }
     , parts.cell =

@@ -43,7 +43,7 @@ the same specificity as the base rule of its component.
 | --- | --- | --- | --- |
 | `static` | none | none | The L3 base value |
 | `hover` | `--hover-box-shadow` | `box-shadow` | Two shadows: a gap in the page's color, then a ring |
-| `focus` | `--focus-outline` | `outline` | `var(--outline-width) solid var(--ring)` |
+| `focus` | `--focus-outline` | `outline` | `var(--outline-width-focus) solid var(--ring)` |
 | `active` | `--active-transform` | `transform` | `scale(var(--scale-active))` |
 | `open` | `--open-rotate` | `rotate` | `0.5turn` |
 | `current` | `--current-font-weight` | `font-weight` | `var(--font-weight-heading)` |

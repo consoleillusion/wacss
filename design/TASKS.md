@@ -150,11 +150,11 @@
 
 ## Token levels: L1 quantized values, L2 defaults by use, L3 component defaults
 
-- [x] Spec: each level's job stated in the token hierarchy; no L2 token is named after a CSS property or used by one component; no fallback to `--<property>`
-- [ ] Remove the property-named L2 defaults (`--padding`, `--gap`, `--font-size`, `--background-color`, …) and the generator's fallback to them; a property without a schema value stops the build
-- [ ] Add the L2 defaults by use that replace them (control, card and band space; text sizes by role; text strength; control and container shape; elevation), and shared value sets in `prelude.dhall`
-- [ ] Give every schema explicit `values` that reference them
-- [ ] Move the map colors and map primitives into Globe and StreetMap, the syntax colors into CodeBlock, the chart and LayerChart variables into the charts, and the intent tints into Notice
+- [x] Spec: each level's job stated in the token hierarchy; no L2 token is named after a CSS property or named for or specific to one component; no fallback to `--<property>`
+- [x] Remove the property-named L2 defaults and the generator's fallback to them; a property without a schema value stops the build
+- [x] Add the L2 defaults by use that replace them (`--padding-control-*`, `--padding-content`, `--gap-content`, `--border-width-hairline`, `--border-radius-corner`, `--outline-*-focus`, `--box-shadow-rest`, `--transform-rest`, `--filter-rest`, `--opacity-rest`, `--min-block-size-target`, `--aspect-ratio-media`, `--underline-thickness`)
+- [x] Give every schema explicit `values` that reference them
+- [x] Set Shiki's syntax variables on CodeBlock's root and the chart and LayerChart variables on each chart's root; delete the map colors, map primitives and intent tints, which nothing used
 - [ ] Decide whether L1 records each scale as a base and a step or as its steps (`--space-1` …)
 - [x] Large surfaces are never saturated: Hero, Section and Footer offer only the tertiary variant; a call to action is colored by its Button alone
 - [x] Palette tones: near-neutral base and surface with a clear step between them; the accent deep in light mode and light in dark; the pop the accent's hue, deeper and stronger; the secondary variant a soft wash of the accent (`--wash`); every fill still passes WCAG AAA
@@ -163,3 +163,4 @@
 - [x] Spacious defaults: band spacing `--padding-band-block` at 9rem, `--gap-band-items` before a band's items, a wider grid gap, roomier control padding, body leading 1.65; a clear heading scale (`--font-size-display` with `--line-height-display`, `--font-size-title`, `--font-size-heading`); supporting text at `--ink-soft`; containers flat and unpadded unless a theme sets the L1 `--container-inset`
 - [x] A theme sets only levers that apply across the library; no lever is named for or used by one component
 - [x] Font primitives: the systemfontstack.com stacks as `--font-family-serif`, `--font-family-sans` and `--font-family-mono`; semantic `--font-family-body` (sans), `--font-family-heading` (serif) and `--font-family-code` (mono)
+- [x] Chart series take the accent first, the intent colors next and the pop last, so neighbouring series differ in hue

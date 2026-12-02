@@ -21,12 +21,13 @@ Each level has one job:
 - **L2 defines defaults that components can reference.** A semantic token
   is a design decision that holds across the library, such as the accent
   in use, the size of a heading or the padding of a control. It is named
-  for what it means, never for a CSS property, and never for one
-  component: a value only one component uses is that component's own L3
-  default, not an L2 token.
+  for its use, never for a CSS property, and never for or specific to one
+  component: a value that only makes sense for one component is that
+  component's own.
 - **L3 defines component defaults that reference L2.** Every styled
   property of every component has its own L3 token, and its value
-  references an L2 default chosen for that use. The value is generated
+  references an L2 default chosen for that use, or an expression of them,
+  or a CSS keyword such as `none` or `transparent`. The value is generated
   from the component's schema; the generator never picks a default the
   schema did not choose.
 | L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |

@@ -11,6 +11,7 @@ in  { title = "Form"
     , states = [ "static" ]
     , themeableProperties = [ "max-inline-size" ]
     , values.background-color = "transparent"
+    , values.max-inline-size = "var(--measure)"
     , structuralProperties.static.display = "grid"
     , arguments =
           P.commonAttributes

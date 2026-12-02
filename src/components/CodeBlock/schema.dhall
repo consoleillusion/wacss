@@ -19,12 +19,30 @@ in  { title = "CodeBlock"
       , "font-size"
       ]
     , values.border-width = "var(--border-width-container)"
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.font-size = "var(--font-size-body)"
+    , values.padding-block = "var(--padding-control-block)"
+    , values.padding-inline = "var(--padding-control-inline)"
     , structuralProperties.static =
       { display = "flex"
       , `flex-direction` = "column"
       , gap = "0.5em"
       , `min-inline-size` = "0"
       , `border-style` = "solid"
+      , `--syntax-foreground` = "currentColor"
+      , `--syntax-background` = "transparent"
+      , `--syntax-token-keyword` = "var(--color-accent)"
+      , `--syntax-token-string` = "color-mix(in oklab, var(--color-positive) 45%, currentColor)"
+      , `--syntax-token-string-expression` = "color-mix(in oklab, var(--color-positive) 45%, currentColor)"
+      , `--syntax-token-constant` = "color-mix(in oklab, var(--color-informational) 45%, currentColor)"
+      , `--syntax-token-function` = "color-mix(in oklab, var(--color-warning) 45%, currentColor)"
+      , `--syntax-token-parameter` = "currentColor"
+      , `--syntax-token-punctuation` = "color-mix(in oklch, currentColor 68%, transparent)"
+      , `--syntax-token-comment` = "color-mix(in oklch, currentColor 68%, transparent)"
+      , `--syntax-token-link` = "var(--color-accent)"
+      , `--syntax-token-inserted` = "color-mix(in oklab, var(--color-positive) 45%, currentColor)"
+      , `--syntax-token-deleted` = "color-mix(in oklab, var(--color-danger) 45%, currentColor)"
+      , `--syntax-token-changed` = "color-mix(in oklab, var(--color-warning) 45%, currentColor)"
       }
     , arguments =
           P.commonAttributes
@@ -37,7 +55,7 @@ in  { title = "CodeBlock"
           }
     , required = [ "code" ]
     , details =
-      [ "CodeBlock is structure only, written in Astro. Its code is highlighted on the server by Shiki, so the colors are in the page before any JavaScript runs. Shiki's css-variables theme marks each part of the code with an L2 syntax token, such as --syntax-token-keyword, and these take their colors from the palette, so the highlighting follows the palette and the mode."
+      [ "CodeBlock is structure only, written in Astro. Its code is highlighted on the server by Shiki, so the colors are in the page before any JavaScript runs. Shiki's css-variables theme marks each part of the code with one of its variables, such as --syntax-token-keyword. CodeBlock sets these on its own root, from the palette's colors and its own text, so the highlighting follows the palette and the mode."
       , "Above the code, the spread layout helper places the label at one end and the copy button, a tertiary Button, at the other. Pressing the button copies the code as it was given and says Copied for a moment; this, and only this, needs JavaScript."
       ]
     , usage =

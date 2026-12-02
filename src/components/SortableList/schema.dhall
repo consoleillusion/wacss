@@ -9,6 +9,12 @@ in  { title = "SortableList"
     , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties = [ "gap", "opacity" ]
+    , values.item-border-radius = "var(--border-radius-corner)"
+    , values.item-border-width = "var(--border-width-hairline)"
+    , values.item-outline = "var(--outline-rest)"
+    , values.item-padding-block = "var(--padding-control-block)"
+    , values.item-padding-inline = "var(--padding-control-inline)"
+    , values.opacity = "var(--opacity-rest)"
     , structuralProperties =
       { static =
         { display = "grid"
@@ -42,8 +48,8 @@ in  { title = "SortableList"
       }
     , values =
       { background-color = "transparent"
-      , gap = "var(--gap)"
-      , item-gap = "var(--gap)"
+      , gap = "var(--gap-content)"
+      , item-gap = "var(--gap-content)"
       , item-transition-duration = "var(--duration-surface)"
       , item-transition-timing-function = "var(--easing)"
       }

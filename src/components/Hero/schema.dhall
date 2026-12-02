@@ -38,6 +38,13 @@ in  { title = "Hero"
     , values.eyebrow-font-weight = "var(--font-weight-eyebrow)"
     , values.description-font-size = "var(--font-size-lede)"
     , values.description-color = "color-mix(in oklch, var(--hero-color) var(--ink-soft), transparent)"
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.content-max-inline-size = "var(--measure)"
+    , values.description-line-height = "var(--line-height-body)"
+    , values.eyebrow-border-radius = "var(--border-radius-corner)"
+    , values.gap = "var(--gap-content)"
+    , values.min-block-size = "var(--min-block-size-target)"
     , structuralProperties.static =
       { position = "relative"
       , display = "grid"
@@ -58,7 +65,7 @@ in  { title = "Hero"
         , background = "linear-gradient(180deg, var(--color-overlay), transparent)"
         }
       }
-    , values.`before-opacity` = "var(--opacity)"
+    , values.`before-opacity` = "var(--opacity-rest)"
     , parts.content =
       { selector = "[data-hero-content]"
       , structuralProperties.static.position = "relative"

@@ -10,6 +10,11 @@ in  { title = "Badge"
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color", "color", "border-color", "border-width", "border-radius", "padding-block", "padding-inline", "font-size" ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.border-width = "var(--border-width-hairline)"
+    , values.font-size = "var(--font-size-body)"
+    , values.padding-block = "var(--padding-control-block)"
+    , values.padding-inline = "var(--padding-control-inline)"
     , structuralProperties.static =
       { display = "inline-flex"
       , `align-items` = "center"

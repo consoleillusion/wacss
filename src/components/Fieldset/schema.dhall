@@ -11,6 +11,10 @@ in  { title = "Fieldset"
     , states = [ "static", "disabled" ]
     , themeableProperties = [ "gap", "opacity", "transition-duration", "transition-timing-function" ]
     , values.background-color = "transparent"
+    , values.gap = "var(--gap-content)"
+    , values.opacity = "var(--opacity-rest)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
     , structuralProperties =
       { static = { display = "grid", `transition-property` = "opacity" }
       , disabled.cursor = "not-allowed"
@@ -21,7 +25,7 @@ in  { title = "Fieldset"
       , structuralProperties.static.padding = "0"
       }
     , values.legend-font-weight = "var(--font-weight-ui)"
-    , values.legend-padding-block-end = "var(--gap)"
+    , values.legend-padding-block-end = "var(--gap-content)"
     , arguments =
           P.commonAttributes
       //  { legend = P.described "The group's name, read before each control in it."

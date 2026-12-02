@@ -75,7 +75,7 @@
 
   // Padding on every side.
   .box {
-    padding: var(--box-padding, var(--padding));
+    padding: var(--box-padding, var(--padding-content));
   }
 
   // In a stack, pushes an element, and those after it, to the far end.

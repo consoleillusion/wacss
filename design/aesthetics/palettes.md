@@ -55,7 +55,7 @@ its intent colors are pushed away from it.
 Deriving everything from the hue is the default, not a limit. A one-hue
 palette works by giving only its hue; any decor or intent color can also be
 given by hand, in either mode, and replaces the derived one. Every color made
-from it, such as the focus ring, the intent tints and the text on it,
+from it, such as the focus ring, the secondary wash and the text on it,
 follows the given color as it follows a derived one. At runtime this is a
 redeclaration of `--color-<color>` or `--color-<color>-<mode>`
 ([changing a value at runtime](#customising:runtime)); for a palette that

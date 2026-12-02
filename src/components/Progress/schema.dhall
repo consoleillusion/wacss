@@ -11,6 +11,7 @@ in  { title = "Progress"
     , states = [ "static" ]
     , themeableProperties = [ "accent-color", "block-size" ]
     , values.block-size = "calc(var(--space) * 2)"
+    , values.accent-color = "var(--color-accent)"
     , structuralProperties.static = { `inline-size` = "100%", margin = "0" }
     , arguments =
           P.commonAttributes

@@ -22,6 +22,16 @@ in  { title = "Image"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.aspect-ratio = "var(--aspect-ratio-media)"
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.border-width = "var(--border-width-hairline)"
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.filter = "var(--filter-rest)"
+    , values.max-inline-size = "var(--measure)"
+    , values.object-fit = "cover"
+    , values.opacity = "var(--opacity-rest)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
     , structuralProperties.static =
       { display = "block"
       , `inline-size` = "100%"
@@ -44,7 +54,7 @@ in  { title = "Image"
           }
     , required = [ "src", "alt" ]
     , details =
-      [ "The image fills its width and keeps its aspect ratio, cropping with object-fit when its frame is a different shape. Those two properties are L2 defaults, so a consumer can change them once for every picture."
+      [ "The image fills its width and keeps its aspect ratio, cropping with object-fit when its frame is a different shape. Its aspect ratio is the L2 default --aspect-ratio-media, so a consumer can change it once for every picture; its object-fit is its own value, cover."
       ]
     , related = [ "Card", "Hero" ]
     , usage =

@@ -29,6 +29,15 @@ in  { title = "Select"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.border-width = "var(--border-width-hairline)"
+    , values.font-size = "var(--font-size-body)"
+    , values.opacity = "var(--opacity-rest)"
+    , values.outline = "var(--outline-rest)"
+    , values.padding-block = "var(--padding-control-block)"
+    , values.padding-inline = "var(--padding-control-inline)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
     , structuralProperties =
       { static =
         { font = "inherit"

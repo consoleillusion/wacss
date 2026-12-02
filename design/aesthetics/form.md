@@ -8,10 +8,10 @@ type have said anything. Every distance comes from one step, a quarter of
 the font size (`--space-step: 0.25`), giving 4, 8, 12 and 16 pixels at a
 16-pixel font size. Only a few multiples are used; when a gap seems to
 need a new value, the arrangement usually needs rethinking instead.
-Padding is set once, in L2, and shared: a control's is `--padding-block`
-by `--padding-inline`, <!--raw-typst #resolved("--padding-block") --> by <!--raw-typst #resolved("--padding-inline") -->, so it follows the width of the
+Padding is set once, in L2, and shared: a control's is `--padding-control-block`
+by `--padding-control-inline`, <!--raw-typst #resolved("--padding-control-block") --> by <!--raw-typst #resolved("--padding-control-inline") -->, so it follows the width of the
 control's own text; a block of content, such as a card's body or an
-accordion's, has `--padding`, <!--raw-typst #resolved("--padding") -->, through the box layout helper.
+accordion's, has `--padding-content`, <!--raw-typst #resolved("--padding-content") -->, through the box layout helper.
 Components measure space in `em` and pages in `rem`
 ([units](#tokens:units)).
 
@@ -51,7 +51,7 @@ section, a card, a media block or a testimonial is set apart by space and
 by a small change of tone, never by a line around it. Their border width is
 the L2 token `--border-width-container`, zero, so one redeclaration
 draws every one of them again. Primitives and controls, such as a button
-or a text input, keep the hairline border of `--border-width`. In the default theme nothing is
+or a text input, keep the hairline border of `--border-width-hairline`. In the default theme nothing is
 told apart by shadow (a theme may raise cards and testimonials with
 `--box-shadow-container`, and set their content in by `--container-inset`); a shadow appears as a ring around an interactive
 control in reply to the pointer.

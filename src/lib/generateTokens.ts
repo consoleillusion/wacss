@@ -119,16 +119,14 @@ export const refsOf = (value: string): string[] =>
 
 const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: Target, p: string, l2: Declarations, channels: Channels): string => {
   /**
-   * The L3 value of a themable property. A color comes from the component's own
-   * background; everything else from the schema's value or the L2 property default.
+   * The L3 value of a themable property: the schema's value, the default variant's channel, or
+   * a color derived from the component's own background. The check above guarantees one.
    */
   const own = meta.values?.[propertyOf(t, p)];
   if (own) return own;
   // The default variant's channels are the base value of any property that owns one.
   const v = defaultVariant(vocabulary);
   if (channels[v]?.[p] && meta.variants.includes(v)) return `var(${channels[v][p]})`;
-  if (!isColor(vocabulary, p)) return `var(--${p})`;
-  if (p === "background-color") return l2["--background-color"] ?? "transparent";
   const template = vocabulary.derived[p];
   if (template) {
     const root = targets[0]!;
@@ -156,10 +154,10 @@ const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels:
   const defaultChannels = channels[defaultVariant(vocabulary)] ?? {};
   for (const t of targetsOf(meta))
     for (const p of t.themeableProperties) {
-      if (defaultChannels[p] || meta.values?.[propertyOf(t, p)] || l2[`--${p}`]) continue;
-      if (p === "background-color") continue;
+      // Every slot needs a value its schema chose: there is no default named after the property.
+      if (defaultChannels[p] || meta.values?.[propertyOf(t, p)]) continue;
       if (isColor(vocabulary, p) && vocabulary.derived[p]) continue;
-      fail(`no channel, value or L2 default for ${p}`);
+      fail(`no channel or value for ${propertyOf(t, p)}`);
     }
   for (const s of meta.states)
     if (!vocabulary.states.some((x) => x.name === s)) fail(`unknown state ${s}`);

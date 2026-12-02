@@ -20,6 +20,13 @@ in  { title = "Globe"
       , "transition-timing-function"
       ]
     , values.background-color = "transparent"
+    , values.animation-duration = "var(--duration-turn)"
+    , values.animation-play-state = "running"
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.outline = "var(--outline-rest)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
+    , values.fill = "currentColor"
     , structuralProperties =
       { static =
         { display = "block"

@@ -17,6 +17,12 @@ in  { title = "Radio"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.opacity = "var(--opacity-rest)"
+    , values.outline = "var(--outline-rest)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
+    , values.accent-color = "var(--color-accent)"
     , structuralProperties =
       { static =
         { margin = "0"

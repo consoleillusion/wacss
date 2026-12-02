@@ -10,6 +10,10 @@ in  { title = "Notice"
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color", "color", "border-color", "border-width", "border-radius", "padding", "gap" ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.border-width = "var(--border-width-hairline)"
+    , values.gap = "var(--gap-content)"
+    , values.padding = "var(--padding-content)"
     , structuralProperties.static =
       { display = "grid", `border-style` = "solid" }
     , arguments =

@@ -141,7 +141,7 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 --secondary-background-color: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface));
 --hover-box-shadow:
   0 0 0 var(--ring-gap) var(--color-base),
-  0 0 0 calc(var(--ring-gap) + var(--outline-width)) var(--ring);
+  0 0 0 calc(var(--ring-gap) + var(--outline-width-focus)) var(--ring);
 
 /* L3: one slot per themable property, no variant or state in the name */
 --button-background-color: var(--tertiary-background-color);

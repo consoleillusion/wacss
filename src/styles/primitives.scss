@@ -33,24 +33,6 @@
   --font-family-sans: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, Adwaita Sans, Cantarell, Ubuntu, roboto, noto, helvetica, arial, sans-serif;
   --font-family-mono: Menlo, Consolas, Monaco, Adwaita Mono, Liberation Mono, Lucida Console, monospace;
 
-  // A map's colors when it comes alive: a teal sea and a yellow-green land.
-  --map-sea: oklch(0.6 0.1 215);
-  --map-land: oklch(0.82 0.14 122);
-  // A map alive: its sea and land take only their hue from the palette's tone mixed with
-  // --map-sea and --map-land (the tone's share of the hue is --map-tone-share), their chroma
-  // from here, and their lightness from here for each mode: lighter in light, darker in dark.
-  --map-tone-share: 25%;
-  --map-sea-chroma: 0.09;
-  --map-land-chroma: 0.12;
-  --map-sea-lightness-light: 0.72;
-  --map-land-lightness-light: 0.88;
-  --map-sea-lightness-dark: 0.5;
-  --map-land-lightness-dark: 0.68;
-  // Its atmosphere: the sea's hue, light and soft, spread wider in light mode than in dark.
-  --atmosphere-lightness: 0.85;
-  --atmosphere-chroma: 0.06;
-  --atmosphere-size-light: 0.6rem;
-  --atmosphere-size-dark: 0.45rem;
 
   // Motion.
   --duration-base: 250ms;
@@ -74,8 +56,6 @@
   --scale-step: 0.02;
   --opacity-base: 1;
   --opacity-step: 0.25;
-  --tint-base: 10%;
-  --tint-step: 6%;
 
   // Hues, from palettes.dhall: one for each palette, --hue-<palette>, and one for each intent
   // color, --hue-<intent>. Which palette is in effect is chosen in L2 (--hue-accent).

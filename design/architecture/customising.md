@@ -26,7 +26,7 @@ whatever the mode:
   --hue-sakura: 355;                     /* one palette's hue, at runtime */
   --color-accent: oklch(0.68 0.08 355);  /* override a decor color */
   --color-positive: oklch(0.42 0.09 150); /* override an intent color */
-  --border-radius: 0.25em;               /* round every corner */
+  --border-radius-corner: 0.25em;        /* round every corner */
   --ring-gap: 0.25rem;                   /* a wider gap before the hover ring */
   --secondary-background-color: var(--color-pop); /* a louder secondary */
   --duration-interaction: 120ms;         /* quicker feedback */

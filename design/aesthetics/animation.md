@@ -43,7 +43,7 @@ input: quick enough to feel immediate, long enough to be seen.
 `--duration-reveal`, <!--raw-typst #ms(base * calc.pow(ratio, 3)) -->, is for disclosures large enough that
 the eye should follow them. `--duration-turn`, <!--raw-typst #str(calc.round(turns)) --> base durations
 (<!--raw-typst #str(calc.round(base * turns / 1000)) --> s, from the L1 `--turn-ratio`), is one full turn of something that
-turns, such as a Globe; it is the default `--animation-duration`.
+turns, such as a Globe; it is `--duration-turn`, which a turning component gives its `animation-duration`.
 
 Something that turns does so while its `animation-play-state` is
 `running`, its own default. A Globe's hover state draws a box-shadow ring,

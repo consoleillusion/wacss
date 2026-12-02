@@ -34,6 +34,14 @@ in  { title = "MediaBlock"
     , values.frame-border-width = "0"
     , values.frame-padding-block = "0"
     , values.frame-padding-inline = "0"
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.description-font-size = "var(--font-size-body)"
+    , values.description-line-height = "var(--line-height-body)"
+    , values.figure-border-radius = "var(--border-radius-corner)"
+    , values.frame-border-radius = "var(--border-radius-corner)"
+    , values.frame-box-shadow = "var(--box-shadow-rest)"
+    , values.gap = "var(--gap-content)"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
@@ -101,7 +109,7 @@ in  { title = "MediaBlock"
           }
     , required = [ "title" ]
     , details =
-      [ "Its figure, list and actions are components given as data and loaded by title, so a MediaBlock holds an Image, an Icon or a Button without importing them. An Icon is set in a small square frame on the surface; any other figure fills the figure's width. The figure comes first in the source when it is placed on top or at the start and last when it is placed at the end, so the visual order matches the reading order. Beside the text, figure and text are arranged by the switcher layout helper; the text by the stack helper and the actions by the cluster helper."
+      [ "Its figure, list and actions are components given as data and loaded by title, so a MediaBlock holds an Image, an Icon or a Button without importing them. An Icon is set in a small square tile on a soft wash of the accent, --color-wash, without a border; any other figure fills the figure's width. The figure comes first in the source when it is placed on top or at the start and last when it is placed at the end, so the visual order matches the reading order. Beside the text, figure and text are arranged by the switcher layout helper; the text by the stack helper and the actions by the cluster helper."
       ]
     , related = [ "Section", "Image", "Icon", "CheckList", "Card" ]
     , usage =

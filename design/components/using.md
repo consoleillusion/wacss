@@ -67,7 +67,7 @@ page is made of blocks; a block holds composites given as data.
   call to action is a Section holding different composites.
 - **MediaBlock** is the composite for a figure with its explanation: a
   service, a selling point, a step, a team member or an about-us passage.
-  It takes the place of a separate feature component: a feature is a
+  There is no separate feature component: a feature is a
   MediaBlock whose figure is an Icon, placed on top.
 
 Marketing components take their function from what they do, like every

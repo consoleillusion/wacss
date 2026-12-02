@@ -20,6 +20,12 @@ in  { title = "Link"
       , "transition-timing-function"
       ]
     , values.background-color = "transparent"
+    , values.box-shadow = "var(--box-shadow-rest)"
+    , values.font-weight = "var(--font-weight-body)"
+    , values.outline = "var(--outline-rest)"
+    , values.text-decoration-thickness = "var(--underline-thickness)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
     , structuralProperties.static =
       { `text-decoration-line` = "underline"
       , `text-underline-offset` = "0.2em"

@@ -28,6 +28,12 @@ in  { title = "StreetMap"
       , "transition-duration"
       , "transition-timing-function"
       ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , values.border-width = "var(--border-width-hairline)"
+    , values.outline = "var(--outline-rest)"
+    , values.transition-duration = "var(--duration-interaction)"
+    , values.transition-timing-function = "var(--easing)"
+    , values.accent-color = "var(--color-accent)"
     , structuralProperties.static =
       { display = "block"
       , position = "relative"

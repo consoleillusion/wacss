@@ -42,11 +42,11 @@
 // A card shown in a card's figure is drawn at a smaller scale so the whole of it fits.
 .demo-sample > .card > figure > .card { zoom: 0.42; inline-size: 40%; }
 
-.demo-graph { position: relative; block-size: 75vh; border: var(--border-width) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius); overflow: hidden; }
+.demo-graph { position: relative; block-size: 75vh; border: var(--border-width-hairline) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius-corner); overflow: hidden; }
 .demo-editor {
   position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; z-index: 10;
   inline-size: min(28rem, 90%); padding: 1rem; gap: 0.5rem;
-  background: var(--color-surface); border: var(--border-width) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius);
+  background: var(--color-surface); border: var(--border-width-hairline) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius-corner);
   box-shadow: var(--shadow-overlay);
 }
 .demo-editor textarea { font-family: var(--font-family-code); inline-size: 100%; }
@@ -55,7 +55,7 @@
 .demo-token {
   inline-size: 340px; padding: 0.4rem 0.6rem; display: grid; gap: 0.1rem; font-size: 0.75rem;
   background: var(--color-surface); color: currentColor;
-  border: var(--border-width) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius);
+  border: var(--border-width-hairline) solid color-mix(in oklch, currentColor 20%, transparent); border-radius: var(--border-radius-corner);
 }
 .demo-token code { font-family: var(--font-family-code); font-weight: var(--font-weight-ui); }
 .demo-token span { color: color-mix(in oklch, currentColor 68%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-family-code); }

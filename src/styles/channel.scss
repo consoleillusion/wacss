@@ -21,10 +21,10 @@
   // is orthogonal to the focus outline and the two can be seen together.
   --hover-box-shadow:
     0 0 0 var(--ring-gap) var(--color-base),
-    0 0 0 calc(var(--ring-gap) + var(--outline-width)) var(--ring);
+    0 0 0 calc(var(--ring-gap) + var(--outline-width-focus)) var(--ring);
 
   // focus: draw the ring with the outline, which is free because hover uses a shadow.
-  --focus-outline: var(--outline-width) solid var(--ring);
+  --focus-outline: var(--outline-width-focus) solid var(--ring);
 
   // active: press in.
   --active-transform: scale(var(--scale-active));

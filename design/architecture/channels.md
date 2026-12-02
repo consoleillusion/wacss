@@ -74,7 +74,7 @@ pair ([rules](#stylesheet:rules)).
 Every component that can be interacted with declares `box-shadow`, and the
 hover channel draws a ring with it. A component that is not itself
 interacted with, such as a Card or a Badge, has no hover state at all: only
-the components inside it respond. At rest, `--box-shadow` is two
+the components inside it respond. At rest, `--box-shadow-rest` is two
 transparent shadows at the element's edge; on hover they become a gap of
 `--ring-gap` (<!--raw-typst #resolved("--ring-gap") -->) in the page's color and, outside it, a ring of
 `--ring` as wide as the focus outline. The transition moves the ring out

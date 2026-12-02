@@ -55,6 +55,17 @@ let chartStructure =
       , position = "relative"
       , `inline-size` = "100%"
       , `aspect-ratio` = "16 / 9"
+      , `--chart-1` = "var(--color-accent)"
+      , `--chart-2` = "var(--color-informational)"
+      , `--chart-3` = "var(--color-positive)"
+      , `--chart-4` = "var(--color-warning)"
+      , `--chart-5` = "var(--color-danger)"
+      , `--chart-6` = "var(--color-pop)"
+      , `--color-primary` = "var(--chart-1)"
+      , `--color-surface-content` = "currentColor"
+      , `--color-surface-100` = "var(--color-surface)"
+      , `--color-surface-200` = "var(--color-base)"
+      , `--color-surface-300` = "color-mix(in oklch, currentColor 20%, transparent)"
       }
 
 let controlStateEffects =

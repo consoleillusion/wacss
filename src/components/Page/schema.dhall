@@ -13,6 +13,8 @@ in  { title = "Page"
       [ "background-color", "color", "font-family", "font-size", "line-height" ]
     , values.background-color = "var(--webpage-background)"
     , values.font-family = "var(--font-family-body)"
+    , values.font-size = "var(--font-size-body)"
+    , values.line-height = "var(--line-height-body)"
     , structuralProperties.static.min-block-size = "100vh"
     , arguments = P.commonAttributes
     , details =

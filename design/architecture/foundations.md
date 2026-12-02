@@ -112,12 +112,21 @@ groups.
 `channel.scss` holds the L4 channel tokens; they are described in
 [channels](#channels).
 
-No semantic token is named after a CSS property, such as `--padding` or
-`--font-size`, and none holds a value that only one component uses. A
-map's sea and land, a code block's syntax colors, a chart's series colors
-and the variables of the library it draws with, and a notice's tinted
-background are the L3 defaults of Globe and StreetMap, CodeBlock, the
-charts and Notice, written in their schemas' `values` from the L2 colors.
+No semantic token is named after a CSS property, such as a bare
+`padding` or `font-size`, and none is named for or specific to one
+component. A default is named for its use: `--padding-control-block` for
+the padding inside a control, `--padding-content` around a block of
+content, `--border-width-hairline` for a control's border,
+`--border-radius-corner` for every corner. A keyword, such as `none`,
+`transparent`, `currentColor` or `cover`, is written in the component's own
+value rather than given a token.
+
+Values that only make sense for one component live with that component.
+A code block's syntax colors and a chart's series colors, with the
+variables of the library each draws with (Shiki's `--syntax-*`,
+LayerChart's `--color-primary` and `--color-surface-*`), are set on the
+component's own root, in its schema's structural properties, from the L2
+colors.
 
 ## Choosing a theme
 <!--raw-typst <foundations:theme> -->
@@ -157,10 +166,9 @@ attributes of the `html` element:
    knows which palette is in effect: every color is derived from the
    prima.
 1. **Mode.** The `mode` mixin points each color in use,
-   `--color-<color>`, at that mode's `--color-<color>-<mode>`, and sets
-   the map's lightness and the atmosphere's size for the mode. Dark is applied to `:root`. Light is applied by a
-   `light` mixin, which also sets `color-scheme: light`, makes `--tint`
-   `--tint-base` alone and points `--interaction` at black; it is applied to
+   `--color-<color>`, at that mode's `--color-<color>-<mode>`. Dark is
+   applied to `:root`. Light is applied by a `light` mixin, which also sets
+   `color-scheme: light` and points `--interaction` at black; it is applied to
    `:root[data-mode="light"]` and, inside a `prefers-color-scheme: light`
    query, to `:root:not([data-mode="dark"])`. The rule is on `:root`, not
    on any element with `data-mode`: the colors derived from the colors in
