@@ -24,6 +24,10 @@
   --measure-base: 68ch;
   // The width the content of a page band is held to.
   --measure-band-base: 72rem;
+  // How far a container's content sits inside its edge, in steps of the page's base space: none
+  // by default, so a flat container's text lines up with the band; a theme that raises
+  // containers gives them room.
+  --container-inset: 0;
   // The system's own fonts: the default theme, wa, loads none. Other themes in themes.dhall
   // replace these with fonts they bundle.
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

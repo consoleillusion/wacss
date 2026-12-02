@@ -98,9 +98,8 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --gap-band-items: calc(var(--space-page) * 16);
   // Supporting text is softer than headings: the share of the text color it keeps.
   --ink-soft: 72%;
-  // A card's inner padding: none by default, so a flat card's text lines up with the band; a
-  // theme that raises cards gives them room.
-  --padding-card: 0rem;
+  // The inner padding of every container with a surface of its own, such as a card or a quotation.
+  --padding-container: calc(var(--space-page) * var(--container-inset));
   // An eyebrow: a short label above a heading, set as small text in the accent, never boxed.
   --font-size-eyebrow: var(--font-size-small);
   --font-weight-eyebrow: var(--font-weight-ui);
@@ -207,8 +206,8 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // At rest, the hover ring (two shadows: its gap, in the page's color, and the ring itself)
   // sits at the edge, transparent, so hover can move it out and fade it in.
   --box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
-  // The resting shadow of a card or a testimonial: none by default, so surfaces are told apart
-  // by tone; a theme may raise them.
+  // The resting shadow of every container with a surface of its own: none by default, so
+  // surfaces are told apart by tone; a theme may raise them.
   --box-shadow-container: var(--box-shadow);
   --ring-gap: 0.125rem;
   --transform: translate(0);

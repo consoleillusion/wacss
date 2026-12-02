@@ -13,10 +13,12 @@
 --             kanji       its name in Japanese
 --             description what the theme is like and what it suits
 --             palette     the palette it uses unless data-palette chooses another
---             tokens      the levers it sets, each a token name and a value
+--             tokens      the levers it sets, each a token name and a value: only quantized L1
+--                         values and the few L2 defaults in `levers`, never a token named for
+--                         or used by one component
 --             fonts       the font files it bundles, from src/fonts
---   levers  — the tokens a theme is meant to set, each with what it changes. A theme may set
---             any L1 or L2 token, but these are enough to make themes distinct.
+--   levers  — the tokens a theme sets, each with what it changes. Each applies across the
+--             library; a value for one component is component customization, not a theme.
 
 let Token = { name : Text, value : Text }
 
@@ -58,7 +60,7 @@ in  { themes =
               , { name = "--font-size-ratio", value = "1.25" }
               , { name = "--font-weight-step", value = "150" }
               , { name = "--box-shadow-container", value = "var(--shadow-overlay)" }
-              , { name = "--padding-card", value = "2rem" }
+              , { name = "--container-inset", value = "6" }
               , { name = "--duration-base", value = "300ms" }
               ]
             , fonts =
@@ -114,7 +116,8 @@ in  { themes =
           , { name = "--border-radius-step", changes = "How round every corner is." }
           , { name = "--border-width-base", changes = "The weight of every border and ring." }
           , { name = "--border-width-container", changes = "Whether blocks and composites have a border: zero, or a width." }
-          , { name = "--box-shadow-container", changes = "Whether cards and testimonials are raised by a shadow." }
+          , { name = "--box-shadow-container", changes = "Whether containers with a surface of their own are raised by a shadow." }
+          , { name = "--container-inset", changes = "How far a container's content sits inside its edge, in steps of the page's base space." }
           , { name = "--space-step", changes = "How far apart things sit." }
           , { name = "--duration-base", changes = "How quickly everything moves." }
           ]

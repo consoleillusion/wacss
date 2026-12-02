@@ -11,8 +11,10 @@ is written from that file.
 <!--raw-typst <themes:levers> -->
 Because every value in wacss is derived from a few bases and steps, a theme
 needs to set only a few tokens to look entirely different. These are its
-levers. A theme may set any L1 or L2 token, but never a component token,
-and these are enough to make themes distinct:
+levers. Each applies across the whole library: a theme sets quantized L1
+values and these few library-wide L2 defaults, never a token named for or
+used by one component. A value for one component is component
+customization ([customising](#customising)), not a theme:
 
 <!--raw-typst
 #table(

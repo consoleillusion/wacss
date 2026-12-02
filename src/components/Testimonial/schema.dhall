@@ -20,7 +20,7 @@ in  { title = "Testimonial"
       ]
     , values.border-width = "var(--border-width-container)"
     , values.box-shadow = "var(--box-shadow-container)"
-    , values.padding = "var(--padding-card)"
+    , values.padding = "var(--padding-container)"
     , values.quote-color = "color-mix(in oklch, var(--testimonial-color) var(--ink-soft), transparent)"
     , values.quote-font-size = "var(--font-size-lede)"
     , structuralProperties.static =

@@ -87,8 +87,9 @@ components you want to affect declare it as themable.
 <!--raw-typst <customising:theme> -->
 1. Add an entry to `src/styles/themes.dhall`: its name, its name in
    Japanese, a description, its default palette, the levers it sets and
-   the fonts it bundles ([levers](#themes:levers)). A theme sets L1 and L2
-   tokens only, never a component token.
+   the fonts it bundles ([levers](#themes:levers)). A theme sets only the
+   levers: quantized L1 values and library-wide L2 defaults, never a token
+   named for or used by one component.
 1. Put each font file it bundles, a `woff2` under an open-source license,
    in `src/fonts/<family>/` with its license, and list it in the theme's
    `fonts` with its family, weight range and style.

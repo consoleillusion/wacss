@@ -50,7 +50,7 @@ the L2 token `--border-width-container`, zero, so one redeclaration
 draws every one of them again. Primitives and controls, such as a button
 or a text input, keep the hairline border of `--border-width`. In the default theme nothing is
 told apart by shadow (a theme may raise cards and testimonials with
-`--box-shadow-container`); a shadow appears as a ring around an interactive
+`--box-shadow-container`, and set their content in by `--container-inset`); a shadow appears as a ring around an interactive
 control in reply to the pointer.
 
 ## Bands
@@ -71,9 +71,10 @@ on tight leading, `--line-height-display`; a band's heading at
 such as an introduction, an item's description or a quotation, is softer
 than its heading: it keeps `--ink-soft` of the text color. Body text is set
 on generous leading, a line height of 1.65. Controls have room around their
-label, so a button reads as a calm, deliberate target. A card is flat and
-unpadded unless a theme raises it, so its text lines up with the band's
-edge; `--padding-card` gives a raised card its room.
+label, so a button reads as a calm, deliberate target. A container with a
+surface of its own, such as a card or a quotation, is flat and unpadded
+unless a theme raises it, so its text lines up with the band's edge;
+`--container-inset` gives raised containers their room.
 
 Nothing that labels is drawn as a box. An eyebrow above a heading is small
 text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`. An
