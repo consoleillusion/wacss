@@ -58,25 +58,25 @@ in  { palettes =
           [ { name = "base"
             , use = "Least emphasized. The background of the page. Close to neutral, with a trace of the palette's hue."
             , turn = 0
-            , light = { lightness = 0.975, chroma = 0.003 }
+            , light = { lightness = 0.98, chroma = 0.002 }
             , dark = { lightness = 0.18, chroma = 0.0012 }
             }
           , { name = "surface"
             , use = "Focus areas such as raised surfaces, cards, panels and inputs: a step lighter than the base in both modes. A raised panel reads as lifted toward the light. In both light and dark modes it should be slightly lighter than the surface, as light indicates focus."
             , turn = 0
-            , light = { lightness = 0.995, chroma = 0.002 }
-            , dark = { lightness = 0.215, chroma = 0.0015 }
+            , light = { lightness = 0.99, chroma = 0.002 }
+            , dark = { lightness = 0.20, chroma = 0.0015 }
             }
           , { name = "accent"
             , use = "For components that are meant to draw focus. The color the palette is named for, deep in light mode and light in dark, so it stands clear of the page: the focus ring, a checked control, a selected segment and a link in code. The secondary variant takes a soft wash of it, not the color itself."
             , turn = 0
-            , light = { lightness = 0.40, chroma = 0.085 }
+            , light = { lightness = 0.60, chroma = 0.085 }
             , dark = { lightness = 0.8, chroma = 0.075 }
             }
           , { name = "pop"
             , use = "For components that are meant to be the primary focus. The second accent, for critical emphasis: the fill of the primary variant, for calls to action, and of selected text."
             , turn = 0
-            , light = { lightness = 0.37, chroma = 0.11 }
+            , light = { lightness = 0.65, chroma = 0.11 }
             , dark = { lightness = 0.86, chroma = 0.085 }
             }
           ]
