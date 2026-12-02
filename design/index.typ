@@ -317,16 +317,19 @@
   let page-of(e) = counter(page).at(e.location()).first()
   for part in parts {
     let ph = part.heading
+    // The part's numeral is set large in the serif, whose capital I has a
+    // horizontal head and foot, and partly transparent, so it marks the part
+    // without competing with its title.
     block(sticky: true, above: 10mm, below: 4.5mm, link(target(ph), grid(
-      columns: (12mm, 1fr, auto),
+      columns: (18mm, 1fr, auto),
       align: (left + bottom, left + bottom, right + bottom),
-      label-text(numbering("I", ..counter(heading).at(ph.location())), size: 7pt, fill: c.accent),
+      text(font: serif, size: 26pt, fill: c.accent.transparentize(60%), top-edge: "cap-height", bottom-edge: "baseline", numbering("I", ..counter(heading).at(ph.location()))),
       text(font: serif, size: 14pt, fill: c.ink, ph.body),
       text(size: 8pt, fill: c.faint, str(page-of(ph))),
     )))
     for chapter in part.chapters {
       let ch = chapter.heading
-      block(breakable: false, above: 0pt, below: 5mm, inset: (left: 12mm), {
+      block(breakable: false, above: 0pt, below: 5mm, inset: (left: 18mm), {
         link(target(ch), grid(
           columns: (1fr, auto),
           column-gutter: 4mm,
