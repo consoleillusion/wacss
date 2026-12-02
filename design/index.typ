@@ -320,12 +320,18 @@
     // The part's numeral is set large in the serif, whose capital I has a
     // horizontal head and foot, and partly transparent, so it marks the part
     // without competing with its title.
+    // The numeral's top is level with the top of the part's title; the title
+    // and its page number share a baseline.
     block(sticky: true, above: 10mm, below: 4.5mm, link(target(ph), grid(
-      columns: (18mm, 1fr, auto),
-      align: (left + bottom, left + bottom, right + bottom),
+      columns: (18mm, 1fr),
+      align: left + top,
       text(font: serif, size: 26pt, fill: c.accent.transparentize(60%), top-edge: "cap-height", bottom-edge: "baseline", numbering("I", ..counter(heading).at(ph.location()))),
-      text(font: serif, size: 14pt, fill: c.ink, ph.body),
-      text(size: 8pt, fill: c.faint, str(page-of(ph))),
+      grid(
+        columns: (1fr, auto),
+        align: (left + bottom, right + bottom),
+        text(font: serif, size: 14pt, fill: c.ink, top-edge: "cap-height", bottom-edge: "baseline", ph.body),
+        text(size: 8pt, fill: c.faint, bottom-edge: "baseline", str(page-of(ph))),
+      ),
     )))
     for chapter in part.chapters {
       let ch = chapter.heading
