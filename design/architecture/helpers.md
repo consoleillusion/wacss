@@ -32,7 +32,10 @@ properties — `display`, flex and grid structure, gaps, margins and
 `max-inline-size` — never color or type. Each helper is one class.
 Options are custom properties set on the element, such as
 `--stack-space: 2`; they are local to that element and are neither tokens
-nor channels. Helpers read only L1 and L2 tokens; they do not declare a
+nor channels. Each is registered with `@property` as not inheriting, so a
+helper nested in another, such as the stacks inside a band's items, keeps
+its own default. The switcher's `--switcher-threshold` is the exception:
+the switcher's children read it from the switcher. Helpers read only L1 and L2 tokens; they do not declare a
 variant or state channel. Spacing is a multiple of `--space-page`, so it is
 measured in `rem`.
 

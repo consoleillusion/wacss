@@ -91,8 +91,6 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   --padding-band-inline: max(calc(var(--space-page) * 6), calc((100% - var(--measure-band)) / 2));
   // The space between a heading, its introduction and what follows them.
   --gap-intro: calc(var(--space-page) * 7);
-  // The space between a band's introduction and the items that follow it.
-  --gap-band-items: calc(var(--space-page) * 16);
   // Supporting text is softer than headings: the share of the text color it keeps.
   --ink-soft: 72%;
   // The inner padding of every container with a surface of its own, such as a card or a quotation.

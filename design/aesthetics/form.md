@@ -65,8 +65,8 @@ Bands are separated by generous space above and below,
 `--padding-band-block`, nine times the page's base space, not by lines or
 fills. Within a band, the space between a heading and its introduction is
 `--gap-intro`, and the space between the introduction and the items that
-follow it is `--gap-band-items`, wider still; items in a grid stand well
-apart.
+follow it is wider still, sixteen steps of the page's space, set by the
+band's stack; items in a grid stand well apart.
 
 Headings step down clearly: a page's main heading at `--font-size-display`
 on tight leading, `--line-height-display`; a band's heading at

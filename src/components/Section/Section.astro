@@ -30,17 +30,21 @@ const washStyle = wash ? `--section-wash: ${wash};` : "";
 const allStyles = [washStyle, style].filter(Boolean).join(" ") || undefined;
 ---
 <Tag class={classes} style={allStyles} {...rest}>
-  <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 7", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
-    {title && <h2>{title}</h2>}
-    {text && <p>{text}</p>}
-    {Astro.slots.has("default") && <div style="margin-block-start: var(--gap-band-items)"><slot /></div>}
-    {actions.length > 0 && (
-      <div class="cluster" style={centered ? "--cluster-justify: center" : undefined}>
-        {actions.map((action: Child) => {
-          const Action = load(action);
-          return Action && <Action {...action.data ?? {}} />;
-        })}
+  <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 16", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
+    {(title || text || actions.length > 0) && (
+      <div class="stack" style="--stack-space: 7">
+        {title && <h2>{title}</h2>}
+        {text && <p>{text}</p>}
+        {actions.length > 0 && (
+          <div class="cluster" style={centered ? "--cluster-justify: center" : undefined}>
+            {actions.map((action: Child) => {
+              const Action = load(action);
+              return Action && <Action {...action.data ?? {}} />;
+            })}
+          </div>
+        )}
       </div>
     )}
+    <slot />
   </div>
 </Tag>

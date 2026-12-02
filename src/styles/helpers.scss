@@ -1,3 +1,18 @@
+// Helper options are local to the element they are set on: registered as not inheriting, so a
+// stack nested in a stack, or a component inside a band, keeps its own default. The switcher's
+// threshold is the exception, since its children read it from the switcher.
+@property --stack-space { syntax: "*"; inherits: false; }
+@property --spread-space { syntax: "*"; inherits: false; }
+@property --cluster-space { syntax: "*"; inherits: false; }
+@property --cluster-justify { syntax: "*"; inherits: false; }
+@property --cluster-align { syntax: "*"; inherits: false; }
+@property --box-padding { syntax: "*"; inherits: false; }
+@property --center-measure { syntax: "*"; inherits: false; }
+@property --center-gutter { syntax: "*"; inherits: false; }
+@property --switcher-space { syntax: "*"; inherits: false; }
+@property --grid-space { syntax: "*"; inherits: false; }
+@property --grid-min { syntax: "*"; inherits: false; }
+
 // Helpers. Hand-authored. Not components: a minimal reset and layout primitives.
 // Helpers reference only L2 tokens and their own option properties.
 
