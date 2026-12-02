@@ -22,6 +22,10 @@ result.
 | `src/components/<Name>/schema.dhall` | One component's contract | maintained |
 | `src/components/<Name>/<Name>.svelte` or `.astro` | The component itself | maintained |
 | `src/lib/generateTokens.ts` | The generator | maintained |
+| `src/lib/Render.astro` | The shared renderer: draws components given as data, hydrating those that respond to input | maintained |
+| `src/site/samples.json` | The sample data each component's demo instance shows | maintained |
+| `scripts/generate-site.ts` | Writes the demo site as JSON | maintained |
+| `dist/site.json` | The demo site: every page as wacss components given as data | generated |
 | `scripts/generate-tokens.ts` | The build that runs it | maintained |
 | `dist/wacss.css` | The complete stylesheet | generated |
 | `dist/fonts/` | The bundled fonts, beside the stylesheet that points to them | generated |

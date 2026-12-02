@@ -56,9 +56,9 @@ with cascade layers, and palette and mode are chosen on `<html>` with
 design/                 Specification (Markdown chapters compiled to PDF by Typst)
 src/styles/             L1, L2, channel and helper SCSS
 src/components/<Name>/  schema.dhall, plus <Name>.svelte (bits-ui) or <Name>.astro
-src/lib/                The token generator
-scripts/                Build script
-src/site.ts, src/demo/  The demo site
+src/lib/                The token generator and the shared renderer
+scripts/                Build scripts
+src/site/samples.json   Sample data for the demo site
 dist/                   Built CSS and tokens (generated, not committed)
 ```
 
@@ -71,6 +71,7 @@ fonts.
 ```sh
 bun install
 bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json
+bun run generate:site     # dist/site.json: the demo site as JSON
 bun run dev               # demo site: /component and /component/<name>
 bun run build             # demo site to demo-dist/
 bun run build:book        # design/wacss-spec.pdf and design/wacss-spec-light.pdf

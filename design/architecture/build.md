@@ -8,8 +8,9 @@
 <!--raw-typst
 #let does = (
   "generate:tokens": [Check `palettes.dhall` and write it to `src/styles/_palettes.scss`, compile the styles, check every schema against the vocabulary, generate L3 tokens and CSS, and write `dist/`. `_palettes.scss` is generated and not kept in the repository.],
-  "dev": [Generate, then serve the demo site],
-  "build": [Generate, then build the demo site into `demo-dist/`],
+  "generate:site": [Write the demo site as one JSON document, `dist/site.json`, from `dist/tokens.json` and `src/site/samples.json`, and copy `dist/tokens.json` to `public/tokens.json` for the TokenGraph (#link(<demo:data>)[the site as data]). Neither file is kept in the repository],
+  "dev": [Generate the tokens and the site, then serve the demo site],
+  "build": [Generate the tokens and the site, then build the demo site into `demo-dist/`],
   "preview": [Serve the demo site as built in `demo-dist/`, to check it before publishing],
   "palette-swatches": [Compute every palette and mode with colorjs.io from `dist/tokens.json`, fail if any derived text falls below WCAG AAA on its fill, then write `design/palettes.json`, each color as the opaque hex it would be drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as its oklch value before rounding, from which the chapter prints it. No browser is needed],
   "build:book": [Compile this book, in a dark and a light edition. It first runs `generate:tokens` and `palette-swatches`, because the Palettes chapter reads its colors from `dist/tokens.json` and the files `palette-swatches` writes, so a change to `palettes.dhall` reaches the book in one step. Typst is given `--font-path design/fonts`, so the bundled Noto CJK subsets render Japanese glyphs without installed fonts. Each component chapter is laid out from the component's `schema.dhall` as the book compiles (#link(<schema:chapters>)[component chapters])],
@@ -48,6 +49,8 @@ by inspecting it on the demo site's design page.
 | `dist/wacss.css` | The complete stylesheet ([assembly](#stylesheet:assembly)) |
 | `dist/tokens.css` | Every token, L1 to L4, in the `wacss.tokens` layer, without the helpers or component rules |
 | `dist/tokens.json` | See below |
+| `dist/site.json` | The demo site as one JSON document ([the site as data](#demo:data)) |
+| `public/tokens.json` | A copy of `dist/tokens.json`, served beside the demo site for the TokenGraph |
 
 The demo site is built by Astro with Vite. Two of its dependencies
 need telling apart: bits-ui, @xyflow/svelte and LayerChart are left out
@@ -56,8 +59,9 @@ of Vite's dependency pre-bundling, and LayerChart and its
 (`resolve.noExternal`), because they ship Svelte source that Node
 cannot load on its own.
 
-`tokens.json` has four members. `vocabulary` is the shared vocabulary and
-`colors` the color configuration, each as the generator read it, so the
+`tokens.json` has five members. `vocabulary` is the shared vocabulary,
+`colors` the color configuration and `themes` the theme configuration,
+each as the generator read it, so the
 demo and this book need not evaluate Dhall to know them. `tokens` is a list
 of every token as recorded during generation: `name`, `level`, `group`, `value` and
 `refs`. L4 tokens have the group `channel`, and generated L3 tokens have the

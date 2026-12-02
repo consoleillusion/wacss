@@ -3,48 +3,62 @@
 The demo site shows every component in its variants and states, and draws
 the token hierarchy so that it can be inspected and edited. It is not part
 of the library; `bun run dev` serves it. It is built the way wacss expects
-any site to be built: as data.
+any site to be built: as data, drawn only by wacss.
 
 ## The site as data
 <!--raw-typst <demo:data> -->
-The whole site is one object in `src/site.ts`. It has a title, a
-description, the paths shown in the navigation bar, and a set of pages,
-keyed by path. Each page has a title, a description and an ordered list
-of children; each child names a demo component and the data it receives.
-A single Astro route renders every page from this object, and the root
-path redirects to `/component`. The component list, their variants and
-the channels each state uses are read from `dist/tokens.json`, so the demo
+The whole site is one JSON document, `dist/site.json`. The build writes it
+from `dist/tokens.json` and the sample data in `src/site/samples.json`
+(`bun run generate:site`), so it always says what the schemas say and
 needs no list of its own ([outputs](#build:outputs)).
 
-```ts
-{ title: "wacss"
-, nav: [ "/component" ]
-, pages:
-  { "/component":        { title: "Component", children: [ { component: "ComponentGrid", data: { titles: [ … ] } } ] }
-  , "/component/button": { title: "Button",    children: [ { component: "ComponentPage", data: { title: "Button" } } ] }
+The document has a title, a description, a language and a set of pages,
+keyed by path. Each page has a title, a description, a `header` and a
+`main`, each an ordered list of wacss components given as data:
+`{ component, data, children }`. Nothing else is in it.
+
+```json
+{ "title": "wacss", "lang": "en",
+  "pages": {
+    "/component": {
+      "title": "Component",
+      "header": [ { "component": "NavBar", "data": { "title": "wacss", "end": [ { "component": "ThemeSwitcher", "data": { … } } ] } } ],
+      "main": [ { "component": "Prose", "data": { "heading": "Component", "level": "1" } },
+                { "component": "FilterGrid", "data": { "filters": [ … ], "items": [ … ] } } ]
+    },
+    "/component/button": { … }
   }
 }
 ```
 
-One page is made for each component, at `/component/` and the
-component's name: `/component/accordion`, `/component/button`,
-`/component/card`, `/component/select`.
+A single Astro route draws every page. It sets the document's head, loads
+wacss's stylesheet, and renders the page's header and main inside a Page,
+the main laid out by the `center`, `stack` and `box` layout helpers. It
+adds no stylesheet, no classes and no styles of its own: everything on the
+page is a wacss component or a wacss layout helper. The root path
+redirects to `/component`.
+
+Every item is drawn by the shared renderer, `src/lib/Render.astro`, which
+finds a component by its title, gives it its data and its children, and
+makes it interactive in the browser when it responds to input. A component
+appears on the site once it has a schema; its sample data in
+`src/site/samples.json` is what its instance shows.
 
 ## Pages
 <!--raw-typst <demo:pages> -->
 Each kind of page has its own chapter: the
 [component grid](#page-component) at `/component`, and a
 [component's own page](#page-component-single) at
-`/component/<name>`. The navigation bar links to the grid, labelled
-"Component" after its path, and marks the grid's link as current on a
-component's own page too. There is no separate Design page: the token
-graph, live editing and the component's variants all live on its own
-page, before its API details.
+`/component/<name>`, such as `/component/button` or `/component/card`.
+The navigation bar links to the grid, labelled "Component" after its path,
+and marks the grid's link as current on a component's own page too.
 
 ## Every page
 <!--raw-typst <demo:chrome> -->
-Each page shares a navigation bar, a palette selector (a Select) and a light/dark
-toggle in the top-right corner. The toggle shows the mode in effect, ☀ for
-light and ☾ for dark. Both choices are remembered between visits, and a
-short script in the document head restores them before the first paint,
-so the page never appears in the wrong palette or mode first.
+Each page opens with a NavBar: the title, wacss, linking to `/component`,
+the link to the grid, and, at the far end, a ThemeSwitcher, which chooses
+the theme, the palette and the mode. The choices are remembered between
+visits and restored before the page is drawn
+([ThemeSwitcher](#theme-switcher)). The route uses Astro's `ClientRouter`,
+and every interactive component binds itself again on each page load, so
+the controls keep working as pages change.

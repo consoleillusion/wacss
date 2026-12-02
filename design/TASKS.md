@@ -18,7 +18,7 @@
 - [x] Create generator for CSS that consumes the tokens
 - [x] Generate tokens for Button, Card, Accordion (`bun run generate:tokens`)
 - [x] Button wraps bits-ui Button; Accordion wraps bits-ui Accordion; Card is Astro structure
-- [x] Demo site as data (`src/site.ts`): navbar, palette toggle, palette picker, persistence, flash prevention
+- [x] Demo site as data: one generated JSON document, `dist/site.json`, drawn by one route with wacss components only
 - [x] Token graph per component page, live editing, copy and reset
 - [x] Palettes chapter: one page per palette, drawn in that palette from rendered colors (`bun run palette-swatches`); square corners
 - [x] Spec rewritten in four parts — Introduction, Architecture, Aesthetics, Components — describing the intended library, with unbuilt parts marked Planned
@@ -71,7 +71,7 @@
 - [x] Badge component and `pressed` state; category filter of Badges above the component grid; `categories` in every schema
 - [x] Component chapters laid out from each schema.dhall as the book compiles, from the schemas the generator evaluated into dist/tokens.json; descriptive text moved into the schemas
 - [x] `current` state (aria-current), `.spread` helper, `--accent-color-<role>` and `--text-decoration-color-<role>` role tokens
-- [ ] Demo pieces as library components: the token graph, its token nodes and lines, the token editor; then remove `src/demo/demo.scss`
+- [x] Demo pieces as library components: Prose, ThemeSwitcher, FilterGrid, Specimen and TokenGraph; the demo has no stylesheet or components of its own
 - [x] The name is written "wacss", in lowercase, everywhere (What wacss is)
 - [x] Introduction: prototyping with AI agents (fewer _AI tokens_, accuracy, assurance of coverage), distinguished from _design tokens_
 - [x] No block capitals anywhere (Space, type and form); the book's fonts, labels and footer come from one file, `design/style.typ`, used by every page
@@ -107,7 +107,7 @@
 - [x] The demo uses Astro's `ClientRouter` for smooth navigation; its page controls are bound again on `astro:page-load`.
 - [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
 - [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
-- [x] Demo sample data is stored as JSON in `src/demo/samples.json`, read by the grid and by `Sample`.
+- [x] Demo sample data is stored as JSON in `src/site/samples.json`, read by the site generator.
 - [x] Source comments use TypeDoc-style `/** ... */` blocks instead of `// Purpose:` prefixes.
 - [x] The book bundles subset Noto Serif and Noto Sans CJK JP fonts; every Typst build passes `--font-path design/fonts`, so Japanese glyphs do not need installed fonts.
 - [x] The title page shows only a large, top-right 和 and `wacss`; the inside cover carries the eyebrow, subtitle, summary, status, version and date.
@@ -165,3 +165,4 @@
 - [x] Font primitives: the systemfontstack.com stacks as `--font-family-serif`, `--font-family-sans` and `--font-family-mono`; semantic `--font-family-body` (sans), `--font-family-heading` (serif) and `--font-family-code` (mono)
 - [x] Helper options are registered as not inheriting, so nested helpers keep their own defaults
 - [x] Chart series take the accent first, the intent colors next and the pop last, so neighbouring series differ in hue
+- [x] Grid is a block component that lays out the components given to it as data; it owns the class `grid`, so the grid layout helper is retired

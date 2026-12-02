@@ -1,22 +1,35 @@
 ---
-// Every page of the demo site, rendered from src/site.ts.
-import Layout from "../demo/Layout.astro";
-import ComponentGrid from "../demo/ComponentGrid.astro";
-import ComponentPage from "../demo/ComponentPage.astro";
-import { site, type Page } from "../site";
+// Every page of the demo site, rendered from dist/site.json, which the build generates from the
+// schemas. The route adds no styles of its own: the page is wacss's stylesheet, its Page, and
+// the components the JSON names, laid out by wacss's layout helpers.
+import { ClientRouter } from "astro:transitions";
+import "../../dist/wacss.css";
+import site from "../../dist/site.json";
+import Page from "../components/Page/Page.astro";
+import Render, { type Item } from "../lib/Render.astro";
+
+type SitePage = { title: string; description: string; header: Item[]; main: Item[] };
 
 export function getStaticPaths() {
-  /** One route per page in the site data. */
-  return Object.entries(site.pages).map(([path, page]) => ({ params: { path: path.slice(1) }, props: { path, page } }));
+  /** Purpose: one route for each page in the site's JSON. */
+  return Object.entries(site.pages).map(([path, page]) => ({ params: { path: path.slice(1) }, props: { page } }));
 }
 
-const registry: Record<string, any> = { ComponentPage, ComponentGrid };
-const { path, page } = Astro.props as { path: string; page: Page };
+const { page } = Astro.props as { page: SitePage };
 ---
-<Layout title={page.title} path={path}>
-  {page.description && <p>{page.description}</p>}
-  {page.children.map((child) => {
-    const Child = registry[child.component];
-    return <Child {...child.data} />;
-  })}
-</Layout>
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={page.description} />
+    <title>{page.title} · {site.title}</title>
+    <ClientRouter />
+  </head>
+  <Page>
+    <Render items={page.header} />
+    <main class="center stack box">
+      <Render items={page.main} />
+    </main>
+  </Page>
+</html>
