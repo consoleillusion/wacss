@@ -23,10 +23,14 @@
 
 // The page footer, on every page: "wacss specification · <part> · <chapter>", lowercase,
 // taken from the part and chapter in effect on the page, with the page number on the right.
-#let page-footer(ink, muted) = context {
+// A page outside the parts names itself with `place` (the contents pass "contents"). A part's
+// divider page shows only the running title, since its title is the page itself.
+#let page-footer(ink, muted, place: none) = context {
   let parts = query(heading.where(level: 1).before(here()))
-  let trail = ("wacss specification",)
-  if parts.len() > 0 {
+  let trail = (running-title,)
+  if place != none {
+    trail.push(place)
+  } else if parts.len() > 0 and parts.last().location().page() != here().page() {
     let part = parts.last()
     trail.push(plain(part.body))
     let chapters = query(heading.where(level: 2).before(here())).filter(h => h.location().position().page > part.location().position().page or (h.location().position().page == part.location().position().page and h.location().position().y > part.location().position().y))

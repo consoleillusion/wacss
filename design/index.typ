@@ -151,11 +151,11 @@
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)
   v(30%)
-  label-text([Part #counter(heading).display("I")], size: 7.5pt, fill: c.faint)
-  v(5mm)
+  // "Part I" is in the serif, whose capital I has a horizontal head and foot, as the
+  // numerals in the contents are, and muted so the title leads.
+  text(font: serif, size: 14pt, fill: c.muted)[Part #counter(heading).display("I")]
+  v(4mm)
   block(text(font: serif, size: 36pt, weight: "regular", fill: c.ink, it.body))
-  v(7mm)
-  line(length: 26pt, stroke: 1.2pt + c.accent)
   pagebreak(weak: true)
 }
 
@@ -354,7 +354,7 @@
   }
 }
 
-#page[
+#page(footer: page-footer(c.ink, c.muted, place: "contents"))[
   #block(below: 6mm, width: 100%)[
     #text(font: serif, size: 23pt)[Contents]
     #v(4.5mm, weak: true)
