@@ -81,7 +81,9 @@ unless a theme raises it, so its text lines up with the band's edge;
 `--container-inset` gives raised containers their room.
 
 Nothing that labels is drawn as a box. An eyebrow above a heading is small
-text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`. An
+text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`,
+tracked by `--letter-spacing-eyebrow` and cased by `--text-transform-eyebrow`,
+which leave it as written unless a theme sets them. An
 introduction beneath a page's main heading is one step larger than body
 text, `--font-size-lede`. A media block's icon sits on the surface color,
 `--color-surface`, without a border, and its heading is set at the

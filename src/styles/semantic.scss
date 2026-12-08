@@ -94,6 +94,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // An eyebrow: a short label above a heading, set as small text in the accent, never boxed.
   --font-size-eyebrow: var(--font-size-small);
   --font-weight-eyebrow: var(--font-weight-ui);
+  // How an eyebrow is tracked and cased: as written by default; a theme may set tracked capitals.
+  --letter-spacing-eyebrow: 0;
+  --text-transform-eyebrow: none;
 
   // Shape and depth.
   --shadow-surface:

@@ -23,6 +23,8 @@ in  { title = "MediaBlock"
       , eyebrow-color = "var(--color-accent)"
       , eyebrow-font-size = "var(--font-size-eyebrow)"
       , eyebrow-font-weight = "var(--font-weight-eyebrow)"
+      , eyebrow-letter-spacing = "var(--letter-spacing-eyebrow)"
+      , eyebrow-text-transform = "var(--text-transform-eyebrow)"
       , heading-font-size = "var(--font-size-heading)"
       , heading-font-weight = "var(--font-weight-heading)"
       , heading-line-height = "var(--line-height-heading)"
@@ -79,7 +81,7 @@ in  { title = "MediaBlock"
       }
     , parts.eyebrow =
       { selector = "[data-media-eyebrow]"
-      , themeableProperties = [ "color", "font-size", "font-weight" ]
+      , themeableProperties = [ "color", "font-size", "font-weight", "letter-spacing", "text-transform" ]
       }
     , parts.heading =
       { selector = "h3"
