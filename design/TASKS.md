@@ -120,7 +120,7 @@
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
-- [ ] Contrast check in the build (currently checked by hand from design/palettes.json)
+- [ ] Contrast check in `bun run build` (today `palette-swatches` checks it, and only `build:book` runs it)
 - [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
 - [ ] Remaining layout helpers if needed (sidebar, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
@@ -136,7 +136,8 @@
 - [ ] PricingPlan: name, price, period, a CheckList of what is included, an action, and a highlighted option
 - [ ] ContactDetails: address, phone, email and opening hours
 - [ ] SocialLinks, Breadcrumbs, Video
-- [ ] An L2 display size for Hero's heading, a heading letter-spacing token and a display font token
+- [x] An L2 display size for Hero's heading (`--font-size-display`) and a heading letter-spacing token (`--letter-spacing-heading`)
+- [ ] A display font token
 - [ ] A quieter band than the surface, so neighbouring Sections can alternate base and surface, and one shared band padding
 - [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
 - [ ] One shared child loader instead of a copy of `load` in each Astro component
@@ -145,7 +146,7 @@
 - [x] Themes: `themes.dhall` with a default palette, levers and bundled fonts per theme, chosen with `data-theme`; the default theme, Wa, uses system fonts, and Maru, Hon and Kaku bundle OFL fonts (Nunito, Fraunces, Source Serif 4, Space Grotesk)
 - [x] Theme levers: `--font-heading`, `--letter-spacing-heading`, `--box-shadow-container` and `--font-size-display`; Hero's title at the display size and Section's heading at the heading size
 - [x] The demo has a theme selector; choosing a theme resets the palette to the theme's own
-- [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
+- [x] Hero and Section bands span the page while their content keeps the measure
 - [x] A variant rule redeclares the derived colors made from its fill, so text follows a dark fill as well as a light one
 
 ## Token levels: L1 quantized values, L2 defaults by use, L3 component defaults
