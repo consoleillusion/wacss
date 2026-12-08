@@ -98,23 +98,30 @@ let P = ../prelude.dhall
 in  { title = "Button"
     , type = "object"
     , description = "An action. Wraps the bits-ui Button; renders a button, or an anchor when href is set. …"
-    , element = [ "button", "a[data-button-root]" ]
+    , categories = [ "Action" ]
+    , level = "primitive"
+    , function = "action"
+    , element = [ "button:not(.chip, [class^=\"lc-\"])", "a[data-button-root]" ]
     , variants = [ "tertiary", "secondary", "primary", "danger" ]
-    , states = [ "static", "hover", "focus", "active", "disabled", "buffering" ]
+    , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]
     , themeableProperties =
-      [ "background-color", "color", "border-color", "outline", "box-shadow", "transform", "opacity", "filter" ]
+      [ "background-color", "color", "border-color", "border-width", "border-radius", … ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , …
     , structuralProperties =
       { static = { display = "inline-flex", cursor = "pointer", `border-style` = "solid", … }
       , disabled.cursor = "not-allowed"
       }
     , arguments =
           P.commonAttributes
-      //  { variant = P.choice [ "tertiary", "secondary", "primary", "danger" ] "tertiary"
-          , label = P.string
-          , href = P.described "Renders an anchor instead of a button."
-          , loading = P.booleanWith False
-          , disabled = P.booleanWith False
+      //  { variant =
+                  P.choice [ "tertiary", "secondary", "primary", "danger" ] "tertiary"
+              //  { description = "Its emphasis." }
+          , label = P.described "The text of the button. Children, if given, replace it."
+          , href = P.described "Renders an anchor that goes here, instead of a button."
+          , …
           }
+    , …
     }
 ```
 
