@@ -6,8 +6,11 @@ component.
 ## Reset
 <!--raw-typst <helpers:reset> -->
 The `wacss.reset` layer sets `box-sizing: border-box` on everything,
-removes default margins from headings, paragraphs and figures, aligns
-table headings to the start and cells to the top, removes the default
+removes default margins from the body, headings, paragraphs, figures,
+quotations and definition lists, aligns
+table headings to the start and cells to the top, makes links take the
+color of the text around them, sets code in `--font-family-code` and lets
+a `pre` scroll sideways, removes the default
 frame of a fieldset, keeps `hidden` content hidden whatever display a component gives it,
 colors selected text with `--selection` and `--selection-ink` (the pop,
 with near-black or near-white text), leaves a button that no component styles plain,
@@ -18,8 +21,8 @@ body's background, text, font size and line height are not set here: the
 body is the Page component, which makes its text from its background as
 every component does ([the color hierarchy](#foundations:color)). One rule, inside
 `@media (prefers-reduced-motion: reduce)`, shortens every transition and
-animation to an instant; it is the only rule in wacss that uses
-`!important`.
+animation to an instant. It and the rule that keeps `hidden` content
+hidden are the only rules in wacss that use `!important`.
 
 ## Layout helpers
 <!--raw-typst <helpers:layout> -->
@@ -28,8 +31,8 @@ with layout helpers and belongs to the page, not to the theme: changing
 the theme, the palette or the mode never changes a layout.
 
 A layout helper arranges a page, not a component. It sets only layout
-properties — `display`, flex and grid structure, gaps, margins and
-`max-inline-size` — never color or type. Each helper is one class.
+properties — `display`, position, flex and grid structure, gaps, margins, padding,
+sizes, overflow and clipping, and `white-space` — never color or type. Each helper is one class.
 Options are custom properties set on the element, such as
 `--stack-space: 2`; they are local to that element and are neither tokens
 nor channels. Each is registered with `@property` as not inheriting, so a
@@ -50,6 +53,8 @@ measured in `rem`.
 | `.frame` | A cell that centres its content and clips what overflows | none |
 | `.switcher` | Children side by side in equal shares, all stacked at once when the container is narrower than the threshold, so none sits beside and some below | `--switcher-threshold`, `--switcher-space` |
 | `.center` | A centred column with a maximum width | `--center-measure`, `--center-gutter` |
+| `.wide-only` | Shown, as a flex row, only when the viewport is at least 48rem wide | none |
+| `.narrow-only` | Shown only when the viewport is narrower than 48rem | none |
 
 Helper class names never coincide with a component or variant name.
 Equal cells that fit as many to a row as the space allows are not a
