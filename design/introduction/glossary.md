@@ -20,7 +20,7 @@ group as a whole.
   ("Palette", "Decor", "Surface", [The color of anything raised from the background, such as a card or a panel; the fill of the default variant, `tertiary`.]),
   ("Palette", "Decor", "Accent", [The color the palette is named for: deep in light mode and light in dark, so it stands clear of the page. The focus ring, a checked control, a selected segment and the fill of the `secondary` variant.]),
   ("Palette", "Decor", "Pop", [The accent's hue, deeper and stronger, kept for critical emphasis: the fill of the `primary` variant, for the main call to action, and of selected text.]),
-  ("Palette", "Intent", "Intent colors", [The colors that report the intent of what they mark: #listed(colors.intent.colors.map(c => c.name).sorted()). Each has its own hue, the same in every palette, and a tint, the color washed into the base. Also the fills of the intent variants. Not to be confused with semantic tokens, the token level L2.]),
+  ("Palette", "Intent", "Intent colors", [The colors that report the intent of what they mark: #listed(colors.intent.colors.map(c => c.name).sorted()). Each has its own hue, the same in every palette. Also the fills of the intent variants. Not to be confused with semantic tokens, the token level L2.]),
   ("Palette", "Intent", "Danger", [Something destructive, or something that failed: a wrong answer, an error.]),
   ("Palette", "Intent", "Informational", [A neutral notice: something to know, with nothing to do.]),
   ("Palette", "Intent", "Positive", [Success or confirmation: a right answer, a saved change.]),
