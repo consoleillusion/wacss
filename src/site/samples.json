@@ -506,6 +506,10 @@
       }
     ]
   },
+  "Rating": {
+    "value": 5,
+    "label": "5.0 · 115 Google reviews"
+  },
   "Section": {
     "centered": true,
     "title": "Ready to Experience Soulful Beauty?",
