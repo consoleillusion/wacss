@@ -30,6 +30,7 @@ in  { title = "Testimonial"
     , values.name-font-weight = "var(--font-weight-body)"
     , values.quote-font-weight = "var(--font-weight-body)"
     , values.quote-line-height = "var(--line-height-body)"
+    , values.rating-color = "var(--color-accent)"
     , values.rating-font-size = "var(--font-size-body)"
     , structuralProperties.static =
       { display = "block"
@@ -63,7 +64,7 @@ in  { title = "Testimonial"
           }
     , required = [ "quote" ]
     , details =
-      [ "The rating is drawn with star characters, not an image: it scales with its text and is announced as a number out of five. The quote is a blockquote and the name a citation, so the markup says what each part is."
+      [ "The rating is drawn with star characters in the accent, not an image: it scales with its text and is announced as a number out of five. The quote is a blockquote and the name a citation, so the markup says what each part is."
       ]
     , related = [ "Card", "Icon", "Notice" ]
     , usage =
