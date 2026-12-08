@@ -14,6 +14,7 @@ const load = (child?: Child) => {
 
 const {
   as: Tag = "section",
+  eyebrow,
   title,
   text,
   actions = [],
@@ -28,8 +29,9 @@ const classes = ["section", variant === "tertiary" ? "" : variant, className].fi
 ---
 <Tag class={classes} style={style} {...rest}>
   <div class="center stack" style={["--center-measure: var(--measure-band)", "--stack-space: 16", centered ? "text-align: center" : ""].filter(Boolean).join("; ")}>
-    {(title || text || actions.length > 0) && (
+    {(eyebrow || title || text || actions.length > 0) && (
       <div class="stack" style="--stack-space: 7">
+        {eyebrow && <span data-section-eyebrow>{eyebrow}</span>}
         {title && <h2>{title}</h2>}
         {text && <p>{text}</p>}
         {actions.length > 0 && (

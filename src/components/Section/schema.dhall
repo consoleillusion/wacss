@@ -46,6 +46,15 @@ in  { title = "Section"
       , `background-position` = "center"
       , `background-size` = "cover"
       }
+    , parts.eyebrow =
+      { selector = "[data-section-eyebrow]"
+      , themeableProperties = [ "color", "font-size", "font-weight", "letter-spacing", "text-transform" ]
+      }
+    , values.eyebrow-color = "var(--color-accent)"
+    , values.eyebrow-font-size = "var(--font-size-eyebrow)"
+    , values.eyebrow-font-weight = "var(--font-weight-eyebrow)"
+    , values.eyebrow-letter-spacing = "var(--letter-spacing-eyebrow)"
+    , values.eyebrow-text-transform = "var(--text-transform-eyebrow)"
     , parts.heading =
       { selector = "h2"
       , themeableProperties = [ "font-size", "font-weight", "line-height" ]
@@ -79,6 +88,7 @@ in  { title = "Section"
           , variant =
                   P.choice [ "tertiary", "primary" ] "tertiary"
               //  { description = "Its emphasis." }
+          , eyebrow = P.described "A short label above the title."
           , title = P.described "The band's heading."
           , text = P.described "A line beneath the heading."
           , actions =
@@ -92,7 +102,7 @@ in  { title = "Section"
               }
           }
     , details =
-      [ "The band spans the page; a center helper keeps its content to the reading measure. Its fill is the surface, or the pop when it takes the primary emphasis, and its text is derived from that fill. Its background-image, none by default, lays a gradient or picture over the fill. A call to action is a Section with actions, centered, often with the primary emphasis."
+      [ "The band spans the page; a center helper keeps its content to the reading measure. An optional eyebrow sits above its title. Its fill is the surface, or the pop when it takes the primary emphasis, and its text is derived from that fill. Its background-image, none by default, lays a gradient or picture over the fill. A call to action is a Section with actions, centered, often with the primary emphasis."
       ]
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =

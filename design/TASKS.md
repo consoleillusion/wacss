@@ -130,7 +130,8 @@
 
 - [x] MediaBlock: a figure (Image, Icon, Stat or map) with an eyebrow, heading, text, an optional list and actions; the figure placed on top, at the start or at the end. It replaces Feature.
 - [x] `.switcher` layout helper, which places a MediaBlock's figure beside its text
-- [ ] Section: an eyebrow, `items` (an array of children) and an `arrangement` (stack, grid, switcher or cluster), so every marketing band is described as data
+- [x] Section: an eyebrow above its title
+- [ ] Section: `items` (an array of children) and an `arrangement` (stack, grid, switcher or cluster), so every marketing band is described as data
 - [ ] One heading group (eyebrow, title, text) shared through `prelude.dhall` by Hero, Section and MediaBlock
 - [ ] PricingPlan: name, price, period, a CheckList of what is included, an action, and a highlighted option
 - [ ] ContactDetails: address, phone, email and opening hours
