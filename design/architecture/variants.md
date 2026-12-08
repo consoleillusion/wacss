@@ -24,7 +24,9 @@ The variants are defined, in this order, in `src/components/vocabulary.dhall`;
 the first is the default. The default channel tokens are hand-authored in
 `src/styles/channel.scss`: `tertiary` is `--color-surface`, `secondary` is
 `--color-accent`, `primary` is `--color-pop`, and `positive`, `warning`,
-`danger` and `informational` are their intent colors. Text is derived from
+`danger` and `informational` are their intent colors. Every variant's
+`--<variant>-background-image` is `none`: an image over the fill, such as a
+gradient, is given by a theme. Text is derived from
 the background, so no dark-surface variant is needed. That mapping is a default: a library user can give a variant a different
 channel, or more than one, in `channel.scss`
 ([choosing your own channels](#channels:choosing)).
@@ -52,13 +54,13 @@ the component:
 The component has one L3 token per themable property, named
 `--<component>-<property>`; a non-default variant rule sets the properties it
 owns from its channel tokens. With the shipped defaults, a variant owns
-`background-color`, so the rule is:
+`background-color` and `background-image`, so the rule is:
 
 | Rule | Effect |
 | --- | --- |
-| Base | The slot takes its L3 value; on the default variant that is `var(--tertiary-background-color)` |
-| `.secondary` | `--<component>-background-color: var(--secondary-background-color)` |
-| `.primary` | `--<component>-background-color: var(--primary-background-color)` |
+| Base | Each slot takes its L3 value; on the default variant those are `var(--tertiary-background-color)` and `var(--tertiary-background-image)` |
+| `.secondary` | `--<component>-background-color: var(--secondary-background-color)` and `--<component>-background-image: var(--secondary-background-image)` |
+| `.primary` | `--<component>-background-color: var(--primary-background-color)` and `--<component>-background-image: var(--primary-background-image)` |
 
 The variant rule redeclares the slot on the matched element; the base rule
 reads that slot, so the computed property follows. A user who declares another channel for a variant gets another declaration

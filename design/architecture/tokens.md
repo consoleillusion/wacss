@@ -55,8 +55,8 @@ the static/base value of the slot. There are no per-variant L3 tokens and
 no state tokens, and there is no variant × state matrix. Instead, a
 non-default variant rule sets the slot from that variant's channel token,
 and a state rule sets it from that state's channel token. Each shipped
-variant and state has exactly one channel, one CSS property it owns, but
-that is a default rather than a limitation of the generator: a library
+variant has two channels, `background-color` and `background-image`, and
+each shipped state one, but that is a default rather than a limitation of the generator: a library
 user declares the channels in `channel.scss`
 ([choosing your own channels](#channels:choosing)).
 

@@ -3,8 +3,8 @@
 // A channel is one condition and the single CSS property it changes. Every token here is named
 //   --<condition>-<property>
 // where <condition> is a variant or a state and <property> is the CSS property it owns. The
-// defaults give each condition exactly one channel; a library user can choose others by adding or
-// renaming tokens here and rebuilding. Because conditions that can be true together must own
+// defaults give each variant two channels, its fill and an image over it, and each state one; a
+// library user can choose others by adding or renaming tokens here and rebuilding. Because conditions that can be true together must own
 // different properties, channels compose: focus's outline and hover's box-shadow can both be seen.
 :root {
   // Variants. Tertiary is the default and needs no class; it is the quiet surface fill.
@@ -15,6 +15,14 @@
   --warning-background-color: var(--color-warning);
   --danger-background-color: var(--color-danger);
   --informational-background-color: var(--color-informational);
+  // An image laid over each variant's fill, such as a gradient: none by default.
+  --tertiary-background-image: none;
+  --secondary-background-image: none;
+  --primary-background-image: none;
+  --positive-background-image: none;
+  --warning-background-image: none;
+  --danger-background-image: none;
+  --informational-background-image: none;
 
   // hover: draw the ring that moves out from the edge as it fades in. It is a box-shadow, so it
   // is orthogonal to the focus outline and the two can be seen together.

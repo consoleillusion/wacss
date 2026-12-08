@@ -57,8 +57,8 @@ from the component's background.
 Read the names in `channel.scss` as `--<condition>-<property>`, giving a map
 from condition (variant or state) to the properties it owns and their
 token names ([the channel map](#channels:map)). The shipped defaults give
-each condition one property, but every condition may declare any number of
-them. A channel applies only to a target that declares its property as
+each variant two properties, `background-color` and `background-image`, and
+each state one, but every condition may declare any number of them. A channel applies only to a target that declares its property as
 themable; no channel creates a property on a component that does not use
 it. There is no generated L4 token and no variant × state matrix.
 
@@ -105,7 +105,8 @@ For each target, in order, write:
    `.<variant>` on a class component). Redeclare the target's L3 slot for
    *every* channel token declared for that variant whose property is
    themable on this target: `var(--<variant>-<property>)`. With the shipped
-   channels this is one declaration of the `background-color` slot; a user
+   channels this is a declaration of the `background-color` slot and one of
+   the `background-image` slot, on a target that declares each; a user
    who declares another channel gets another declaration, without a change
    to the generator. When the variant owns the `background-color` slot,
    the rule also redeclares, with the same value, every derived color token
@@ -139,29 +140,35 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 /* L4 channels, hand-authored in channel.scss */
 --tertiary-background-color: var(--color-surface);
 --secondary-background-color: var(--color-accent);
+--tertiary-background-image: none;
+--secondary-background-image: none;
 --hover-box-shadow:
   0 0 0 var(--ring-gap) var(--color-base),
   0 0 0 calc(var(--ring-gap) + var(--outline-width-focus)) var(--ring);
 
 /* L3: one slot per themable property, no variant or state in the name */
 --button-background-color: var(--tertiary-background-color);
+--button-background-image: var(--tertiary-background-image);
 --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
 --button-box-shadow: var(--box-shadow-rest);  /* the schema's value, an L2 default */
 
 /* CSS: the base rule reads the slots */
 :where(button:not(.chip, [class^="lc-"]), a[data-button-root]) {
   background-color: var(--button-background-color);
+  background-image: var(--button-background-image);
   color: var(--button-color);
   box-shadow: var(--button-box-shadow);
 }
 /* CSS: a variant redeclares its slot from its channel, and the derived colors made from it */
 :where(button:not(.chip, [class^="lc-"]), a[data-button-root]):where(.secondary) {
   --button-background-color: var(--secondary-background-color);
+  --button-background-image: var(--secondary-background-image);
   --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
   --button-border-color: oklch(from var(--button-background-color) calc(l + (1 - 2 * l) * 0.15) c h);
 }
 :where(button:not(.chip, [class^="lc-"]), a[data-button-root]):where(.primary) {
   --button-background-color: var(--primary-background-color);
+  --button-background-image: var(--primary-background-image);
   --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
   --button-border-color: oklch(from var(--button-background-color) calc(l + (1 - 2 * l) * 0.15) c h);
 }

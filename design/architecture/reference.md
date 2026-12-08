@@ -34,7 +34,7 @@ the `mode` and `light` mixins set ([choosing a palette and a mode](#foundations:
 ## Channel tokens (L4)
 <!--raw-typst <reference:channels> -->
 Hand-authored in `src/styles/channel.scss`. Each gives one variant or state
-one CSS property ([channels](#channels)); the shipped defaults are one
-channel per condition.
+one CSS property ([channels](#channels)); the shipped defaults are two
+channels per variant and one per state.
 
 <!--raw-typst #level-table("channel") -->

@@ -54,14 +54,16 @@ and a palette-specific one in a `[data-palette="…"]` block.
 | Spacing, type, radii, shadows or timing everywhere | The L1 step or base, or the L2 meaning built from it |
 | The value one kind of component shares, such as every control's padding | The L2 default its schemas reference |
 | The fill of one variant everywhere | Its L4 channel, `--<variant>-background-color` |
+| An image over one variant's fill everywhere, such as a gradient | Its L4 channel, `--<variant>-background-image` |
 | What a state does everywhere | Its L4 channel, `--<state>-<property>` |
 | How a component's text is made from its background | The `color` template in `vocabulary.dhall`, then regenerate |
 
 ## Choosing your own channels
 <!--raw-typst <customising:channels> -->
 A library user can choose the channels for variants and states. The shipped
-defaults give each condition exactly one channel — one CSS property it owns
-— but that is a default, not a hard-coded limitation. To remap or add a
+defaults give each variant two channels, `background-color` and
+`background-image`, and each state one — the CSS properties they own — but
+that is a default, not a hard-coded limitation. To remap or add a
 channel, edit `src/styles/channel.scss`: rename a token to give a condition
 a different property, or add another `--<condition>-<property>` token to
 give it more than one. Then rebuild with `bun run generate:tokens`.

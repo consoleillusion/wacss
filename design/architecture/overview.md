@@ -15,7 +15,7 @@ result.
 | `src/styles/_palettes.scss` | The color configuration as Sass maps, for the primitives and the semantic tokens | generated |
 | `src/styles/primitives.scss` | L1 primitive tokens, including the hue of every palette and every intent color | maintained |
 | `src/styles/semantic.scss` | L2 semantic tokens and the palette and mode switching | maintained |
-| `src/styles/channel.scss` | L4 channel tokens: the single property each variant and state owns | maintained |
+| `src/styles/channel.scss` | L4 channel tokens: the properties each variant and state owns | maintained |
 | `src/styles/helpers.scss` | The reset, layout helpers and the reduced-motion rule | maintained |
 | `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, interactive elements, component levels, functions and categories | maintained |
 | `src/components/prelude.dhall` | Definitions the schemas share | maintained |

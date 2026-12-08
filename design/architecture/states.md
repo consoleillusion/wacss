@@ -4,7 +4,7 @@ A state is a condition a component can be in. For each property in the
 state's channel, a rule sets the component's L3 slot for that property to
 `var(--<state>-<property>)`. There are no state tokens and no state in an L3
 token name. The shipped defaults give each state exactly one channel, one
-CSS property it owns; a library user can change that in `channel.scss`
+CSS property it owns (each variant has two); a library user can change that in `channel.scss`
 ([choosing your own channels](#channels:choosing)).
 
 ## The vocabulary

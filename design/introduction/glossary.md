@@ -32,7 +32,7 @@ group as a whole.
   ("Token", "Level", "Primitive token (L1)", [A quantized value: a literal on one of a few scales — space, type, radius, border, depth, motion or hue. It belongs to no component. Hues come from the color configuration; the rest are hand-written.]),
   ("Token", "Level", "Semantic token (L2)", [A default that components can reference: a design decision that holds across the library, named for its meaning, never for a CSS property, and never for or specific to one component. The palette's colors are written from the color configuration; the rest are hand-written.]),
   ("Token", "Level", "Component token (L3)", [A component default: a generated token named `--<component>-<property>`, one for every styled property of a component, part or pseudo-element, whose value references the L2 default its schema chose. No variant or state appears in its name.]),
-  ("Token", "Level", "Channel token (L4)", [A hand-written token named `--<condition>-<property>` in `channel.scss`: what one variant or state does to one CSS property. The one-channel-per-condition map is a default that a library user can remap or extend.]),
+  ("Token", "Level", "Channel token (L4)", [A hand-written token named `--<condition>-<property>` in `channel.scss`: what one variant or state does to one CSS property. The shipped map, two channels per variant and one per state, is a default that a library user can remap or extend.]),
   ("Component", "", "Element component", [A component selected by element name.]),
   ("Component", "", "Class component", [A component selected by a single class.]),
   ("Component", "", "Child", [A component given to another component as data, `{ component, data }`. A Table's cell, a Card's figure and an Accordion's section may each be one.]),
