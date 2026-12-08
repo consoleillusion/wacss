@@ -21,22 +21,22 @@ const vocabulary = tokens.vocabulary as {
 };
 
 const pathOf = (title: string) => {
-  /** Purpose: the URL of a component's page, /component/ and its name in kebab case. */
+  /** The URL of a component's page, /component/ and its name in kebab case. */
   return `/component/${title.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
 };
 
 const words = (items: string[]) => {
-  /** Purpose: join items as a sentence does: a, b and c. */
+  /** Join items as a sentence does: a, b and c. */
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 };
 
 const prose = (heading: string | undefined, paragraphs: string[] = [], level = "2", links?: { href: string; label: string }[]): Item => {
-  /** Purpose: a Prose item. */
+  /** A Prose item. */
   return { component: "Prose", data: { ...(heading ? { heading, level } : {}), paragraphs, ...(links ? { links } : {}) } };
 };
 
 const table = (columns: [string, string][], rows: Record<string, string>[]): Item => {
-  /** Purpose: a Table item from [key, label] pairs and rows. */
+  /** A Table item from [key, label] pairs and rows. */
   return { component: "Table", data: { columns: columns.map(([key, label]) => ({ key, label })), rows } };
 };
 
@@ -50,7 +50,7 @@ const themeSwitcher: Item = {
 
 const sample = (title: string): Item => {
   /**
-   * Purpose: one instance of a component with its sample data. A ThemeSwitcher is given the
+   * One instance of a component with its sample data. A ThemeSwitcher is given the
    * themes and palettes wacss ships; a Page is the document's body and cannot be shown inside
    * another page, so it is described instead.
    */
@@ -95,14 +95,14 @@ const gridPage = (): Page => ({
 });
 
 const componentPage = (title: string): Page => {
-  /** Purpose: a component's page, in the order of its chapter in the book. */
+  /** A component's page, in the order of its chapter in the book. */
   const s = components[title];
   const list = (key: string): any[] => s[key] ?? [];
   const channelNames = (condition: string): string[] =>
     ((s.channels as Record<string, string[]>)[condition] ?? []).map((p) => `--${condition}-${p}`);
   const isChild = (a: any) => a && typeof a === "object" && "component" in (a.properties ?? {});
   const typeCell = (a: any, required: boolean) => {
-    /** Purpose: an argument's type, its choices or shape, then its default and whether it is required. */
+    /** An argument's type, its choices or shape, then its default and whether it is required. */
     let t = a.enum ? a.enum.join(" · ") : isChild(a) && a.type === "object" ? "{ component, data }"
       : Array.isArray(a.type) ? a.type.join(" or ") : a.type ?? "any";
     if (a.default !== undefined) t += `; ${typeof a.default === "object" ? JSON.stringify(a.default) : a.default}`;

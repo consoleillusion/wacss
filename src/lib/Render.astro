@@ -24,7 +24,7 @@ const modules = import.meta.glob<{ default: any }>(["../components/*/*.svelte", 
 const { items = [] } = Astro.props as { items?: Item[] };
 
 const find = (title: string) => {
-  /** Purpose: the component a title names, or undefined. */
+  /** The component a title names, or undefined. */
   if (!/^[A-Z][A-Za-z0-9]*$/.test(title)) return undefined;
   return (modules[`../components/${title}/${title}.svelte`] ?? modules[`../components/${title}/${title}.astro`])?.default;
 };

@@ -11,7 +11,7 @@ import Render, { type Item } from "../lib/Render.astro";
 type SitePage = { title: string; description: string; header: Item[]; main: Item[] };
 
 export function getStaticPaths() {
-  /** Purpose: one route for each page in the site's JSON. */
+  /** One route for each page in the site's JSON. */
   return Object.entries(site.pages).map(([path, page]) => ({ params: { path: path.slice(1) }, props: { page } }));
 }
 

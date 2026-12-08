@@ -86,12 +86,12 @@ const themes = (await load("themes.dhall", { base: STYLES, formats: ["dhall"] })
 
 const themeCss = (): { faces: string; rules: string } => {
   /**
-   * Purpose: check the theme configuration and write its font faces and one rule per theme.
+   * Check the theme configuration and write its font faces and one rule per theme.
    * A theme's rule is on :root:where([data-theme]), so it outranks the default tokens by
    * order alone and a data-palette rule, which is more specific, still chooses the palette.
    */
   const fail = (msg: string) => {
-    /** Purpose: stop the build with a message naming the configuration. */
+    /** Stop the build with a message naming the configuration. */
     throw new Error(`themes.dhall: ${msg}`);
   };
   const names = themes.themes.map((t) => t.name);
@@ -115,7 +115,7 @@ const themeCss = (): { faces: string; rules: string } => {
 };
 
 const copyFonts = async () => {
-  /** Purpose: copy every bundled font file beside the stylesheet, where its url() points. */
+  /** Copy every bundled font file beside the stylesheet, where its url() points. */
   for (const f of themes.themes.flatMap((t) => t.fonts)) {
     const to = `${DIST}fonts/${f.file}`;
     await mkdir(to.slice(0, to.lastIndexOf("/")), { recursive: true });

@@ -41,7 +41,7 @@ const classes = ["filter-grid", variant === "tertiary" ? "" : variant, className
 <script>
   type Change = { name: string; value: string };
   const bind = () => {
-    /** Purpose: filter each FilterGrid's figures by the choices of its own controls. */
+    /** Filter each FilterGrid's figures by the choices of its own controls. */
     for (const grid of document.querySelectorAll<HTMLElement>("[data-filter-grid]")) {
       if (grid.dataset.bound) continue;
       grid.dataset.bound = "true";
