@@ -51,7 +51,7 @@ and flows down the levels. Nothing else holds a color value.
 1. **L2, the colors in use.** `--color-<color>`, which the mode
    points at `--color-<color>-dark` or `--color-<color>-light`.
 1. **Everything else** refers to `--color-<color>`: the colors
-   derived from them (`--color-ring`, `--selection`), the tints, the
+   derived from them (`--color-ring`, `--selection`), the
    charts, the L4 channel tokens, and the component slots.
 
 Color reaches a component through its background slot and its channels.
@@ -65,9 +65,7 @@ given to the background slot, not a variant. There are no
 tokens between `--color-<color>` and the component's own slot, and no
 per-component color role maps. A library user can change which color a
 variant uses by editing `channel.scss`
-([choosing your own channels](#channels:choosing)). A component that
-wants an intent color washed into the base, such as a Notice, mixes it in
-its own `values` entry.
+([choosing your own channels](#channels:choosing)).
 
 Text and borders are not palette colors, and no token above a component
 holds them: a text color depends on what the text sits on, which only the
