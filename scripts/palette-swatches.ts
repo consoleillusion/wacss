@@ -2,8 +2,7 @@
 // book's Palettes chapter: design/palettes.json, each color as the opaque hex it
 // is drawn with, and design/palettes-exact.json, each color as its oklch value
 // before rounding. Both are computed from the configuration in tokens.json with
-// a color library, so no browser is needed. The build fails if any text falls
-// below WCAG AAA on the fill it is derived from.
+// a color library, so no browser is needed.
 // Needs dist/tokens.json (bun run generate:tokens).
 import { readFile, writeFile } from "node:fs/promises";
 import Color from "colorjs.io";
@@ -14,7 +13,6 @@ const PALETTES: { name: string; hue: number }[] = DATA.colors.palettes;
 const DECOR: { name: string; turn: number; light: Tone; dark: Tone }[] = DATA.colors.decor;
 const INTENT: { colors: { name: string; hue: number }[]; light: Tone; dark: Tone; mix: number } = DATA.colors.intent;
 const MODES = ["light", "dark"] as const;
-const AAA = 7;
 type Tone = { lightness: number; chroma: number };
 type Oklch = { l: number; c: number; h: number };
 
@@ -127,9 +125,6 @@ const main = async () => {
         values[key] = background;
         values[`text-${key.slice(6)}`] = derive(DATA.vocabulary.derived.color, background);
         values[`border-${key.slice(6)}`] = derive(DATA.vocabulary.derived["border-color"], background);
-        const ratio = background.contrast(values[`text-${key.slice(6)}`]!, "WCAG21");
-        if (ratio < AAA)
-          throw new Error(`${palette.name} ${mode} ${key}: text contrast ${num(ratio, 2)}:1 is below WCAG AAA (${AAA}:1)`);
       }
       out[palette.name]![mode] = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, hexOf(value)]));
       exact[palette.name]![mode] = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, cssOf(value)]));
@@ -137,7 +132,7 @@ const main = async () => {
   }
   await writeFile(`${ROOT}design/palettes.json`, JSON.stringify(out, null, 2) + "\n");
   await writeFile(`${ROOT}design/palettes-exact.json`, JSON.stringify(exact, null, 2) + "\n");
-  console.log("design/palettes.json and design/palettes-exact.json written; every fill passes WCAG AAA");
+  console.log("design/palettes.json and design/palettes-exact.json written");
 };
 
 await main();

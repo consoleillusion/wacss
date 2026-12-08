@@ -148,8 +148,7 @@ derived from the palette:
 WCAG 2.2 AAA asks for 7:1 between text and what it sits on. The table
 gives, for each color, the contrast between a fill of it and the text a
 component makes on it, the lowest across the palettes, as the
-stylesheet renders them. `bun run palette-swatches` fails if any ratio
-falls below 7:1.
+stylesheet renders them.
 
 <!--raw-typst
 #table(

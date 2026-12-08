@@ -120,7 +120,6 @@
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
-- [ ] Contrast check in `bun run build` (today `palette-swatches` checks it, and only `build:book` runs it)
 - [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
 - [ ] Remaining layout helpers if needed (sidebar, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
