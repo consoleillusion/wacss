@@ -82,8 +82,8 @@ unless a theme raises it, so its text lines up with the band's edge;
 Nothing that labels is drawn as a box. An eyebrow above a heading is small
 text in the accent, `--font-size-eyebrow` at `--font-weight-eyebrow`. An
 introduction beneath a page's main heading is one step larger than body
-text, `--font-size-lede`. A media block's icon sits on a soft wash of the
-accent, `--color-wash`, without a border, and its heading is set at the
+text, `--font-size-lede`. A media block's icon sits on the surface color,
+`--color-surface`, without a border, and its heading is set at the
 lede size, a step below the heading of the band it is in. Links in a
 navigation bar are not underlined; links in running text are.
 

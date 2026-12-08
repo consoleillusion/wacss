@@ -2,7 +2,7 @@ let P = ../prelude.dhall
 
 in  { title = "Hero"
     , type = "object"
-    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a color or over a photograph; its background slot and wash keep its text readable."
+    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a color or over a photograph; its background slot and overlay keep its text readable."
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"

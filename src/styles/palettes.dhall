@@ -68,7 +68,7 @@ in  { palettes =
             , dark = { lightness = 0.20, chroma = 0.0015 }
             }
           , { name = "accent"
-            , use = "For components that are meant to draw focus. The color the palette is named for, deep in light mode and light in dark, so it stands clear of the page: the focus ring, a checked control, a selected segment and a link in code. The secondary variant takes a soft wash of it, not the color itself."
+            , use = "For components that are meant to draw focus. The color the palette is named for, deep in light mode and light in dark, so it stands clear of the page: the focus ring, a checked control, a selected segment, a link in code and the fill of the secondary variant."
             , turn = 0
             , light = { lightness = 0.60, chroma = 0.085 }
             , dark = { lightness = 0.8, chroma = 0.075 }

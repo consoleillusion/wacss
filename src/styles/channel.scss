@@ -9,8 +9,7 @@
 :root {
   // Variants. Tertiary is the default and needs no class; it is the quiet surface fill.
   --tertiary-background-color: var(--color-surface);
-  // Secondary is a soft wash of the accent on the surface, never the saturated accent itself.
-  --secondary-background-color: var(--color-wash);
+  --secondary-background-color: var(--color-accent);
   --primary-background-color: var(--color-pop);
   --positive-background-color: var(--color-positive);
   --warning-background-color: var(--color-warning);

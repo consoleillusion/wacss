@@ -107,7 +107,7 @@ receives ([children](#schema:children)). Card's `figure` and
 <!--raw-typst <using:variants> -->
 The `variant` argument selects one of the variants the component
 declares; the default variant, `tertiary`, adds no class and uses the
-surface fill. The other variants are `secondary` (a soft wash of the accent), `primary` (the pop)
+surface fill. The other variants are `secondary` (the accent), `primary` (the pop)
 and the intent variants. A variant sets the component's slots
 from its channel; it does not select a separate set of tokens. States are
 never passed as styling. They follow from the element's real condition:

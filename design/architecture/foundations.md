@@ -58,7 +58,7 @@ Color reaches a component through its background slot and its channels.
 With the shipped defaults, the default variant's slot,
 `--<component>-background-color`, takes `--tertiary-background-color`,
 which is `--color-surface`; a non-default variant rule sets the same slot
-from its channel, such as `--secondary-background-color: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface))`
+from its channel, such as `--secondary-background-color: var(--color-accent)`
 or `--primary-background-color: var(--color-pop)`. The intent variants take
 their intent colors. A dark fill, such as one under a photograph, is a value
 given to the background slot, not a variant. There are no
