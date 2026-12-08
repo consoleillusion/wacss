@@ -80,10 +80,13 @@ adds no second token, because it uses the component's `color` slot:
 1. If the default variant declares a channel for `p`, that channel token:
    the base value of a slot with a default-variant channel comes from the
    channel, even though the default variant has no rule of its own.
-1. For a color property other than `background-color`, the `derived` template from
-   `vocabulary.dhall`, with `{background}` replaced by the target's own
-   background token when it has one, otherwise the component's, otherwise
-   `var(--color-base)`; or its L2 color default if no template exists.
+1. For a property with a `derived` template in `vocabulary.dhall`
+   (`color`, `text-decoration-color` and `border-color`), that template, with
+   `{background}` replaced by the target's own background token when it has
+   one, otherwise the component's; and by `var(--color-base)` when neither
+   has one or the schema's value of that background is `transparent`.
+
+A property that none of these gives stops the build ([checks](#schema:checks)).
 
 The token name holds no variant or state. A derived color token therefore
 references the component's own background slot. A custom property's
@@ -149,20 +152,24 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 --button-box-shadow: var(--box-shadow-rest);  /* the schema's value, an L2 default */
 
 /* CSS: the base rule reads the slots */
-:where(button, a[data-button-root]) {
+:where(button:not(.chip, [class^="lc-"]), a[data-button-root]) {
   background-color: var(--button-background-color);
   color: var(--button-color);
   box-shadow: var(--button-box-shadow);
 }
-/* CSS: a variant redeclares its slot from its channel; derived text follows it */
-:where(button, a[data-button-root]):where(.secondary) {
+/* CSS: a variant redeclares its slot from its channel, and the derived colors made from it */
+:where(button:not(.chip, [class^="lc-"]), a[data-button-root]):where(.secondary) {
   --button-background-color: var(--secondary-background-color);
+  --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
+  --button-border-color: oklch(from var(--button-background-color) calc(l + (1 - 2 * l) * 0.15) c h);
 }
-:where(button, a[data-button-root]):where(.primary) {
+:where(button:not(.chip, [class^="lc-"]), a[data-button-root]):where(.primary) {
   --button-background-color: var(--primary-background-color);
+  --button-color: oklch(from var(--button-background-color) clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9);
+  --button-border-color: oklch(from var(--button-background-color) calc(l + (1 - 2 * l) * 0.15) c h);
 }
 /* CSS: the state redeclares a different slot, so hover and focus coexist */
-:where(button, a[data-button-root]):where(:is(a[href], button, …):hover) {
+:where(button:not(.chip, [class^="lc-"]), a[data-button-root]):where(:is(a[href], button, …):hover) {
   --button-box-shadow: var(--hover-box-shadow);
 }
 ```
@@ -170,8 +177,10 @@ For a button that declares `tertiary`, `secondary`, `primary` and the state
 The base rule reads these slots, so redeclaring one on the element changes
 the computed property. There is no `--button-secondary-background-color`,
 no `--button-primary-background-color-hover` and no hover rule for each
-variant. The text color is made from `--button-background-color`, so it
-changes with `secondary` and `primary` without another token. Hover changes
+variant. The text and border colors are made from `--button-background-color`;
+each variant rule declares them again, on the element where the variant's
+fill is in effect, so they follow `secondary` and `primary` without a token
+of their own. Hover changes
 the `box-shadow` slot, leaving `background-color` and the focus `outline`
 alone.
 
