@@ -17,7 +17,7 @@ result.
 | `src/styles/semantic.scss` | L2 semantic tokens and the palette and mode switching | maintained |
 | `src/styles/channel.scss` | L4 channel tokens: the single property each variant and state owns | maintained |
 | `src/styles/helpers.scss` | The reset, layout helpers and the reduced-motion rule | maintained |
-| `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, color properties, interactive elements, component levels, functions and categories | maintained |
+| `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, interactive elements, component levels, functions and categories | maintained |
 | `src/components/prelude.dhall` | Definitions the schemas share | maintained |
 | `src/components/<Name>/schema.dhall` | One component's contract | maintained |
 | `src/components/<Name>/<Name>.svelte` or `.astro` | The component itself | maintained |

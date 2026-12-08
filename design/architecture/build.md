@@ -26,7 +26,8 @@
 -->
 
 There are no checks and no tests. The token hierarchy is verified by
-inspecting it on the demo site's design page.
+inspecting it in the token graph on each component's page of the demo site
+([the token graph](#page-component-single:graph)).
 
 ## Outputs
 <!--raw-typst <build:outputs> -->

@@ -69,9 +69,7 @@ schema.
 Typst reads the evaluated data rather than Dhall itself. The book takes
 the components from `dist/tokens.json`, where the generator lists every
 folder in `src/components` that has a schema; their chapters are in name
-order. The demo site lists them the same way. The book stops with a
-message when a state has no entry in `stateEffects`, when `usage` is empty,
-or when a schema's title differs from the name it is listed under.
+order. The demo site lists them the same way.
 
 ## The shared vocabulary
 <!--raw-typst <schema:vocabulary> -->
@@ -85,9 +83,7 @@ display, input and action; and the categories, each with what makes a
 component one. There are no color roles and no per-component role maps: the
 visual value of a variant comes from its channel token in
 `src/styles/channel.scss`. The generator, this book and the demo site all
-read the vocabulary, so none keeps a list of its own. The build stops with
-a message when a schema names a variant, a state, a level, a function or a
-category that is not in it.
+read the vocabulary, so none keeps a list of its own.
 
 ## An example
 <!--raw-typst <schema:example> -->

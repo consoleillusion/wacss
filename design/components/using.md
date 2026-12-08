@@ -124,8 +124,9 @@ Variant and state rules set that slot from a shared L4 channel token,
 `--<variant>-<property>` or `--<state>-<property>`; there is no token named
 for a variant × state pair. These names are listed so the hierarchy can be
 read; they are customised through the L1, L2 and L4 tokens they are made
-from ([customising](#customising)). The demo
-site's design page shows every one of them in context.
+from ([customising](#customising)). Each component's
+page on the demo site shows them in its token graph
+([the token graph](#page-component-single:graph)).
 
 ## More to come
 <!--raw-typst <using:more> -->

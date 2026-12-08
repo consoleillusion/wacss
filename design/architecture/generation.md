@@ -19,7 +19,7 @@ implementation is `src/lib/generateTokens.ts`, driven by
    and copy the font files to `dist/fonts`.
 1. Load the shared vocabulary, `src/components/vocabulary.dhall`: the
    variants, the states with their selectors and pointer flags, the `derived`
-   templates, the interactive elements, the color properties, the component
+   templates, the interactive elements, the component
    levels, functions and categories ([the shared vocabulary](#schema:vocabulary)).
 1. Compile `primitives.scss`, `semantic.scss`, `channel.scss` and
    `helpers.scss` to CSS.
