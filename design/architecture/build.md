@@ -52,7 +52,7 @@ by inspecting it on the demo site's design page.
 | `dist/site.json` | The demo site as one JSON document ([the site as data](#demo:data)) |
 | `public/tokens.json` | A copy of `dist/tokens.json`, served beside the demo site for the TokenGraph |
 
-The demo site is built by Astro with Vite. Two of its dependencies
+The demo site is built by Astro with Vite. Three of its dependencies
 need telling apart: bits-ui, @xyflow/svelte and LayerChart are left out
 of Vite's dependency pre-bundling, and LayerChart and its
 @layerstack helpers are bundled into the server build
