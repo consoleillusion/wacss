@@ -46,8 +46,8 @@ The defaults are: every variant owns `background-color`; hover owns
 `box-shadow`; focus owns `outline`; active owns `transform`; open owns
 `rotate`; current owns `font-weight`; disabled owns `opacity`; and
 buffering owns `filter`. `static` has no channel — it is the base value in
-the component's L3 token. The variant values are surface, accent, pop, the
-intent colors and black ([variants](#variants)); the state values are the
+the component's L3 token. The variant values are surface, accent, pop and the
+intent colors ([variants](#variants)); the state values are the
 ring, the press, the turn, the heavier text, the fade and the desaturation
 ([states](#states)).
 
