@@ -12,6 +12,7 @@ component ([channels](#channels)).
 | L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | hand-written; the hues from `palettes.dhall` |
 | L2 semantic | `--<name>` | `--color-accent`, `--font-size-heading` | hand-written; the colors from `palettes.dhall` |
 | L3 component-property | `--<component>-<property>` | `--button-background-color` | generated, one per themable property |
+| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Each level has one job:
 
@@ -30,7 +31,6 @@ Each level has one job:
   or a CSS keyword such as `none` or `transparent`. The value is generated
   from the component's schema; the generator never picks a default the
   schema did not choose.
-| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Color enters at the top, in `palettes.dhall`, and reaches a component
 through L1 hues, the L2 colors and the component's own background slot; text
