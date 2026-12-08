@@ -4,7 +4,7 @@
 
 - The book (`design/index.typ` and its Markdown chapters, one folder per part) is the specification. Build only what it states; when something it needs is not stated, ask before adding it.
 - A component shows another component only by receiving it as data, `{ component, data }`. Inner elements that are not components are plain HTML, styled by element components and inheritance and arranged with layout helpers. There are no part components and no descendant rules.
-- The build stops only where the CSS it writes would be broken. Add no other checks, rules or tests.
+- No check or test is written by hand. A check or test may exist only if it is generated deterministically from the spec; there are none today.
 - Verify work by looking at it: the demo site in a browser, the book as rendered pages.
 
 ## Done

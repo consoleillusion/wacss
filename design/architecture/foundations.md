@@ -31,7 +31,7 @@ and flows down the levels. Nothing else holds a color value.
    mode; and the intent colors (positive, warning, danger, informational),
    each with its fixed hue and use, and one lightness, chroma and mix with
    the prima's complement for them all in each mode. The token generator
-   checks it and writes it to
+   writes it to
    `src/styles/_palettes.scss` as Sass maps, which the primitives and
    the semantic tokens read; the book writes its Palettes chapter from it
    ([palettes](#palettes)), and the demo lists its palettes from it.

@@ -138,8 +138,7 @@ the tokens, the demo and the Palettes chapter follow.
    `{ component, data }`, and loaded by title ([children](#schema:children));
    inner elements that are not components are plain HTML, arranged with
    layout helpers.
-1. Run `bun run generate:tokens`. Fix anything the checks report. The
-   component then appears in the book, in the demo and in every list of
+1. Run `bun run generate:tokens`. The component then appears in the book, in the demo and in every list of
    components, which all read the generator's list; give it sample data in
    `src/site/samples.json` for its demo instance.
 

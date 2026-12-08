@@ -14,8 +14,7 @@ in a logical order, and focus is always visible. Informative images carry
 alternative text, errors are announced and tied to their fields, and no
 information is carried by color or motion alone. Text can be enlarged
 without breaking layouts, and a reduced-motion preference removes
-animation entirely. Automated checks are a floor, not a finish: components
-are also tested with assistive technology.
+animation entirely.
 
 ## How the architecture helps
 <!--raw-typst <usability:architecture> -->

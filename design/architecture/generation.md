@@ -8,18 +8,12 @@ implementation is `src/lib/generateTokens.ts`, driven by
 
 ## Inputs
 <!--raw-typst <generation:inputs> -->
-1. Load the color configuration, `src/styles/palettes.dhall`. Check that
-   there is at least one palette, that no name appears twice, that every
-   name is lowercase letters, digits and hyphens, and that every hue is below
-   360. Write it to `src/styles/_palettes.scss` as four Sass maps: the
+1. Load the color configuration, `src/styles/palettes.dhall`, and write it to `src/styles/_palettes.scss` as four Sass maps: the
    palettes' hues, the decor colors (each with its turn and its lightness
    and chroma per mode), the intent colors' hues, and the intent
    colors' lightness and chroma per mode. The primitives and the semantic
    tokens read these maps ([the color hierarchy](#foundations:color)).
-1. Load the theme configuration, `src/styles/themes.dhall`. Check that
-   there is at least one theme, that no name appears twice, that every name
-   is lowercase letters, digits and hyphens, that every default palette is
-   one of the palettes, and that every font file exists. Write a font face
+1. Load the theme configuration, `src/styles/themes.dhall`. Write a font face
    for each font file, before the token layer, and one rule per theme in the
    token layer after the semantic tokens ([choosing a theme](#foundations:theme)),
    and copy the font files to `dist/fonts`.
@@ -77,7 +71,8 @@ adds no second token, because it uses the component's `color` slot:
 1. The schema's `values` entry for the property slot, if it has one: the component
    chooses which semantic token its slot refers to, such as
    `var(--font-size-heading)` for a Stat's number.
-1. If the default variant declares a channel for `p`, that channel token:
+1. If the component declares the default variant and that variant has a
+   channel for `p`, that channel token:
    the base value of a slot with a default-variant channel comes from the
    channel, even though the default variant has no rule of its own.
 1. For a property with a `derived` template in `vocabulary.dhall`
@@ -86,7 +81,9 @@ adds no second token, because it uses the component's `color` slot:
    one, otherwise the component's; and by `var(--color-base)` when neither
    has one or the schema's value of that background is `transparent`.
 
-A property that none of these gives stops the build ([checks](#schema:checks)).
+A property that none of these gives takes the L2 token named after it,
+`var(--<property>)`, when `semantic.scss` defines one, and otherwise
+`currentColor`.
 
 The token name holds no variant or state. A derived color token therefore
 references the component's own background slot. A custom property's
@@ -193,12 +190,3 @@ component's record lists its variants, states and the properties it uses
 from each condition's channels. These records are written to
 `dist/tokens.json` ([outputs](#build:outputs)).
 
-## Checks
-<!--raw-typst <generation:checks> -->
-The build stops, naming the component, only where the CSS it would write
-would be broken: a schema whose title differs from its folder, a missing
-default variant, an unknown variant or state, and a themable property with
-no schema value, no derived template and no channel on the default
-variant. There is no fallback to a token named after the property: a
-property the schema gives no value would have nothing to refer to. Everything else is left to the person choosing the
-tokens and channels ([checks](#schema:checks)).

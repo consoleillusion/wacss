@@ -3,11 +3,11 @@
 ## Commands
 <!--raw-typst <build:commands> -->
 
-<!-- What each script in package.json does. The table is written from package.json, so a script -->
-<!-- without a description here, or a description without a script, stops the book. -->
+<!-- What each script in package.json does. The table is written from package.json: a script -->
+<!-- without a description here has an empty cell, and a description without a script is not shown. -->
 <!--raw-typst
 #let does = (
-  "generate:tokens": [Check `palettes.dhall` and write it to `src/styles/_palettes.scss`, compile the styles, check every schema against the vocabulary, generate L3 tokens and CSS, and write `dist/`. `_palettes.scss` is generated and not kept in the repository.],
+  "generate:tokens": [Write `palettes.dhall` to `src/styles/_palettes.scss`, compile the styles, generate L3 tokens and CSS, and write `dist/`. `_palettes.scss` is generated and not kept in the repository.],
   "generate:site": [Write the demo site as one JSON document, `dist/site.json`, from `dist/tokens.json` and `src/site/samples.json`, and copy `dist/tokens.json` to `public/tokens.json` for the TokenGraph (#link(<demo:data>)[the site as data]). Neither file is kept in the repository],
   "dev": [Generate the tokens and the site, then serve the demo site],
   "build": [Generate the tokens and the site, then build the demo site into `demo-dist/`],
@@ -18,28 +18,15 @@
 )
 -->
 <!--raw-typst
-#let missing = scripts.keys().filter(k => k not in does)
--->
-<!--raw-typst
-#let extra = does.keys().filter(k => k not in scripts)
--->
-<!--raw-typst
-#if missing.len() > 0 { panic("package.json scripts without a description: " + missing.join(", ")) }
--->
-<!--raw-typst
-#if extra.len() > 0 { panic("descriptions of scripts not in package.json: " + extra.join(", ")) }
--->
-<!--raw-typst
 #table(
   columns: 2,
   [Command], [Does],
-  ..scripts.keys().map(k => (raw("bun run " + k + if k == "globe-relief" { " <planet.jpeg>" } else { "" }), does.at(k))).flatten(),
+  ..scripts.keys().map(k => (raw("bun run " + k + if k == "globe-relief" { " <planet.jpeg>" } else { "" }), does.at(k, default: []))).flatten(),
 )
 -->
 
-There is no separate verification step and there are no tests: the
-schema checks run as part of generation, and the token hierarchy is
-verified by inspecting it on the demo site's design page.
+There are no checks and no tests. The token hierarchy is verified by
+inspecting it on the demo site's design page.
 
 ## Outputs
 <!--raw-typst <build:outputs> -->

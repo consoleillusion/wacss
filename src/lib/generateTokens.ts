@@ -41,7 +41,6 @@ export type Vocabulary =
 { variants: { name: string; meaning: string }[]
 , states: State[]
 , interactive: string
-, colorProperties: string[]
 , derived: Record<string, string>
 };
 
@@ -69,10 +68,6 @@ export const stateSelector = (vocabulary: Vocabulary, state: string) => {
   const s = vocabulary.states.find((x) => x.name === state)!;
   return s.pointer ? `:is(${vocabulary.interactive})${s.selector}` : s.selector;
 };
-
-/** Whether a property is one of the colors derived from the component's background. */
-const isColor = (vocabulary: Vocabulary, property: string) =>
-  vocabulary.colorProperties.includes(property);
 
 // ---------------------------------------------------------------------------
 // Names and channels
@@ -120,7 +115,8 @@ export const refsOf = (value: string): string[] =>
 const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: Target, p: string, l2: Declarations, channels: Channels): string => {
   /**
    * The L3 value of a themable property: the schema's value, the default variant's channel, or
-   * a color derived from the component's own background. The check above guarantees one.
+   * a color derived from the component's own background; otherwise the L2 token named after
+   * the property, or currentColor.
    */
   const own = meta.values?.[propertyOf(t, p)];
   if (own) return own;
@@ -141,29 +137,6 @@ const baseValue = (vocabulary: Vocabulary, meta: Schema, targets: Target[], t: T
 };
 
 // ---------------------------------------------------------------------------
-// Checks: only conditions without which the generated CSS would be broken
-// ---------------------------------------------------------------------------
-
-const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels: Channels) => {
-  /** Fail when a generated token or rule would have nothing to refer to. */
-  const fail = (msg: string) => {
-    /** Stop the build with a message naming the component. */
-    throw new Error(`${meta.title}: ${msg}`);
-  };
-  if (!meta.variants.includes(defaultVariant(vocabulary))) fail(`variants must include ${defaultVariant(vocabulary)}`);
-  const defaultChannels = channels[defaultVariant(vocabulary)] ?? {};
-  for (const t of targetsOf(meta))
-    for (const p of t.themeableProperties) {
-      // Every slot needs a value its schema chose: there is no default named after the property.
-      if (defaultChannels[p] || meta.values?.[propertyOf(t, p)]) continue;
-      if (isColor(vocabulary, p) && vocabulary.derived[p]) continue;
-      fail(`no channel or value for ${propertyOf(t, p)}`);
-    }
-  for (const s of meta.states)
-    if (!vocabulary.states.some((x) => x.name === s)) fail(`unknown state ${s}`);
-};
-
-// ---------------------------------------------------------------------------
 // Generation
 // ---------------------------------------------------------------------------
 
@@ -173,7 +146,6 @@ const rule = (selector: string, decls: Declarations) =>
 
 export const generateComponent = (meta: Schema, l2: Declarations, channelDecls: Declarations, vocabulary: Vocabulary) => {
   /** Produce one component's L3 tokens, its channel usage, and the CSS that consumes them. */
-  check(meta, l2, vocabulary, channelMap(channelDecls));
   const channels = channelMap(channelDecls);
   const c = meta.name;
   const base = meta.element ? `:where(${meta.element.join(", ")})` : `.${c}`;

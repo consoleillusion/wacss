@@ -53,9 +53,7 @@ after it define how tokens and rules are generated.
 <!--raw-typst <overview:build> -->
 `bun run generate:tokens` compiles the four SCSS sources, reads their
 tokens, loads every component schema, generates every component's L3 tokens
-and CSS, and writes `dist/`. It stops, naming the component and the
-problem, only where the CSS it would write would be broken
-([checks](#schema:checks)). It enforces no other rule, and wacss has
+and CSS, and writes `dist/`. It has no checks, and wacss has
 no test suite: what the library should do is stated in this book, and is
 verified by looking at the demo site. The complete
 procedure is specified in [generation](#generation) and

@@ -78,8 +78,7 @@ or when a schema's title differs from the name it is listed under.
 `src/components/vocabulary.dhall` holds what every schema draws on: the
 variants, in order, with `tertiary` first as the default and a sentence on
 what each is for; the states, in rule order, with their selectors, pointer
-flags and meanings; `interactive`, the elements a person can act on;
-`colorProperties`, the CSS properties treated as colors; the `derived`
+flags and meanings; `interactive`, the elements a person can act on; the `derived`
 templates by which a component makes its text, underline and border from
 its background; the levels, from primitive to block; the functions,
 display, input and action; and the categories, each with what makes a
@@ -147,19 +146,3 @@ font and `em` lengths. They are arranged with layout helpers
 its descendants, and nothing inside a component is a component of its
 own unless it is given as data.
 
-## Checks
-<!--raw-typst <schema:checks> -->
-The build stops with a message only where the generated CSS would
-otherwise be broken:
-
-1. The title differs from the folder name. Components are found by
-   title, so the component could not be loaded.
-1. `variants` lacks the default variant, `tertiary`. The base slot would
-   have no default-variant channel and no classless rule.
-1. A variant or a state is not in the vocabulary. There would be no place
-   for it in rule order, or no selector for it.
-1. A themable property has no schema value, no derived
-   template and no channel on the default variant. Its L3 token would refer
-   to a value that does not exist.
-1. A level, a function or a category is not in the shared vocabulary. It
-   would have no place in the demo's filters or the book's tables.
