@@ -105,7 +105,7 @@ The theme is then selected with `data-theme="<theme>"`.
    Japanese, its hue and a description. The first entry is the default.
 1. Run `bun run generate:tokens`, which declares its hue and its
    `data-palette` rule, and `bun run palette-swatches`. The demo's palette
-   selector, the token export and the book's palette pages all read the
+   selector and the book's palette pages both read the
    list, so the palette appears in each.
 1. Read its contrast in the Palettes chapter's legibility table, and confirm that
    its accent and pop stand clear of the intent colors.
