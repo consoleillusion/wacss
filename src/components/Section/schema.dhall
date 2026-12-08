@@ -6,10 +6,11 @@ in  { title = "Section"
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"
-    , variants = [ "tertiary" ]
+    , variants = [ "tertiary", "primary" ]
     , states = [ "static" ]
     , themeableProperties =
       [ "background-color"
+      , "background-image"
       , "color"
       , "border-color"
       , "border-width"
@@ -29,7 +30,7 @@ in  { title = "Section"
     , values.padding-block = "var(--padding-band-block)"
     , values.padding-inline = "0"
     , values.gap = "var(--gap-intro)"
-    , values.description-color = "color-mix(in oklch, var(--section-color) var(--ink-soft), transparent)"
+    , values.description-color = "color-mix(in oklch, currentColor var(--ink-soft), transparent)"
     , values.description-font-size = "var(--font-size-lede)"
     , values.border-radius = "var(--border-radius-corner)"
     , values.box-shadow = "var(--box-shadow-rest)"
@@ -42,7 +43,6 @@ in  { title = "Section"
     , structuralProperties.static =
       { display = "block"
       , `border-style` = "solid"
-      , `background-image` = "var(--section-wash, none)"
       , `background-position` = "center"
       , `background-size` = "cover"
       }
@@ -76,7 +76,9 @@ in  { title = "Section"
       //  { `as` =
                   P.choice [ "section", "div", "article" ] "section"
               //  { description = "The band's root element." }
-          , wash = P.described "A CSS image, such as a gradient, laid over the band's color. Passed as data, not as a styling class."
+          , variant =
+                  P.choice [ "tertiary", "primary" ] "tertiary"
+              //  { description = "Its emphasis." }
           , title = P.described "The band's heading."
           , text = P.described "A line beneath the heading."
           , actions =
@@ -90,7 +92,7 @@ in  { title = "Section"
               }
           }
     , details =
-      [ "The band spans the page; a center helper keeps its content to the reading measure. It sits on the near-neutral surface, never on a saturated fill; an optional wash, given as data, lays a gradient or picture over it. A call to action is a Section with actions, centered, whose color comes only from its primary Button."
+      [ "The band spans the page; a center helper keeps its content to the reading measure. Its fill is the surface, or the pop when it takes the primary emphasis, and its text is derived from that fill. Its background-image, none by default, lays a gradient or picture over the fill. A call to action is a Section with actions, centered, often with the primary emphasis."
       ]
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =

@@ -44,9 +44,9 @@ A palette is named after one thing, and its hue is the hue of the color
 a person would name that thing by. Its decor colors carry that hue: the
 accent deep in light mode and light in dark, the pop the same hue made
 deeper and stronger still, and the base and surface as a trace on a fixed
-neutral tone. Only small things are filled with the accent or the pop; a
-large surface takes the surface color
-([shape and depth](#form:shape)). The intent
+neutral tone. With the palettes wacss ships, small things are filled with the accent or
+the pop and a large surface takes the surface color, though a surface can
+be any color ([shape and depth](#form:shape)). The intent
 colors keep their own hues and take a little of the prima's complement,
 so they stay distinct when a prima happens to lie near one of them. A
 palette reads as a single idea because its decor shares one origin and

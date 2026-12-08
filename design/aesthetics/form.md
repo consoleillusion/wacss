@@ -37,13 +37,14 @@ case; emphasis comes from size, weight and spacing instead.
 
 ## Shape and depth
 <!--raw-typst <form:shape> -->
-Large surfaces are never saturated. A block or a composite — a band, a
-hero, a card, a media block, a footer — sits only on the near-neutral base
-or surface, so a page stays close to neutral however strong its palette.
-Color is spent on small things that can be acted on or that mark a state:
+A surface can be any color. The palettes wacss ships give the base and
+the surface near-neutral tones, so with them a block or a composite — a
+band, a hero, a card, a media block, a footer — sits on a near-neutral
+fill and a page stays close to neutral however strong its palette. Color
+is then spent on small things that can be acted on or that mark a state:
 buttons, links, focus and hover rings, badges, chips and the intent of a
-notice ([a quiet interface](#intent:quiet)). Blocks and composites
-therefore offer no saturated variant.
+notice ([a quiet interface](#intent:quiet)). A Section can also take the
+primary emphasis, the pop, for a call to action.
 
 Corners are square: the radius step is zero, so the border radius derived
 from it is zero too. Blocks and composites are borderless by default: a
