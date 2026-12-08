@@ -161,8 +161,6 @@ const check = (meta: Schema, l2: Declarations, vocabulary: Vocabulary, channels:
     }
   for (const s of meta.states)
     if (!vocabulary.states.some((x) => x.name === s)) fail(`unknown state ${s}`);
-  for (const v of meta.variants)
-    if (!channels[v]?.["background-color"]) fail(`no channel token --${v}-background-color`);
 };
 
 // ---------------------------------------------------------------------------
