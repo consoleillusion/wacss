@@ -77,7 +77,7 @@ what an agent's work costs.
 <!--raw-typst <what:direction> -->
 The library begins with its first components — <!--raw-typst #listed(component-titles) --> — and will grow until it covers a complete application
 interface. The
-checks and outputs planned for the build are listed in
+outputs planned for the build are listed in
 [build](#build:planned).
 
 ## How this book is organised

@@ -54,14 +54,16 @@ and a palette-specific one in a `[data-palette="…"]` block.
 | Spacing, type, radii, shadows or timing everywhere | The L1 step or base, or the L2 meaning built from it |
 | The value one kind of component shares, such as every control's padding | The L2 default its schemas reference |
 | The fill of one variant everywhere | Its L4 channel, `--<variant>-background-color` |
+| An image over one variant's fill everywhere, such as a gradient | Its L4 channel, `--<variant>-background-image` |
 | What a state does everywhere | Its L4 channel, `--<state>-<property>` |
 | How a component's text is made from its background | The `color` template in `vocabulary.dhall`, then regenerate |
 
 ## Choosing your own channels
 <!--raw-typst <customising:channels> -->
 A library user can choose the channels for variants and states. The shipped
-defaults give each condition exactly one channel — one CSS property it owns
-— but that is a default, not a hard-coded limitation. To remap or add a
+defaults give each variant two channels, `background-color` and
+`background-image`, and each state one — the CSS properties they own — but
+that is a default, not a hard-coded limitation. To remap or add a
 channel, edit `src/styles/channel.scss`: rename a token to give a condition
 a different property, or add another `--<condition>-<property>` token to
 give it more than one. Then rebuild with `bun run generate:tokens`.
@@ -105,7 +107,7 @@ The theme is then selected with `data-theme="<theme>"`.
    Japanese, its hue and a description. The first entry is the default.
 1. Run `bun run generate:tokens`, which declares its hue and its
    `data-palette` rule, and `bun run palette-swatches`. The demo's palette
-   selector, the token export and the book's palette pages all read the
+   selector and the book's palette pages both read the
    list, so the palette appears in each.
 1. Read its contrast in the Palettes chapter's legibility table, and confirm that
    its accent and pop stand clear of the intent colors.
@@ -138,8 +140,7 @@ the tokens, the demo and the Palettes chapter follow.
    `{ component, data }`, and loaded by title ([children](#schema:children));
    inner elements that are not components are plain HTML, arranged with
    layout helpers.
-1. Run `bun run generate:tokens`. Fix anything the checks report. The
-   component then appears in the book, in the demo and in every list of
+1. Run `bun run generate:tokens`. The component then appears in the book, in the demo and in every list of
    components, which all read the generator's list; give it sample data in
    `src/site/samples.json` for its demo instance.
 

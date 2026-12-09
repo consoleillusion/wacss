@@ -71,7 +71,6 @@
 #let component-chapter(title) = {
   // Lay out one component's chapter from its schema
   let s = load-schema(title)
-  if s.title != title { panic(title + ": its schema's title is " + s.title) }
   let name = kebab(title)
   let at(key) = s.at(key, default: ())
 
@@ -101,8 +100,7 @@
   let effects = s.at("stateEffects", default: (:))
   if states.len() > 0 {
     table(columns: 3, [State], [Channel], [Effect], ..states.map(x => {
-      if x not in effects { panic(title + ": its schema gives no stateEffects entry for " + x) }
-      ([#x], channel-cell(x), [#effects.at(x)])
+      ([#x], channel-cell(x), [#effects.at(x, default: [])])
     }).flatten())
   } else {
     par[It has no state other than #raw("static").]
@@ -143,7 +141,6 @@
   }
 
   [#heading(depth: 2, "Example")#label(name + ":example")]
-  if at("usage").len() == 0 { panic(title + ": its schema gives no usage") }
   for u in at("usage") { raw(u, block: true, lang: "astro") }
 
   for p in at("planned") { par[#emph[Planned:] #p] }

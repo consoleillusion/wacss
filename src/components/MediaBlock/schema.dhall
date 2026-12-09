@@ -23,6 +23,8 @@ in  { title = "MediaBlock"
       , eyebrow-color = "var(--color-accent)"
       , eyebrow-font-size = "var(--font-size-eyebrow)"
       , eyebrow-font-weight = "var(--font-weight-eyebrow)"
+      , eyebrow-letter-spacing = "var(--letter-spacing-eyebrow)"
+      , eyebrow-text-transform = "var(--text-transform-eyebrow)"
       , heading-font-size = "var(--font-size-heading)"
       , heading-font-weight = "var(--font-weight-heading)"
       , heading-line-height = "var(--line-height-heading)"
@@ -30,7 +32,7 @@ in  { title = "MediaBlock"
       }
     , values.border-width = "var(--border-width-container)"
     , values.padding = "0"
-    , values.frame-background-color = "var(--color-wash)"
+    , values.frame-background-color = "var(--color-surface)"
     , values.frame-border-width = "0"
     , values.frame-padding-block = "0"
     , values.frame-padding-inline = "0"
@@ -79,7 +81,7 @@ in  { title = "MediaBlock"
       }
     , parts.eyebrow =
       { selector = "[data-media-eyebrow]"
-      , themeableProperties = [ "color", "font-size", "font-weight" ]
+      , themeableProperties = [ "color", "font-size", "font-weight", "letter-spacing", "text-transform" ]
       }
     , parts.heading =
       { selector = "h3"
@@ -109,7 +111,7 @@ in  { title = "MediaBlock"
           }
     , required = [ "title" ]
     , details =
-      [ "Its figure, list and actions are components given as data and loaded by title, so a MediaBlock holds an Image, an Icon or a Button without importing them. An Icon is set in a small square tile on a soft wash of the accent, --color-wash, without a border; any other figure fills the figure's width. The figure comes first in the source when it is placed on top or at the start and last when it is placed at the end, so the visual order matches the reading order. Beside the text, figure and text are arranged by the switcher layout helper; the text by the stack helper and the actions by the cluster helper."
+      [ "Its figure, list and actions are components given as data and loaded by title, so a MediaBlock holds an Image, an Icon or a Button without importing them. An Icon is set in a small square tile on the surface color, --color-surface, without a border; any other figure fills the figure's width. The figure comes first in the source when it is placed on top or at the start and last when it is placed at the end, so the visual order matches the reading order. Beside the text, figure and text are arranged by the switcher layout helper; the text by the stack helper and the actions by the cluster helper."
       ]
     , related = [ "Section", "Image", "Icon", "CheckList", "Card" ]
     , usage =

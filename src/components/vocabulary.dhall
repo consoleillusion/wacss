@@ -5,7 +5,6 @@
 --                its selector, placed inside :where(…), whether it is a pointer state, which
 --                applies only to the interactive elements, and what it means
 --   interactive — the elements a person can act on
---   colorProperties — the CSS properties whose values come from the component's own background
 --   derived    — the color properties a component makes from its own background, and how:
 --                {background} stands for that background token. Text is near-white or near-black,
 --                at 0.9 opacity, whichever reads better on the background; an underline is the
@@ -20,7 +19,7 @@
 
 { variants =
       [ { name = "tertiary", meaning = "The quiet default. The surface fill; no variant class." }
-      , { name = "secondary", meaning = "A soft wash of the accent on the surface." }
+      , { name = "secondary", meaning = "Emphasis in the accent; the accent fill." }
       , { name = "primary", meaning = "The main action or emphasis in a region; the pop fill." }
       , { name = "positive", meaning = "Success or confirmation, in the positive color." }
       , { name = "warning", meaning = "Caution; a risk that can be undone, in the warning color." }
@@ -38,17 +37,6 @@
       , { name = "buffering", selector = "[aria-busy=\"true\"]", pointer = False, meaning = "It is waiting for work to finish; it desaturates." }
       ]
     , interactive = "a[href], button, input, select, textarea, summary, [tabindex]"
-    , colorProperties =
-      [ "background-color"
-      , "accent-color"
-      , "fill"
-      , "color"
-      , "caret-color"
-      , "stroke"
-      , "border-color"
-      , "text-decoration-color"
-      , "column-rule-color"
-      ]
     , derived =
       { color = "oklch(from {background} clamp(0.02, calc((0.5 - l) * 1000 + 0.5), 0.98) 0 0 / 0.9)"
       , `text-decoration-color` = "currentColor"

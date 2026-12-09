@@ -11,6 +11,7 @@ in  { title = "Button"
     , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]
     , themeableProperties =
       [ "background-color"
+      , "background-image"
       , "color"
       , "border-color"
       , "border-width"

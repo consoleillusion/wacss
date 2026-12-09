@@ -2,7 +2,7 @@ let P = ../prelude.dhall
 
 in  { title = "Hero"
     , type = "object"
-    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a color or over a photograph; its background slot and wash keep its text readable."
+    , description = "The opening of a page: an eyebrow, a heading, a line of introduction and the two or three actions that follow it. It can stand on a color or over a photograph; its background slot and overlay keep its text readable."
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"
@@ -36,6 +36,8 @@ in  { title = "Hero"
     , values.eyebrow-padding-inline = "0"
     , values.eyebrow-font-size = "var(--font-size-eyebrow)"
     , values.eyebrow-font-weight = "var(--font-weight-eyebrow)"
+    , values.eyebrow-letter-spacing = "var(--letter-spacing-eyebrow)"
+    , values.eyebrow-text-transform = "var(--text-transform-eyebrow)"
     , values.description-font-size = "var(--font-size-lede)"
     , values.description-color = "color-mix(in oklch, var(--hero-color) var(--ink-soft), transparent)"
     , values.border-radius = "var(--border-radius-corner)"
@@ -83,6 +85,8 @@ in  { title = "Hero"
         , "padding-inline"
         , "font-size"
         , "font-weight"
+        , "letter-spacing"
+        , "text-transform"
         ]
       , structuralProperties.static =
         { display = "inline-block"

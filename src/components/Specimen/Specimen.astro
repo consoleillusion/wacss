@@ -37,7 +37,7 @@ const classes = ["specimen", variant === "tertiary" ? "" : variant, className].f
   const applied = new WeakMap<HTMLElement, Record_>();
 
   const clear = (el: HTMLElement) => {
-    /** Purpose: undo whatever a Specimen applied to an element. */
+    /** Undo whatever a Specimen applied to an element. */
     const was = applied.get(el);
     if (!was) return;
     for (const p of was.properties) el.style.removeProperty(p);
@@ -46,7 +46,7 @@ const classes = ["specimen", variant === "tertiary" ? "" : variant, className].f
   };
 
   const apply = (box: HTMLElement, state: string) => {
-    /** Purpose: put every instance in a Specimen into one state. */
+    /** Put every instance in a Specimen into one state. */
     const { channels, selector } = JSON.parse(box.dataset.specimen!) as { channels: Record<string, string[]>; selector: string };
     const targets = [...box.querySelectorAll<HTMLElement>("[data-specimen-instance]")].flatMap((figure) =>
       selector ? [...figure.querySelectorAll<HTMLElement>(selector)] : []);
@@ -69,7 +69,7 @@ const classes = ["specimen", variant === "tertiary" ? "" : variant, className].f
   };
 
   const bind = () => {
-    /** Purpose: connect each Specimen's Select to its instances. */
+    /** Connect each Specimen's Select to its instances. */
     for (const box of document.querySelectorAll<HTMLElement>("[data-specimen]")) {
       const select = box.querySelector<HTMLSelectElement>("[data-specimen-state]");
       if (select) select.onchange = () => apply(box, select.value);

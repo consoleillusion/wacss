@@ -4,7 +4,7 @@
 
 - The book (`design/index.typ` and its Markdown chapters, one folder per part) is the specification. Build only what it states; when something it needs is not stated, ask before adding it.
 - A component shows another component only by receiving it as data, `{ component, data }`. Inner elements that are not components are plain HTML, styled by element components and inheritance and arranged with layout helpers. There are no part components and no descendant rules.
-- The build stops only where the CSS it writes would be broken. Add no other checks, rules or tests.
+- No check or test is written by hand. A check or test may exist only if it is generated deterministically from the spec; there are none today.
 - Verify work by looking at it: the demo site in a browser, the book as rendered pages.
 
 ## Done
@@ -120,7 +120,6 @@
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
 - [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
-- [ ] Contrast check in the build (currently checked by hand from design/palettes.json)
 - [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
 - [ ] Remaining layout helpers if needed (sidebar, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
@@ -131,12 +130,14 @@
 
 - [x] MediaBlock: a figure (Image, Icon, Stat or map) with an eyebrow, heading, text, an optional list and actions; the figure placed on top, at the start or at the end. It replaces Feature.
 - [x] `.switcher` layout helper, which places a MediaBlock's figure beside its text
-- [ ] Section: an eyebrow, `items` (an array of children) and an `arrangement` (stack, grid, switcher or cluster), so every marketing band is described as data
+- [x] Section: an eyebrow above its title
+- [ ] Section: `items` (an array of children) and an `arrangement` (stack, grid, switcher or cluster), so every marketing band is described as data
 - [ ] One heading group (eyebrow, title, text) shared through `prelude.dhall` by Hero, Section and MediaBlock
 - [ ] PricingPlan: name, price, period, a CheckList of what is included, an action, and a highlighted option
 - [ ] ContactDetails: address, phone, email and opening hours
 - [ ] SocialLinks, Breadcrumbs, Video
-- [ ] An L2 display size for Hero's heading, a heading letter-spacing token and a display font token
+- [x] An L2 display size for Hero's heading (`--font-size-display`) and a heading letter-spacing token (`--letter-spacing-heading`)
+- [ ] A display font token
 - [ ] A quieter band than the surface, so neighbouring Sections can alternate base and surface, and one shared band padding
 - [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
 - [ ] One shared child loader instead of a copy of `load` in each Astro component
@@ -145,7 +146,7 @@
 - [x] Themes: `themes.dhall` with a default palette, levers and bundled fonts per theme, chosen with `data-theme`; the default theme, Wa, uses system fonts, and Maru, Hon and Kaku bundle OFL fonts (Nunito, Fraunces, Source Serif 4, Space Grotesk)
 - [x] Theme levers: `--font-heading`, `--letter-spacing-heading`, `--box-shadow-container` and `--font-size-display`; Hero's title at the display size and Section's heading at the heading size
 - [x] The demo has a theme selector; choosing a theme resets the palette to the theme's own
-- [ ] Hero and Section bands are held to the reading measure; let a band span the page while its content keeps the measure
+- [x] Hero and Section bands span the page while their content keeps the measure
 - [x] A variant rule redeclares the derived colors made from its fill, so text follows a dark fill as well as a light one
 
 ## Token levels: L1 quantized values, L2 defaults by use, L3 component defaults

@@ -29,8 +29,8 @@ What a variant or a state does — which CSS property it owns, and what it
 sets that property to — is defined once for the whole library, by the
 channel tokens in `src/styles/channel.scss`. A component chooses which of
 its properties it declares as themable; it cannot define a hover of its
-own. The shipped map of one channel per condition is a default, not a
-fixed rule: a library user can remap a channel or give a condition more
+own. The shipped map, two channels for each variant and one for each state,
+is a default, not a fixed rule: a library user can remap a channel or give a condition more
 than one, so long as conditions that can be true together stay
 orthogonal ([choosing your own channels](#channels:choosing)).
 

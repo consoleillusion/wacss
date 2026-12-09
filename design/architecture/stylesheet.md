@@ -8,7 +8,7 @@ there are no generated state tokens and no variant × state matrix.
 <!--raw-typst <stylesheet:selectors> -->
 |  | Element component | Class component | Example |
 | --- | --- | --- | --- |
-| Base | `:where(<elements>)` | `.<name>` | `:where(button, a[data-button-root])`, `.card` |
+| Base | `:where(<elements>)` | `.<name>` | `:where(button:not(.chip, [class^="lc-"]), a[data-button-root])`, `.card` |
 | Variant | base + `:where(.<variant>)` | base + `.<variant>` | `:where(button, …):where(.secondary)`, `.card.secondary` |
 | State | base + `:where(<state selector>)` | same | `:where(button, …):where(:hover)` |
 | Part | any of the above + a space + `:where(<selector>)` | same | `:where(table) :where(th, td)`, `.slider :where([data-slider-thumb])` |
@@ -29,8 +29,8 @@ For each target of a component, rules are written in this order:
 1. **Variant rules.** For each non-default variant in schema order, select
    the variant (plus the pseudo-element or part, so a part changes with it)
    and redeclare the target's L3 slot for each channel property it owns as
-   `var(--<variant>-<property>)`. With the shipped channels that is the
-   `background-color` slot; a user who adds a channel to the variant gets a
+   `var(--<variant>-<property>)`. With the shipped channels those are the
+   `background-color` and `background-image` slots; a user who adds a channel to the variant gets a
    further slot declaration. A variant with no applicable channel writes no
    rule.
 1. **State rules.** For each state the component declares in vocabulary
@@ -51,13 +51,19 @@ Channels that can be true together own different properties, so the other
 slots survive.
 
 The result for Button's background and rings (`B` stands for
-`:where(button, a[data-button-root])`):
+`:where(button:not(.chip, [class^="lc-"]), a[data-button-root])`):
 
 ```css
 B { appearance: none; …; background-color: var(--button-background-color);
     box-shadow: var(--button-box-shadow); outline: var(--button-outline); … }
-B:where(.secondary) { --button-background-color: var(--secondary-background-color); }
-B:where(.primary)   { --button-background-color: var(--primary-background-color); }
+B:where(.secondary) { --button-background-color: var(--secondary-background-color);
+                      --button-background-image: var(--secondary-background-image);
+                      --button-color: oklch(from var(--button-background-color) …);
+                      --button-border-color: oklch(from var(--button-background-color) …); }
+B:where(.primary)   { --button-background-color: var(--primary-background-color);
+                      --button-background-image: var(--primary-background-image);
+                      --button-color: oklch(from var(--button-background-color) …);
+                      --button-border-color: oklch(from var(--button-background-color) …); }
 B:where(:is(a[href], button, …):hover) { --button-box-shadow: var(--hover-box-shadow); }
 B:where(:focus-visible) { --button-outline: var(--focus-outline); }
 ```
@@ -65,11 +71,13 @@ B:where(:focus-visible) { --button-outline: var(--focus-outline); }
 The variant and state rules redeclare the L3 slots on the matched element;
 the base rule reads those slots, so the computed properties follow. There
 is no `.secondary:hover` rule: hover changes the `box-shadow` slot on the
-base, and the secondary variant changes the `background-color` slot. Both
+base, and the secondary variant changes the `background-color` and
+`background-image` slots. Both
 rules set different slots in the same rule set, so a hovered, focused
-secondary button shows its washed accent fill, its hover ring and its focus
-outline at once. The derived text color follows
-`--button-background-color` automatically.
+secondary button shows its accent fill, its hover ring and its focus
+outline at once. The variant rules also redeclare the derived text and border
+colors, so they are computed from the variant's fill
+([rules](#generation:l4)).
 
 ## Cascade layers
 <!--raw-typst <stylesheet:layers> -->
@@ -94,10 +102,14 @@ mode ([runtime](#customising:runtime)).
 
 ## The assembled file
 <!--raw-typst <stylesheet:assembly> -->
-`dist/wacss.css` contains, in order: the layer statement above; a
+`dist/wacss.css` contains, in order: the layer statement above; one
+`@font-face` rule for each font file the themes bundle; a
 `wacss.tokens` layer holding the compiled primitives, the compiled semantic
-tokens, the compiled channel tokens (L4) and one `:root` block of every
-generated L3 token; the compiled helpers; the `wacss.elements` layer; and
+tokens, one rule per theme ([choosing a theme](#foundations:theme)), the
+compiled channel tokens (L4) and one `:root` block of every generated L3
+token; the compiled helpers, which register the helper options with
+`@property` outside any layer and hold the `wacss.reset` and
+`wacss.layout` layers; the `wacss.elements` layer; and
 the `wacss.components` layer. `dist/tokens.css` holds only the token layer.
 There is no block of generated L4 tokens: L4 tokens are written by hand in
 `channel.scss`. Within each layer, components appear in alphabetical order

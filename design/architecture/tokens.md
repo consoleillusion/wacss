@@ -12,6 +12,7 @@ component ([channels](#channels)).
 | L1 primitive | `--<name>` | `--space-step`, `--hue-sakura` | hand-written; the hues from `palettes.dhall` |
 | L2 semantic | `--<name>` | `--color-accent`, `--font-size-heading` | hand-written; the colors from `palettes.dhall` |
 | L3 component-property | `--<component>-<property>` | `--button-background-color` | generated, one per themable property |
+| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Each level has one job:
 
@@ -30,7 +31,6 @@ Each level has one job:
   or a CSS keyword such as `none` or `transparent`. The value is generated
   from the component's schema; the generator never picks a default the
   schema did not choose.
-| L4 channel | `--<condition>-<property>` | `--hover-box-shadow`, `--secondary-background-color` | hand-written in `channel.scss` |
 
 Color enters at the top, in `palettes.dhall`, and reaches a component
 through L1 hues, the L2 colors and the component's own background slot; text
@@ -55,8 +55,8 @@ the static/base value of the slot. There are no per-variant L3 tokens and
 no state tokens, and there is no variant × state matrix. Instead, a
 non-default variant rule sets the slot from that variant's channel token,
 and a state rule sets it from that state's channel token. Each shipped
-variant and state has exactly one channel, one CSS property it owns, but
-that is a default rather than a limitation of the generator: a library
+variant has two channels, `background-color` and `background-image`, and
+each shipped state one, but that is a default rather than a limitation of the generator: a library
 user declares the channels in `channel.scss`
 ([choosing your own channels](#channels:choosing)).
 

@@ -31,7 +31,7 @@ and flows down the levels. Nothing else holds a color value.
    mode; and the intent colors (positive, warning, danger, informational),
    each with its fixed hue and use, and one lightness, chroma and mix with
    the prima's complement for them all in each mode. The token generator
-   checks it and writes it to
+   writes it to
    `src/styles/_palettes.scss` as Sass maps, which the primitives and
    the semantic tokens read; the book writes its Palettes chapter from it
    ([palettes](#palettes)), and the demo lists its palettes from it.
@@ -51,23 +51,21 @@ and flows down the levels. Nothing else holds a color value.
 1. **L2, the colors in use.** `--color-<color>`, which the mode
    points at `--color-<color>-dark` or `--color-<color>-light`.
 1. **Everything else** refers to `--color-<color>`: the colors
-   derived from them (`--color-ring`, `--selection`), the tints, the
+   derived from them (`--color-ring`, `--selection`), the
    charts, the L4 channel tokens, and the component slots.
 
 Color reaches a component through its background slot and its channels.
 With the shipped defaults, the default variant's slot,
 `--<component>-background-color`, takes `--tertiary-background-color`,
 which is `--color-surface`; a non-default variant rule sets the same slot
-from its channel, such as `--secondary-background-color: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface))`
+from its channel, such as `--secondary-background-color: var(--color-accent)`
 or `--primary-background-color: var(--color-pop)`. The intent variants take
 their intent colors. A dark fill, such as one under a photograph, is a value
 given to the background slot, not a variant. There are no
 tokens between `--color-<color>` and the component's own slot, and no
 per-component color role maps. A library user can change which color a
 variant uses by editing `channel.scss`
-([choosing your own channels](#channels:choosing)). A component that
-wants an intent color washed into the base, such as a Notice, mixes it in
-its own `values` entry.
+([choosing your own channels](#channels:choosing)).
 
 Text and borders are not palette colors, and no token above a component
 holds them: a text color depends on what the text sits on, which only the

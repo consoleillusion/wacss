@@ -15,9 +15,9 @@ result.
 | `src/styles/_palettes.scss` | The color configuration as Sass maps, for the primitives and the semantic tokens | generated |
 | `src/styles/primitives.scss` | L1 primitive tokens, including the hue of every palette and every intent color | maintained |
 | `src/styles/semantic.scss` | L2 semantic tokens and the palette and mode switching | maintained |
-| `src/styles/channel.scss` | L4 channel tokens: the single property each variant and state owns | maintained |
+| `src/styles/channel.scss` | L4 channel tokens: the properties each variant and state owns | maintained |
 | `src/styles/helpers.scss` | The reset, layout helpers and the reduced-motion rule | maintained |
-| `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, color properties, interactive elements, component levels, functions and categories | maintained |
+| `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, interactive elements, component levels, functions and categories | maintained |
 | `src/components/prelude.dhall` | Definitions the schemas share | maintained |
 | `src/components/<Name>/schema.dhall` | One component's contract | maintained |
 | `src/components/<Name>/<Name>.svelte` or `.astro` | The component itself | maintained |
@@ -53,9 +53,7 @@ after it define how tokens and rules are generated.
 <!--raw-typst <overview:build> -->
 `bun run generate:tokens` compiles the four SCSS sources, reads their
 tokens, loads every component schema, generates every component's L3 tokens
-and CSS, and writes `dist/`. It stops, naming the component and the
-problem, only where the CSS it would write would be broken
-([checks](#schema:checks)). It enforces no other rule, and wacss has
+and CSS, and writes `dist/`. It has no checks, and wacss has
 no test suite: what the library should do is stated in this book, and is
 verified by looking at the demo site. The complete
 procedure is specified in [generation](#generation) and

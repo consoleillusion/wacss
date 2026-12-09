@@ -107,7 +107,7 @@ receives ([children](#schema:children)). Card's `figure` and
 <!--raw-typst <using:variants> -->
 The `variant` argument selects one of the variants the component
 declares; the default variant, `tertiary`, adds no class and uses the
-surface fill. The other variants are `secondary` (a soft wash of the accent), `primary` (the pop)
+surface fill. The other variants are `secondary` (the accent), `primary` (the pop)
 and the intent variants. A variant sets the component's slots
 from its channel; it does not select a separate set of tokens. States are
 never passed as styling. They follow from the element's real condition:
@@ -124,8 +124,9 @@ Variant and state rules set that slot from a shared L4 channel token,
 `--<variant>-<property>` or `--<state>-<property>`; there is no token named
 for a variant × state pair. These names are listed so the hierarchy can be
 read; they are customised through the L1, L2 and L4 tokens they are made
-from ([customising](#customising)). The demo
-site's design page shows every one of them in context.
+from ([customising](#customising)). Each component's
+page on the demo site shows them in its token graph
+([the token graph](#page-component-single:graph)).
 
 ## More to come
 <!--raw-typst <using:more> -->

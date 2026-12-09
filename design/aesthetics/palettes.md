@@ -44,9 +44,9 @@ A palette is named after one thing, and its hue is the hue of the color
 a person would name that thing by. Its decor colors carry that hue: the
 accent deep in light mode and light in dark, the pop the same hue made
 deeper and stronger still, and the base and surface as a trace on a fixed
-neutral tone. Only small things are filled with the accent or the pop; a
-large surface takes at most a soft wash of the accent
-([shape and depth](#form:shape)). The intent
+neutral tone. With the palettes wacss ships, small things are filled with the accent or
+the pop and a large surface takes the surface color, though a surface can
+be any color ([shape and depth](#form:shape)). The intent
 colors keep their own hues and take a little of the prima's complement,
 so they stay distinct when a prima happens to lie near one of them. A
 palette reads as a single idea because its decor shares one origin and
@@ -55,7 +55,7 @@ its intent colors are pushed away from it.
 Deriving everything from the hue is the default, not a limit. A one-hue
 palette works by giving only its hue; any decor or intent color can also be
 given by hand, in either mode, and replaces the derived one. Every color made
-from it, such as the focus ring, the secondary wash and the text on it,
+from it, such as the focus ring, the secondary fill and the text on it,
 follows the given color as it follows a derived one. At runtime this is a
 redeclaration of `--color-<color>` or `--color-<color>-<mode>`
 ([changing a value at runtime](#customising:runtime)); for a palette that
@@ -148,8 +148,7 @@ derived from the palette:
 WCAG 2.2 AAA asks for 7:1 between text and what it sits on. The table
 gives, for each color, the contrast between a fill of it and the text a
 component makes on it, the lowest across the palettes, as the
-stylesheet renders them. `bun run palette-swatches` fails if any ratio
-falls below 7:1.
+stylesheet renders them.
 
 <!--raw-typst
 #table(

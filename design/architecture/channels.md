@@ -6,7 +6,8 @@ Channels are defined once, for the whole library, by the tokens in
 `src/styles/channel.scss`. They are the only place the effect of a
 condition is decided.
 
-The shipped defaults give each variant and each state exactly one channel.
+The shipped defaults give each variant two channels, `background-color`
+and `background-image`, and each state exactly one.
 That is a default, not a hard-coded limitation of the generator: a library
 user can choose different channels by adding or renaming tokens in
 `channel.scss` and rebuilding
@@ -42,12 +43,14 @@ group is `channel`:
 )
 -->
 
-The defaults are: every variant owns `background-color`; hover owns
+The defaults are: every variant owns `background-color` and
+`background-image`, an image laid over the fill that is `none` unless a
+theme gives one; hover owns
 `box-shadow`; focus owns `outline`; active owns `transform`; open owns
 `rotate`; current owns `font-weight`; disabled owns `opacity`; and
 buffering owns `filter`. `static` has no channel — it is the base value in
-the component's L3 token. The variant values are surface, accent, pop, the
-intent colors and black ([variants](#variants)); the state values are the
+the component's L3 token. The variant values are surface, accent, pop and the
+intent colors ([variants](#variants)); the state values are the
 ring, the press, the turn, the heavier text, the fade and the desaturation
 ([states](#states)).
 

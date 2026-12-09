@@ -112,6 +112,8 @@ in  { themes =
           , { name = "--font-size-ratio", changes = "How much larger each step of the type scale is: the distance between body, heading and display sizes." }
           , { name = "--font-weight-step", changes = "How much heavier interface text and headings are than body text." }
           , { name = "--letter-spacing-heading", changes = "The tracking of headings; negative tightens large type." }
+          , { name = "--letter-spacing-eyebrow", changes = "The tracking of eyebrows; positive spaces small capitals." }
+          , { name = "--text-transform-eyebrow", changes = "Whether eyebrows are set in capitals: none, or uppercase." }
           , { name = "--line-height-base", changes = "The leading of body text." }
           , { name = "--border-radius-step", changes = "How round every corner is." }
           , { name = "--border-width-base", changes = "The weight of every border and ring." }

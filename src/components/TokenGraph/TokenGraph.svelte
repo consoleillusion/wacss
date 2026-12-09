@@ -18,7 +18,7 @@
 
   let data = $state.raw<Data>({ tokens: [], components: {} });
   onMount(async () => {
-    /** Purpose: read the tokens the build wrote beside the stylesheet. */
+    /** Read the tokens the build wrote beside the stylesheet. */
     data = await (await fetch(source)).json();
   });
   const titles = $derived(Object.keys(data.components).sort());
@@ -26,7 +26,7 @@
   const pathOf = (t: string) => `${pathPrefix}${t.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
   const byName = $derived(new Map(data.tokens.map((t) => [t.name, t])));
   const dependents = $derived.by(() => {
-    /** Purpose: for every token, the tokens that reference it. */
+    /** For every token, the tokens that reference it. */
     const map = new Map<string, string[]>();
     for (const t of data.tokens) for (const r of t.refs) map.set(r, [...(map.get(r) ?? []), t.name]);
     return map;

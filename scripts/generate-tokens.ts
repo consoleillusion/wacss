@@ -34,7 +34,6 @@ type Vocabulary = GeneratorVocabulary &
   , categories: { name: string; description: string }[]
   };
 const vocabulary = (await load("vocabulary.dhall", { base: COMPONENTS, formats: ["dhall"] })) as Vocabulary;
-const VARIANTS = vocabulary.variants.map((v) => v.name);
 
 /** The color configuration, palettes.dhall: the palettes, the four colors every palette has, and
   * the intent colors. */
@@ -49,23 +48,8 @@ const colors = (await load("palettes.dhall", { base: STYLES, formats: ["dhall"] 
 
 const writeColors = async () => {
   /**
-   * Check the color configuration and write it as the Sass maps the primitives and the
-   * semantic layer read.
+   * Write the color configuration as the Sass maps the primitives and the semantic layer read.
    */
-  const fail = (msg: string) => {
-    /** Stop the build with a message naming the configuration. */
-    throw new Error(`palettes.dhall: ${msg}`);
-  };
-  const names = colors.palettes.map((p) => p.name);
-  if (!names.length) fail("at least one palette is needed");
-  const repeated = names.filter((n, i) => names.indexOf(n) !== i);
-  if (repeated.length) fail(`palette ${repeated.join(", ")} appears twice`);
-  const badName = names.filter((n) => !/^[a-z][a-z0-9-]*$/.test(n));
-  if (badName.length) fail(`${badName.join(", ")}: a name is lowercase letters, digits and hyphens`);
-  const hues = [...colors.palettes, ...colors.intent.colors];
-  const badHue = hues.filter((h) => h.hue >= 360).map((h) => h.name);
-  if (badHue.length) fail(`${badHue.join(", ")}: a hue is below 360`);
-  if (colors.intent.mix < 0 || colors.intent.mix > 100) fail("intent.mix is a percentage from 0 to 100");
   const tone = (t: Tone) => `(${t.lightness}, ${t.chroma})`;
   const map = (entries: string[]) => `(${entries.join(", ")})`;
   await writeFile(`${STYLES}_palettes.scss`,
@@ -86,26 +70,11 @@ const themes = (await load("themes.dhall", { base: STYLES, formats: ["dhall"] })
 
 const themeCss = (): { faces: string; rules: string } => {
   /**
-   * Purpose: check the theme configuration and write its font faces and one rule per theme.
+   * Write the theme configuration's font faces and one rule per theme.
    * A theme's rule is on :root:where([data-theme]), so it outranks the default tokens by
    * order alone and a data-palette rule, which is more specific, still chooses the palette.
    */
-  const fail = (msg: string) => {
-    /** Purpose: stop the build with a message naming the configuration. */
-    throw new Error(`themes.dhall: ${msg}`);
-  };
-  const names = themes.themes.map((t) => t.name);
-  if (!names.length) fail("at least one theme is needed");
-  const repeated = names.filter((n, i) => names.indexOf(n) !== i);
-  if (repeated.length) fail(`theme ${repeated.join(", ")} appears twice`);
-  const badName = names.filter((n) => !/^[a-z][a-z0-9-]*$/.test(n));
-  if (badName.length) fail(`${badName.join(", ")}: a name is lowercase letters, digits and hyphens`);
-  const palettes = colors.palettes.map((p) => p.name);
-  const badPalette = themes.themes.filter((t) => !palettes.includes(t.palette));
-  if (badPalette.length) fail(badPalette.map((t) => `${t.name}: no palette ${t.palette}`).join("; "));
   const fonts = themes.themes.flatMap((t) => t.fonts);
-  const missing = fonts.filter((f) => !existsSync(`${FONTS}${f.file}`)).map((f) => f.file);
-  if (missing.length) fail(`no font file src/fonts/${missing.join(", src/fonts/")}`);
   const unique = fonts.filter((f, i) => fonts.findIndex((g) => g.file === f.file) === i);
   const faces = unique.map((f) =>
     `@font-face {\n  font-family: "${f.family}";\n  src: url("fonts/${f.file}") format("woff2");\n  font-weight: ${f.weight};\n  font-style: ${f.style};\n  font-display: swap;\n}\n`).join("");
@@ -115,7 +84,7 @@ const themeCss = (): { faces: string; rules: string } => {
 };
 
 const copyFonts = async () => {
-  /** Purpose: copy every bundled font file beside the stylesheet, where its url() points. */
+  /** Copy every bundled font file beside the stylesheet, where its url() points. */
   for (const f of themes.themes.flatMap((t) => t.fonts)) {
     const to = `${DIST}fonts/${f.file}`;
     await mkdir(to.slice(0, to.lastIndexOf("/")), { recursive: true });
@@ -131,15 +100,8 @@ const loadSchemas = async (): Promise<Schema[]> => {
     .sort();
   return Promise.all(folders.map(async (folder) => {
     const raw = (await load(`${folder}/schema.dhall`, { base: COMPONENTS, formats: ["dhall"] })) as any;
-    if (raw.title !== folder) throw new Error(`${folder}/schema.dhall: title "${raw.title}" must match the folder`);
     // `variants` is the list of variants the component declares, in vocabulary order.
     const variants = raw.variants as string[];
-    const unknown = variants.filter((v) => !VARIANTS.includes(v));
-    if (unknown.length) throw new Error(`${folder}/schema.dhall: unknown variant ${unknown.join(", ")}`);
-    const badCategory = ((raw.categories ?? []) as string[]).filter((c) => !vocabulary.categories.some((k) => k.name === c));
-    if (badCategory.length) throw new Error(`${folder}/schema.dhall: unknown category ${badCategory.join(", ")}`);
-    if (!vocabulary.levels.some((l) => l.name === raw.level)) throw new Error(`${folder}/schema.dhall: unknown level ${raw.level}`);
-    if (!vocabulary.functions.some((f) => f.name === raw.function)) throw new Error(`${folder}/schema.dhall: unknown function ${raw.function}`);
     return { name: kebabCase(raw.title), ...raw, variants };
   }));
 };

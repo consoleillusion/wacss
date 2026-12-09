@@ -1,0 +1,19 @@
+---
+// Rating: structure only. The score and its label are data.
+const {
+  value = 5,
+  label,
+  variant = "tertiary",
+  class: className = "",
+  ...rest
+} = Astro.props as Record<string, any>;
+
+const classes = ["rating", variant === "tertiary" ? "" : variant, className].filter(Boolean).join(" ");
+const score = Math.max(0, Math.min(5, Number(value) || 0));
+const stars = Math.round(score);
+---
+<p class={classes} {...rest}>
+  <span data-rating-stars role="img" aria-label={`${score} out of 5 stars`}>
+    <span aria-hidden="true">{"★".repeat(stars)}{"☆".repeat(5 - stars)}</span>
+  </span>{label && " "}{label && <span data-rating-label>{label}</span>}
+</p>

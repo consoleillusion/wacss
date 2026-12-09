@@ -43,10 +43,6 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // The mode in effect: dark by default.
   @include mode(dark);
   --color-ring: var(--color-accent);
-  // A soft wash of the accent on the surface: the secondary fill and an icon's tile.
-  --color-wash: color-mix(in oklch, var(--color-accent) var(--wash), var(--color-surface));
-  // How much of the accent the secondary wash carries.
-  --wash: 14%;
   // The webpage's fill: the palette's base as a named meaning. Page uses it, so a product
   // can restyle the whole page from one L2 token in either mode.
   --webpage-background: var(--color-base);
@@ -98,6 +94,9 @@ $mode-colors: list.join(map.keys($decor), map.keys($intent-hues));
   // An eyebrow: a short label above a heading, set as small text in the accent, never boxed.
   --font-size-eyebrow: var(--font-size-small);
   --font-weight-eyebrow: var(--font-weight-ui);
+  // How an eyebrow is tracked and cased: as written by default; a theme may set tracked capitals.
+  --letter-spacing-eyebrow: 0;
+  --text-transform-eyebrow: none;
 
   // Shape and depth.
   --shadow-surface:

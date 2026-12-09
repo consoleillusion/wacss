@@ -69,26 +69,21 @@ schema.
 Typst reads the evaluated data rather than Dhall itself. The book takes
 the components from `dist/tokens.json`, where the generator lists every
 folder in `src/components` that has a schema; their chapters are in name
-order. The demo site lists them the same way. The book stops with a
-message when a state has no entry in `stateEffects`, when `usage` is empty,
-or when a schema's title differs from the name it is listed under.
+order. The demo site lists them the same way.
 
 ## The shared vocabulary
 <!--raw-typst <schema:vocabulary> -->
 `src/components/vocabulary.dhall` holds what every schema draws on: the
 variants, in order, with `tertiary` first as the default and a sentence on
 what each is for; the states, in rule order, with their selectors, pointer
-flags and meanings; `interactive`, the elements a person can act on;
-`colorProperties`, the CSS properties treated as colors; the `derived`
+flags and meanings; `interactive`, the elements a person can act on; the `derived`
 templates by which a component makes its text, underline and border from
 its background; the levels, from primitive to block; the functions,
 display, input and action; and the categories, each with what makes a
 component one. There are no color roles and no per-component role maps: the
 visual value of a variant comes from its channel token in
 `src/styles/channel.scss`. The generator, this book and the demo site all
-read the vocabulary, so none keeps a list of its own. The build stops with
-a message when a schema names a variant, a state, a level, a function or a
-category that is not in it.
+read the vocabulary, so none keeps a list of its own.
 
 ## An example
 <!--raw-typst <schema:example> -->
@@ -98,23 +93,30 @@ let P = ../prelude.dhall
 in  { title = "Button"
     , type = "object"
     , description = "An action. Wraps the bits-ui Button; renders a button, or an anchor when href is set. …"
-    , element = [ "button", "a[data-button-root]" ]
+    , categories = [ "Action" ]
+    , level = "primitive"
+    , function = "action"
+    , element = [ "button:not(.chip, [class^=\"lc-\"])", "a[data-button-root]" ]
     , variants = [ "tertiary", "secondary", "primary", "danger" ]
-    , states = [ "static", "hover", "focus", "active", "disabled", "buffering" ]
+    , states = [ "static", "hover", "focus", "active", "open", "disabled", "buffering" ]
     , themeableProperties =
-      [ "background-color", "color", "border-color", "outline", "box-shadow", "transform", "opacity", "filter" ]
+      [ "background-color", "color", "border-color", "border-width", "border-radius", … ]
+    , values.border-radius = "var(--border-radius-corner)"
+    , …
     , structuralProperties =
       { static = { display = "inline-flex", cursor = "pointer", `border-style` = "solid", … }
       , disabled.cursor = "not-allowed"
       }
     , arguments =
           P.commonAttributes
-      //  { variant = P.choice [ "tertiary", "secondary", "primary", "danger" ] "tertiary"
-          , label = P.string
-          , href = P.described "Renders an anchor instead of a button."
-          , loading = P.booleanWith False
-          , disabled = P.booleanWith False
+      //  { variant =
+                  P.choice [ "tertiary", "secondary", "primary", "danger" ] "tertiary"
+              //  { description = "Its emphasis." }
+          , label = P.described "The text of the button. Children, if given, replace it."
+          , href = P.described "Renders an anchor that goes here, instead of a button."
+          , …
           }
+    , …
     }
 ```
 
@@ -140,19 +142,3 @@ font and `em` lengths. They are arranged with layout helpers
 its descendants, and nothing inside a component is a component of its
 own unless it is given as data.
 
-## Checks
-<!--raw-typst <schema:checks> -->
-The build stops with a message only where the generated CSS would
-otherwise be broken:
-
-1. The title differs from the folder name. Components are found by
-   title, so the component could not be loaded.
-1. `variants` lacks the default variant, `tertiary`. The base slot would
-   have no default-variant channel and no classless rule.
-1. A variant or a state is not in the vocabulary. There would be no place
-   for it in rule order, or no selector for it.
-1. A themable property has no schema value, no derived
-   template and no channel on the default variant. Its L3 token would refer
-   to a value that does not exist.
-1. A level, a function or a category is not in the shared vocabulary. It
-   would have no place in the demo's filters or the book's tables.
