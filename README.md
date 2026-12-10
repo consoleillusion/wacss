@@ -58,7 +58,7 @@ src/styles/             L1, L2, channel and helper SCSS
 src/components/<Name>/  schema.dhall, plus <Name>.svelte (bits-ui) or <Name>.astro
 src/lib/                The token generator and the shared renderer
 scripts/                Build scripts
-src/site/samples.json   Sample data for the demo site
+src/site/site.json      The demo site as data, drawn by the Astro build
 dist/                   Built CSS and tokens (generated, not committed)
 ```
 
@@ -70,8 +70,7 @@ fonts.
 
 ```sh
 bun install
-bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json
-bun run generate:site     # dist/site.json: the demo site as JSON
+bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json, public/tokens.json
 bun run dev               # demo site: /component and /component/<name>
 bun run build             # demo site to demo-dist/
 bun run build:book        # design/wacss-spec.pdf and design/wacss-spec-light.pdf

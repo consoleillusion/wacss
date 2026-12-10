@@ -9,9 +9,8 @@
   "exports": {},
   "scripts": {
     "generate:tokens": "bun scripts/generate-tokens.ts",
-    "generate:site": "bun scripts/generate-site.ts",
-    "build": "bun run generate:tokens && bun run generate:site && astro build",
-    "dev": "bun run generate:tokens && bun run generate:site && astro dev",
+    "build": "bun run generate:tokens && astro build",
+    "dev": "bun run generate:tokens && astro dev",
     "preview": "astro preview",
     "build:book": "bun run generate:tokens && bun run palette-swatches && typst compile --root . --font-path design/fonts --input mode=dark design/index.typ design/wacss-spec.pdf && typst compile --root . --font-path design/fonts --input mode=light design/index.typ design/wacss-spec-light.pdf",
     "palette-swatches": "bun scripts/palette-swatches.ts",

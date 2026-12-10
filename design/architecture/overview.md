@@ -23,14 +23,13 @@ result.
 | `src/components/<Name>/<Name>.svelte` or `.astro` | The component itself | maintained |
 | `src/lib/generateTokens.ts` | The generator | maintained |
 | `src/lib/Render.astro` | The shared renderer: draws components given as data, hydrating those that respond to input | maintained |
-| `src/site/samples.json` | The sample data each component's demo instance shows | maintained |
-| `scripts/generate-site.ts` | Writes the demo site as JSON | maintained |
-| `dist/site.json` | The demo site: every page as wacss components given as data | generated |
+| `src/site/site.json` | The demo site: every page as wacss components given as data | maintained |
 | `scripts/generate-tokens.ts` | The build that runs it | maintained |
 | `dist/wacss.css` | The complete stylesheet | generated |
 | `dist/fonts/` | The bundled fonts, beside the stylesheet that points to them | generated |
 | `dist/tokens.css` | Every token on `:root` | generated |
 | `dist/tokens.json` | Every token with its references, the color configuration, the vocabulary, and each component's metadata | generated |
+| `public/tokens.json` | A copy of `dist/tokens.json`, served beside the demo site for the TokenGraph | generated |
 
 The maintained styles are SCSS; what is built and distributed is CSS.
 Generated files begin with a comment saying so and are never edited.

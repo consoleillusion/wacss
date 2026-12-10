@@ -2,11 +2,10 @@
 <!--raw-typst <page-component-single> -->
 `/component/<name>` presents one component exactly as its chapter in the
 Components part of this book does, with the component itself, live, in
-place of a description of how it looks. The build writes its `main` from
-the component's schema, through `dist/tokens.json`, and the shared
-vocabulary of variants and states, so it says what the chapter says, in
-the same order; neither can fall behind the schema
-([component chapters](#schema:chapters)). Every part of it is a wacss
+place of a description of how it looks. Its `main` is written in
+`src/site/site.json` to say what the chapter says, in the same order
+([component chapters](#schema:chapters)); the chapter is laid out from the
+schema, and the page is edited to match it. Every part of it is a wacss
 component: Prose for the text, a Specimen for the live component, Tables
 for the variants, states and arguments, a TokenGraph, and CodeBlocks for
 the examples.
@@ -35,7 +34,7 @@ starting at `static`, and applies the chosen one to its instances only
 <!--raw-typst <page-component-single:graph> -->
 Before the arguments, a TokenGraph shows every token the component
 depends on, laid out by inheritance from top to bottom, read in the
-browser from `/tokens.json`, a copy of `dist/tokens.json` the build places
-beside the site. Its Select opens another component's page. Selecting a
+browser from `/tokens.json`, a copy of `dist/tokens.json` that
+`generate:tokens` places in `public/`, beside the site. Its Select opens another component's page. Selecting a
 token opens an editor; an edit is applied to the `html` element at once,
 so the live component above changes as you type ([TokenGraph](#token-graph)).

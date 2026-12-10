@@ -7,10 +7,9 @@
 <!-- without a description here has an empty cell, and a description without a script is not shown. -->
 <!--raw-typst
 #let does = (
-  "generate:tokens": [Write `palettes.dhall` to `src/styles/_palettes.scss`, compile the styles, generate L3 tokens and CSS, and write `dist/`. `_palettes.scss` is generated and not kept in the repository.],
-  "generate:site": [Write the demo site as one JSON document, `dist/site.json`, from `dist/tokens.json` and `src/site/samples.json`, and copy `dist/tokens.json` to `public/tokens.json` for the TokenGraph (#link(<demo:data>)[the site as data]). Neither file is kept in the repository],
-  "dev": [Generate the tokens and the site, then serve the demo site],
-  "build": [Generate the tokens and the site, then build the demo site into `demo-dist/`],
+  "generate:tokens": [Write `palettes.dhall` to `src/styles/_palettes.scss`, compile the styles, generate L3 tokens and CSS, and write `dist/`; then copy `dist/tokens.json` to `public/tokens.json` for the demo site's TokenGraph. `_palettes.scss` and `public/tokens.json` are generated and not kept in the repository.],
+  "dev": [Generate the tokens, then serve the demo site from `src/site/site.json` (#link(<demo:data>)[the site as data])],
+  "build": [Generate the tokens, then build the demo site from `src/site/site.json` into `demo-dist/`],
   "preview": [Serve the demo site as built in `demo-dist/`, to check it before publishing],
   "palette-swatches": [Compute every palette and mode with colorjs.io from `dist/tokens.json`, then write `design/palettes.json`, each color as the opaque hex it would be drawn with in the Palettes chapter, and `design/palettes-exact.json`, each color as its oklch value before rounding, from which the chapter prints it. No browser is needed],
   "build:book": [Compile this book, in a dark and a light edition. It first runs `generate:tokens` and `palette-swatches`, because the Palettes chapter reads its colors from `dist/tokens.json` and the files `palette-swatches` writes, so a change to `palettes.dhall` reaches the book in one step. Typst is given `--font-path design/fonts`, so the bundled Noto CJK subsets render Japanese glyphs without installed fonts. Each component chapter is laid out from the component's `schema.dhall` as the book compiles (#link(<schema:chapters>)[component chapters])],
@@ -36,7 +35,6 @@ inspecting it in the token graph on each component's page of the demo site
 | `dist/wacss.css` | The complete stylesheet ([assembly](#stylesheet:assembly)) |
 | `dist/tokens.css` | Every token, L1 to L4, in the `wacss.tokens` layer, without the helpers or component rules |
 | `dist/tokens.json` | See below |
-| `dist/site.json` | The demo site as one JSON document ([the site as data](#demo:data)) |
 | `public/tokens.json` | A copy of `dist/tokens.json`, served beside the demo site for the TokenGraph |
 
 The demo site is built by Astro with Vite. Three of its dependencies
@@ -57,9 +55,9 @@ component's title to its `name`,
 `description`, `element`, `variants` (an array, in vocabulary order),
 `states`, `arguments`, `required`, and `channels`: for each variant and
 state that uses one, the names of the CSS properties it takes from its
-channel tokens, and every other field of its schema. The demo site reads
-this file to list its components, draw the token graph and force states on its
-samples; this book reads it to list the components and to quote token
+channel tokens, and every other field of its schema. The demo site's
+TokenGraph reads this file, through its copy in `public/`, to draw the token
+graph; this book reads it to list the components and to quote token
 values.
 
 `dist/` is rebuilt on every run and is not committed.

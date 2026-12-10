@@ -1,10 +1,10 @@
 ---
-// Every page of the demo site, rendered from dist/site.json, which the build generates from the
-// schemas. The route adds no styles of its own: the page is wacss's stylesheet, its Page, and
-// the components the JSON names, laid out by wacss's layout helpers.
+// Every page of the demo site, rendered from src/site/site.json, the site as data. The route adds
+// no styles of its own: the page is wacss's stylesheet, its Page, and the components the JSON
+// names, laid out by wacss's layout helpers.
 import { ClientRouter } from "astro:transitions";
 import "../../dist/wacss.css";
-import site from "../../dist/site.json";
+import site from "../site/site.json";
 import Page from "../components/Page/Page.astro";
 import Render, { type Item } from "../lib/Render.astro";
 

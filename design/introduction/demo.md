@@ -7,10 +7,9 @@ any site to be built: as data, drawn only by wacss.
 
 ## The site as data
 <!--raw-typst <demo:data> -->
-The whole site is one JSON document, `dist/site.json`. The build writes it
-from `dist/tokens.json` and the sample data in `src/site/samples.json`
-(`bun run generate:site`), so it always says what the schemas say and
-needs no list of its own ([outputs](#build:outputs)).
+The whole site is one JSON document, `src/site/site.json`. It is
+maintained by hand and kept in the repository; no script writes it. The
+Astro build takes it as data and draws every page from it.
 
 The document has a title, a description, a language and a set of pages,
 keyed by path. Each page has a title, a description, a `header` and a
@@ -41,8 +40,10 @@ redirects to `/component`.
 Every item is drawn by the shared renderer, `src/lib/Render.astro`, which
 finds a component by its title, gives it its data and its children, and
 makes it interactive in the browser when it responds to input. A component
-appears on the site once it has a schema; its sample data in
-`src/site/samples.json` is what its instance shows.
+appears on the site once `src/site/site.json` names it; the data given to
+it there is what its instance shows. Nothing ties the document to the
+schemas: when a schema changes, the pages that describe that component
+are edited to match.
 
 ## Pages
 <!--raw-typst <demo:pages> -->

@@ -22,7 +22,7 @@ choice for each value.
 The components are laid out by the FilterGrid in alphabetical order, each
 in its own frame on the surface, with its name beneath it as the frame's
 caption. Each frame holds one instance of the component in its default
-variant, `tertiary`, with its sample data from `src/site/samples.json`.
+variant, `tertiary`, with the data its item in `src/site/site.json` gives it.
 The instance is drawn at its own size: nothing is scaled or cropped to fit.
 A component that holds controls, such as a Toolbar or a Fieldset, is shown
 holding the children its sample gives it. A Page is the document's body

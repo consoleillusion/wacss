@@ -18,7 +18,7 @@
 - [x] Create generator for CSS that consumes the tokens
 - [x] Generate tokens for Button, Card, Accordion (`bun run generate:tokens`)
 - [x] Button wraps bits-ui Button; Accordion wraps bits-ui Accordion; Card is Astro structure
-- [x] Demo site as data: one generated JSON document, `dist/site.json`, drawn by one route with wacss components only
+- [x] Demo site as data: one maintained JSON document, `src/site/site.json`, drawn by one route with wacss components only
 - [x] Token graph per component page, live editing, copy and reset
 - [x] Palettes chapter: one page per palette, drawn in that palette from rendered colors (`bun run palette-swatches`); square corners
 - [x] Spec rewritten in four parts — Introduction, Architecture, Aesthetics, Components — describing the intended library, with unbuilt parts marked Planned
@@ -107,7 +107,7 @@
 - [x] The demo uses Astro's `ClientRouter` for smooth navigation; its page controls are bound again on `astro:page-load`.
 - [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
 - [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
-- [x] Demo sample data is stored as JSON in `src/site/samples.json`, read by the site generator.
+- [x] Each component's demo data is given in `src/site/site.json`, with the rest of the site.
 - [x] Source comments use TypeDoc-style `/** ... */` blocks instead of `// Purpose:` prefixes.
 - [x] The book bundles subset Noto Serif and Noto Sans CJK JP fonts; every Typst build passes `--font-path design/fonts`, so Japanese glyphs do not need installed fonts.
 - [x] The title page shows only a large, top-right 和 and `wacss`; the inside cover carries the eyebrow, subtitle, summary, status, version and date.
