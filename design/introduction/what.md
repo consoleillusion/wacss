@@ -86,8 +86,9 @@ The **Introduction** explains what wacss is, the principles it is
 built on, its commitments to usability and accessibility, the demo site
 and the vocabulary used throughout. **Architecture** specifies the
 machinery precisely enough to implement or extend it: the token
-hierarchy, how tokens and CSS are generated, the component schema, and
-how to customise the library. **Aesthetics** describes the default
+hierarchy, how tokens and CSS are generated, the component schema, how
+to customise the library, and how the binary builds a website from a site
+file. **Aesthetics** describes the default
 theme and the themes shipped beside it — its intent, the palettes, the
 themes, animation, and space, type and form —
 every part of which is a token value and can be changed.

@@ -7,8 +7,8 @@ the page's title and one line of description, and a FilterGrid.
 <!--raw-typst <page-component:filter> -->
 The FilterGrid has two filters, centred above the grid: the component's
 `level`, with the values primitive, composite and block, and its
-`function`, with display, input and action, both read from the
-vocabulary in its order. Each is a SegmentedControl holding All and one
+`function`, with display, input and action, both written in
+`src/site/site.json` in the vocabulary's order. Each is a SegmentedControl holding All and one
 choice for each value.
 
 - At first, All is chosen in both and every component is shown.

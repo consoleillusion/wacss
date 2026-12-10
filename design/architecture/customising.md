@@ -96,8 +96,9 @@ components you want to affect declare it as themable.
    in `src/fonts/<family>/` with its license, and list it in the theme's
    `fonts` with its family, weight range and style.
 1. Run `bun run generate:tokens`, which writes the theme's rule and font
-   faces and copies its fonts to `dist/fonts`. The demo's theme selector
-   and the Themes chapter read the list, so the theme appears in each.
+   faces and copies its fonts to `dist/fonts`. The Themes chapter reads
+   the list, so the theme appears there. To offer it on the demo site, add
+   it to the ThemeSwitcher's `themes` in `src/site/site.json`.
 
 The theme is then selected with `data-theme="<theme>"`.
 
@@ -106,9 +107,10 @@ The theme is then selected with `data-theme="<theme>"`.
 1. Add an entry to `src/styles/palettes.dhall`: its name, its name in
    Japanese, its hue and a description. The first entry is the default.
 1. Run `bun run generate:tokens`, which declares its hue and its
-   `data-palette` rule, and `bun run palette-swatches`. The demo's palette
-   selector and the book's palette pages both read the
-   list, so the palette appears in each.
+   `data-palette` rule, and `bun run palette-swatches`. The book's palette
+   pages read the list, so the palette appears there. To offer it on the
+   demo site, add it to the ThemeSwitcher's `palettes` in
+   `src/site/site.json`.
 1. Read its contrast in the Palettes chapter's legibility table, and confirm that
    its accent and pop stand clear of the intent colors.
 

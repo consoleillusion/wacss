@@ -22,7 +22,7 @@ in  { title = "ModeToggle"
           }
     , details =
       [ "It is a tertiary Button that sets data-mode on the html element to light or dark and keeps the choice in the browser's storage. Until a choice is made, the mode follows the system's. It follows the mode if anything else changes it, so two toggles on one page agree. It shows a sun when light mode is on and a moon when dark mode is on, with the text beside it."
-      , "So that a page opens in the remembered mode, without first showing the other, the page restores the choice before it is drawn, with a short script at the top of its head: try { const m = localStorage.getItem(\"wacss:mode\"); if (m) document.documentElement.dataset.mode = m } catch {}"
+      , "So that a page opens in the remembered mode, without first showing the other, the toggle puts a short script in the page's head that restores the choice, read from storageKey, before the page is drawn."
       ]
     , related = [ "Button", "NavBar" ]
     , usage =

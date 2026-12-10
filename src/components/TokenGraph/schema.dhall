@@ -161,7 +161,7 @@ in  { title = "TokenGraph"
     , arguments =
           P.commonAttributes
       //  { component = P.described "The title of the component whose tokens are drawn."
-          , tokens = P.described "The address of tokens.json, which the build writes beside the stylesheet."
+          , tokens = P.described "The address of tokens.json, which the binary writes beside the stylesheet, at /wacss/tokens.json."
           , pathPrefix =
               P.stringWith "/component/" // { description = "Where each component's page is: this followed by its name in kebab case." }
           }

@@ -75,7 +75,7 @@ in  { title = "Accordion"
       , "A section opens and closes by sliding, in CSS alone. The section is a grid of two rows, its trigger and its body. Closed, the body's row has no height, and the section clips what overflows it vertically; open, the row takes its natural height. The section transitions its grid rows between the two over its transition duration, with its timing function. So that there is something to slide, the body stays in the page while closed, and it is made inert so that it can be neither focused nor read until it opens. The clip extends half an em beyond the section so that the trigger's focus ring is not cut off."
       ]
     , argumentNotes =
-      [ "A body given as data must name a Svelte component, because Accordion is itself a Svelte component."
+      [ "A body given as data is drawn on the server with the Accordion; if it runs in the browser itself, it is made live on its own."
       ]
     , stateEffects.open = "The body's row opens to its natural height."
     , stateNotes =

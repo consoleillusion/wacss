@@ -71,7 +71,8 @@ schema.
 Typst reads the evaluated data rather than Dhall itself. The book takes
 the components from `dist/tokens.json`, where the generator lists every
 folder in `src/components` that has a schema; their chapters are in name
-order. The demo site lists them the same way.
+order. The demo site's file lists them by hand, in name order
+([the site as data](#demo:data)).
 
 ## The shared vocabulary
 <!--raw-typst <schema:vocabulary> -->
@@ -81,11 +82,14 @@ what each is for; the states, in rule order, with their selectors, pointer
 flags and meanings; `interactive`, the elements a person can act on; the `derived`
 templates by which a component makes its text, underline and border from
 its background; the levels, from primitive to block; the functions,
-display, input and action; and the categories, each with what makes a
-component one. There are no color roles and no per-component role maps: the
+display, input and action; the categories, each with what makes a
+component one; and what a component may run in the browser, `hydrate`,
+`render` or `enhance` ([in the browser](#site:browser)). There are no color roles and no per-component role maps: the
 visual value of a variant comes from its channel token in
-`src/styles/channel.scss`. The generator, this book and the demo site all
-read the vocabulary, so none keeps a list of its own.
+`src/styles/channel.scss`. The generator and this book read the
+vocabulary, so neither keeps a list of its own. The demo's site file is
+written by hand, and writes out the values it shows, such as its filters'
+levels and functions.
 
 ## An example
 <!--raw-typst <schema:example> -->

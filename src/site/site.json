@@ -1586,7 +1586,7 @@
                   "component": "Prose",
                   "data": {
                     "paragraphs": [
-                      "A body given as data must name a Svelte component, because Accordion is itself a Svelte component."
+                      "A body given as data is drawn on the server with the Accordion; if it runs in the browser itself, it is made live on its own."
                     ]
                   }
                 },
@@ -3068,7 +3068,7 @@
                   "component": "Prose",
                   "data": {
                     "paragraphs": [
-                      "The default slot adds content to the body after the text; the slot named figure adds content to the figure."
+                      "Its children, given as items, follow the text in the body. A figure or footer that runs in the browser, such as an Accordion, is made live there."
                     ]
                   }
                 },
@@ -3095,14 +3095,6 @@
                   "data": {
                     "code": "{\n  \"component\": \"Card\",\n  \"data\": {\n    \"header\": \"Button\",\n    \"text\": \"An action, in five variants.\",\n    \"figure\": {\"component\": \"Button\", \"data\": {\"variant\": \"primary\", \"label\": \"Save\"}},\n    \"footer\": {\n      \"component\": \"Button\",\n      \"data\": {\"label\": \"Open component\", \"href\": \"/component/button\"}\n    }\n  }\n}",
                     "lang": "json"
-                  }
-                },
-                {
-                  "component": "Prose",
-                  "data": {
-                    "paragraphs": [
-                      "Planned: A figure is rendered on the server, so an interactive component inside it, such as an Accordion, is static. Hydrating the figure is planned."
-                    ]
                   }
                 }
               ]
@@ -8666,7 +8658,7 @@
                     "level": "1",
                     "paragraphs": [
                       "A compact navigation for narrow screens: a toggle that discloses the page's links beneath it. The toggle says whether it is open, so the menu's state is a real condition, not a styling argument.",
-                      "It is a Svelte component, because opening a menu is behaviour. Its root carries data-state=\"open\" only while the menu is shown; the vocabulary's open selector reads that attribute. The toggle also carries aria-expanded and names the menu it controls.",
+                      "It runs in the browser, because opening a menu is behaviour. Its root carries data-state=\"open\" only while the menu is shown; the vocabulary's open selector reads that attribute. The toggle also carries aria-expanded and names the menu it controls.",
                       "It is a class component: its rules select .mobile-nav, the class it sets on its root.",
                       "Level: composite. Function: action.",
                       "In the browser: hydrate. Drawn on the server, then made live in the browser by Svelte, with the same data. The components it holds arrive drawn; any of them that runs in the browser is made live on its own.",
@@ -8965,7 +8957,7 @@
                     "paragraphs": [
                       "A button that switches the page between light and dark mode and remembers the choice. It says which mode is on.",
                       "It is a tertiary Button that sets data-mode on the html element to light or dark and keeps the choice in the browser's storage. Until a choice is made, the mode follows the system's. It follows the mode if anything else changes it, so two toggles on one page agree. It shows a sun when light mode is on and a moon when dark mode is on, with the text beside it.",
-                      "So that a page opens in the remembered mode, without first showing the other, the page restores the choice before it is drawn, with a short script at the top of its head: try { const m = localStorage.getItem(\"wacss:mode\"); if (m) document.documentElement.dataset.mode = m } catch {}",
+                      "So that a page opens in the remembered mode, without first showing the other, the toggle puts a short script in the page's head that restores the choice, read from storageKey, before the page is drawn.",
                       "It is a class component: its rules select .mode-toggle, the class it sets on its root.",
                       "Level: primitive. Function: input.",
                       "In the browser: hydrate. Drawn on the server, then made live in the browser by Svelte, with the same data. The components it holds arrive drawn; any of them that runs in the browser is made live on its own.",
@@ -12249,7 +12241,7 @@
     },
     "/component/section": {
       "title": "Section · wacss",
-      "description": "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given in its slot. It is the full-width surface behind a call to action.",
+      "description": "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given as its children. It is the full-width surface behind a call to action.",
       "items": [
         {
           "component": "Page",
@@ -12311,7 +12303,7 @@
                     "heading": "Section",
                     "level": "1",
                     "paragraphs": [
-                      "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given in its slot. It is the full-width surface behind a call to action.",
+                      "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given as its children. It is the full-width surface behind a call to action.",
                       "The band spans the page; a center helper keeps its content to the reading measure. An optional eyebrow sits above its title. Its fill is the surface, or the pop when it takes the primary emphasis, and its text is derived from that fill. Its background-image, none by default, lays a gradient or picture over the fill. A call to action is a Section with actions, centered, often with the primary emphasis.",
                       "It is a class component: its rules select .section, the class it sets on its root.",
                       "Level: block. Function: display.",
@@ -15837,7 +15829,7 @@
                     "level": "1",
                     "paragraphs": [
                       "The controls that choose how a site looks: a Select for the theme, a Select for the palette and a ModeToggle for light or dark. Each choice is set on the html element and remembered between visits.",
-                      "Choosing a theme sets data-theme and drops a palette chosen before, so the theme's own palette is shown; choosing a palette sets data-palette. The theme, the palette and the mode are stored under wacss:theme, wacss:palette and wacss:mode. A short script inside the component restores them as soon as it is read, before the rest of the page is drawn, and only while the remembered theme and palette are still among those offered.",
+                      "Choosing a theme sets data-theme and drops a palette chosen before, so the theme's own palette is shown; choosing a palette sets data-palette. The theme, the palette and the mode are stored under wacss:theme, wacss:palette and wacss:mode. A short script the component puts in the page's head restores them before the page is drawn, and only while the remembered theme and palette are still among those offered.",
                       "It is a class component: its rules select .theme-switcher, the class it sets on its root.",
                       "Level: composite. Function: input.",
                       "In the browser: enhance. Drawn on the server; a script beside the component, <Name>.client.ts, binds behaviour to its markup. The components it holds stay as they are, each live if it runs in the browser itself.",
@@ -16253,7 +16245,7 @@
                       {
                         "argument": "tokens",
                         "type": "string; required",
-                        "meaning": "The address of tokens.json, which the build writes beside the stylesheet."
+                        "meaning": "The address of tokens.json, which the binary writes beside the stylesheet, at /wacss/tokens.json."
                       },
                       {
                         "argument": "component",

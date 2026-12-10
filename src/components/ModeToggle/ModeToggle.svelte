@@ -1,6 +1,7 @@
 <script lang="ts">
   // ModeToggle: switches the page between light and dark mode, remembers the choice, and says
-  // which mode is on. A tertiary Button.
+  // which mode is on. A tertiary Button. The script in the head restores the remembered mode
+  // before the page is drawn.
   import { onMount } from "svelte";
   let {
     storageKey = "wacss:mode",
@@ -18,6 +19,11 @@
   let light = $state(false);
   let ready = $state(false);
   const classes = $derived(["tertiary", "mode-toggle", className].filter(Boolean).join(" "));
+  // JSON is valid JavaScript; "<" is escaped so that no key can close the script.
+  const restore = $derived(
+    `<script>try{const m=localStorage.getItem(${JSON.stringify(storageKey).replace(/</g, "\\u003c")});` +
+      `if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch{}</` + `script>`,
+  );
 
   /** The mode in effect: the one chosen, else the system's. */
   const isLight = () =>
@@ -50,6 +56,8 @@
     };
   });
 </script>
+
+<svelte:head>{@html restore}</svelte:head>
 
 <button {...restProps} type="button" class={classes} onclick={toggle}>
   {#if ready}<span aria-hidden="true">{light ? "☀" : "☾"}</span> {light ? lightText : darkText}{:else}{darkText}{/if}

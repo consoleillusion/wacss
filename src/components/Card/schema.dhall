@@ -46,10 +46,7 @@ in  { title = "Card"
       [ "Card is structure only. Its shape is a portrait of three by four, divided into two rows in the ratio three to four. The figure, above, has the frame layout helper: it spans the full width with no padding and centres its component. The body, below, is padded by the box layout helper and arranged by the stack layout helper, with the footer pushed to its foot by the push layout helper, so footers line up across a row of cards."
       ]
     , argumentNotes =
-      [ "The default slot adds content to the body after the text; the slot named figure adds content to the figure."
-      ]
-    , planned =
-      [ "A figure is rendered on the server, so an interactive component inside it, such as an Accordion, is static. Hydrating the figure is planned."
+      [ "Its children, given as items, follow the text in the body. A figure or footer that runs in the browser, such as an Accordion, is made live there."
       ]
     , usage =
       [ ''

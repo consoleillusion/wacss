@@ -40,7 +40,7 @@ in  { title = "ThemeSwitcher"
           }
     , required = [ "themes", "palettes" ]
     , details =
-      [ "Choosing a theme sets data-theme and drops a palette chosen before, so the theme's own palette is shown; choosing a palette sets data-palette. The theme, the palette and the mode are stored under wacss:theme, wacss:palette and wacss:mode. A short script inside the component restores them as soon as it is read, before the rest of the page is drawn, and only while the remembered theme and palette are still among those offered."
+      [ "Choosing a theme sets data-theme and drops a palette chosen before, so the theme's own palette is shown; choosing a palette sets data-palette. The theme, the palette and the mode are stored under wacss:theme, wacss:palette and wacss:mode. A short script the component puts in the page's head restores them before the page is drawn, and only while the remembered theme and palette are still among those offered."
       ]
     , related = [ "ModeToggle", "Select", "NavBar" ]
     , usage =

@@ -115,7 +115,7 @@ in  { title = "MobileNav"
           }
     , required = [ "label" ]
     , details =
-      [ "It is a Svelte component, because opening a menu is behaviour. Its root carries data-state=\"open\" only while the menu is shown; the vocabulary's open selector reads that attribute. The toggle also carries aria-expanded and names the menu it controls."
+      [ "It runs in the browser, because opening a menu is behaviour. Its root carries data-state=\"open\" only while the menu is shown; the vocabulary's open selector reads that attribute. The toggle also carries aria-expanded and names the menu it controls."
       ]
     , stateEffects.open = "The menu appears beneath the toggle."
     , related = [ "NavBar", "Link", "Icon" ]

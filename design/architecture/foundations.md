@@ -34,7 +34,7 @@ and flows down the levels. Nothing else holds a color value.
    writes it to
    `src/styles/_palettes.scss` as Sass maps, which the primitives and
    the semantic tokens read; the book writes its Palettes chapter from it
-   ([palettes](#palettes)), and the demo lists its palettes from it.
+   ([palettes](#palettes)).
 1. **L1.** `--hue-<palette>` for each palette and `--hue-<intent>`
    for each intent color.
 1. **L2, the prima.** `--hue-accent`, the hue of the palette in

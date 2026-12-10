@@ -108,8 +108,9 @@ mode ([runtime](#customising:runtime)).
 tokens, one rule per theme ([choosing a theme](#foundations:theme)), the
 compiled channel tokens (L4) and one `:root` block of every generated L3
 token; the compiled helpers, which register the helper options with
-`@property` outside any layer and hold the `wacss.reset` and
-`wacss.layout` layers; the `wacss.elements` layer; and
+`@property` outside any layer, opt into view transitions between pages
+with `@view-transition` outside any layer ([reset](#helpers:reset)), and
+hold the `wacss.reset` and `wacss.layout` layers; the `wacss.elements` layer; and
 the `wacss.components` layer. `dist/tokens.css` holds only the token layer.
 There is no block of generated L4 tokens: L4 tokens are written by hand in
 `channel.scss`. Within each layer, components appear in alphabetical order

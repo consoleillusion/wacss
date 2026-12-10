@@ -2,7 +2,7 @@ let P = ../prelude.dhall
 
 in  { title = "Section"
     , type = "object"
-    , description = "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given in its slot. It is the full-width surface behind a call to action."
+    , description = "A band across the page that holds one stretch of content: a heading, a line of text and actions, or anything given as its children. It is the full-width surface behind a call to action."
     , categories = [ "Display" ]
     , level = "block"
     , function = "display"
