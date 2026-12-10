@@ -50,8 +50,18 @@ in  { title = "Table"
       ]
     , usage =
       [ ''
-        <Table columns={[{ key: "domain", label: "Domain" }, { key: "score", label: "Score" }]}
-          rows={[{ domain: "Network programmability", score: { component: "Badge", data: { label: "4/5", variant: "positive" } } }]} />''
+        {
+          "component": "Table",
+          "data": {
+            "columns": [{"key": "domain", "label": "Domain"}, {"key": "score", "label": "Score"}],
+            "rows": [
+              {
+                "domain": "Network programmability",
+                "score": {"component": "Badge", "data": {"label": "4/5", "variant": "positive"}}
+              }
+            ]
+          }
+        }''
       ]
     , related = [ "Badge" ]
     }

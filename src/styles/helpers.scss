@@ -13,6 +13,12 @@
 // The Grid component's narrowest cell, set on its root, is registered the same way.
 @property --grid-min { syntax: "*"; inherits: false; }
 
+// Moving between pages of a site fades from one page to the next where the browser supports it,
+// and changes at once where it does not or where motion is reduced.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 // Helpers. Hand-authored. Not components: a minimal reset and layout primitives.
 // Helpers reference only L2 tokens and their own option properties.
 
@@ -41,6 +47,9 @@
   ::selection { background: var(--selection); color: var(--selection-ink); }
   // Hidden content stays hidden, whatever display a component gives it.
   [hidden] { display: none !important; }
+  // An island, the wrapper of a component that runs in the browser, takes no part in layout: the
+  // component is laid out as if the wrapper were not there.
+  wacss-island { display: contents; }
 
   // Reduced motion: one global rule shortens transitions and stops animations.
   @media (prefers-reduced-motion: reduce) {

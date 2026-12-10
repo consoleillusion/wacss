@@ -6,6 +6,7 @@ in  { title = "MobileNav"
     , categories = [ "Navigation" ]
     , level = "composite"
     , function = "action"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "open" ]
     , themeableProperties =
@@ -120,7 +121,13 @@ in  { title = "MobileNav"
     , related = [ "NavBar", "Link", "Icon" ]
     , usage =
       [ ''
-        <MobileNav client:load label="Toggle menu" current="/services"
-          links={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }]} />''
+        {
+          "component": "MobileNav",
+          "data": {
+            "label": "Toggle menu",
+            "current": "/services",
+            "links": [{"href": "/", "label": "Home"}, {"href": "/services", "label": "Services"}]
+          }
+        }''
       ]
     }

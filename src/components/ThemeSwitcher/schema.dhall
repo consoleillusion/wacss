@@ -6,6 +6,7 @@ in  { title = "ThemeSwitcher"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "enhance"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -44,6 +45,12 @@ in  { title = "ThemeSwitcher"
     , related = [ "ModeToggle", "Select", "NavBar" ]
     , usage =
       [ ''
-        <ThemeSwitcher themes={[{ name: "wa", palette: "kinari" }, { name: "hon", palette: "aizome" }]} palettes={["kinari", "aizome", "sakura"]} />''
+        {
+          "component": "ThemeSwitcher",
+          "data": {
+            "themes": [{"name": "wa", "palette": "kinari"}, {"name": "hon", "palette": "aizome"}],
+            "palettes": ["kinari", "aizome", "sakura"]
+          }
+        }''
       ]
     }

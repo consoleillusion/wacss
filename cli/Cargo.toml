@@ -1,0 +1,25 @@
+[package]
+name = "wacss"
+version = "0.1.0"
+edition = "2021"
+description = "Builds a website from a JSON file of wacss components."
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "wacss"
+path = "src/main.rs"
+
+[dependencies]
+include_dir = "0.7"
+jsonschema = { version = "0.33", default-features = false }
+rquickjs = "0.9"
+serde_json = { version = "1", features = ["preserve_order"] }
+tiny_http = "0.12"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

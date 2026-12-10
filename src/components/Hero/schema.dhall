@@ -131,9 +131,21 @@ in  { title = "Hero"
     , related = [ "Section", "Button", "Link", "Image" ]
     , usage =
       [ ''
-        <Hero image="/massage.jpg" eyebrow="Mobile Beauty Spa · Auckland"
-          title="Beauty & Wellness" titleAccent="At Your Doorstep"
-          text="Experience personalised beauty treatments in the comfort of your home."
-          actions={[{ component: "Button", data: { variant: "primary", label: "Book Now", href: "/contact" } }]} />''
+        {
+          "component": "Hero",
+          "data": {
+            "image": "/massage.jpg",
+            "eyebrow": "Mobile Beauty Spa · Auckland",
+            "title": "Beauty & Wellness",
+            "titleAccent": "At Your Doorstep",
+            "text": "Experience personalised beauty treatments in the comfort of your home.",
+            "actions": [
+              {
+                "component": "Button",
+                "data": {"variant": "primary", "label": "Book Now", "href": "/contact"}
+              }
+            ]
+          }
+        }''
       ]
     }

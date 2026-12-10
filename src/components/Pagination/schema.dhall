@@ -34,6 +34,9 @@ in  { title = "Pagination"
     , related = [ "Link", "Table" ]
     , usage =
       [ ''
-        <Pagination page={2} pages={7} href="/quiz?page={page}" />''
+        {
+          "component": "Pagination",
+          "data": {"page": 2, "pages": 7, "href": "/quiz?page={page}"}
+        }''
       ]
     }

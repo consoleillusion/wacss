@@ -16,6 +16,7 @@ in  { title = "StreetMap"
     , categories = [ "Display" ]
     , level = "primitive"
     , function = "display"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "focus" ]
     , themeableProperties =
@@ -66,7 +67,14 @@ in  { title = "StreetMap"
     , stateEffects.focus = "The focus outline appears."
     , usage =
       [ ''
-        <StreetMap client:load lat={-41.2865} long={174.7762} zoom={13}
-          markers={[{ lat: -41.2847, long: 174.7764, label: "Parliament" }]} />''
+        {
+          "component": "StreetMap",
+          "data": {
+            "lat": -41.2865,
+            "long": 174.7762,
+            "zoom": 13,
+            "markers": [{"lat": -41.2847, "long": 174.7764, "label": "Parliament"}]
+          }
+        }''
       ]
     }

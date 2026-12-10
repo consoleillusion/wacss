@@ -6,6 +6,7 @@ in  { title = "Accordion"
     , categories = [ "Display" ]
     , level = "composite"
     , function = "display"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "open" ]
     , themeableProperties =
@@ -83,10 +84,21 @@ in  { title = "Accordion"
     , related = [ "Button" ]
     , usage =
       [ ''
-        <Accordion client:load type="multiple" value="returns" items={[
-          { value: "shipping", title: "Shipping", content: "Two to four working days." },
-          { value: "returns", title: "Returns", content: "Free within thirty days." },
-          { value: "help", title: "Need help?", content: { component: "Button", data: { label: "Contact us", href: "/contact" } } },
-        ]} />''
+        {
+          "component": "Accordion",
+          "data": {
+            "type": "multiple",
+            "value": "returns",
+            "items": [
+              {"value": "shipping", "title": "Shipping", "content": "Two to four working days."},
+              {"value": "returns", "title": "Returns", "content": "Free within thirty days."},
+              {
+                "value": "help",
+                "title": "Need help?",
+                "content": {"component": "Button", "data": {"label": "Contact us", "href": "/contact"}}
+              }
+            ]
+          }
+        }''
       ]
     }

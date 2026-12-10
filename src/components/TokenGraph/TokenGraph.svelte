@@ -6,7 +6,6 @@
   // editing it sets the token on <html> so every component on the page changes live.
   import { SvelteFlow, Background, Controls, type Node, type Edge } from "@xyflow/svelte";
   import "@xyflow/svelte/dist/style.css";
-  import { navigate } from "astro:transitions/client";
   import TokenNode from "./TokenNode.svelte";
   import { onMount } from "svelte";
   import Select from "../Select/Select.svelte";
@@ -192,7 +191,7 @@
 
 <div {...rest} class={["token-graph", className].filter(Boolean).join(" ")}>
   <div class="cluster">
-    <Select label="Component" options={titles} value={title} onchange={(next) => { reset(); navigate(pathOf(next)); }} />
+    <Select label="Component" options={titles} value={title} onchange={(next) => { reset(); location.assign(pathOf(next)); }} />
     <button type="button" onclick={() => copy(scope, "component")}>Copy {title} tokens</button>
     <button type="button" onclick={() => copy(byName.keys(), "all")}>Copy all tokens</button>
     <button type="button" onclick={reset} disabled={!Object.keys(edits).length}>Reset edits</button>

@@ -29,6 +29,15 @@ in  { title = "Grid"
     , related = [ "FilterGrid", "Section" ]
     , usage =
       [ ''
-        <Grid minItemWidth="20rem" items={[{ component: "Stat", data: { value: "12", label: "Years" } }, { component: "Stat", data: { value: "4.9", label: "Rating" } }]} />''
+        {
+          "component": "Grid",
+          "data": {
+            "minItemWidth": "20rem",
+            "items": [
+              {"component": "Stat", "data": {"value": "12", "label": "Years"}},
+              {"component": "Stat", "data": {"value": "4.9", "label": "Rating"}}
+            ]
+          }
+        }''
       ]
     }

@@ -49,6 +49,8 @@ in  { title = "Link"
       , focus = "The focus outline appears."
       , current = "The text reads in the heading weight."
       }
-    , usage = [ "<Link href=\"/guide\" label=\"Read the guide\" />"
+    , usage =
+      [ ''
+        {"component": "Link", "data": {"href": "/guide", "label": "Read the guide"}}''
       ]
     }

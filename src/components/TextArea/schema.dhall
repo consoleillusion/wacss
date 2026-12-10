@@ -52,6 +52,8 @@ in  { title = "TextArea"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<TextArea label=\"Message\" name=\"message\" rows={4} />"
+    , usage =
+      [ ''
+        {"component": "TextArea", "data": {"label": "Message", "name": "message", "rows": 4}}''
       ]
     }

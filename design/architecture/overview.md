@@ -20,16 +20,20 @@ result.
 | `src/components/vocabulary.dhall` | The shared vocabulary: variants, states, derived color templates, interactive elements, component levels, functions and categories | maintained |
 | `src/components/prelude.dhall` | Definitions the schemas share | maintained |
 | `src/components/<Name>/schema.dhall` | One component's contract | maintained |
-| `src/components/<Name>/<Name>.svelte` or `.astro` | The component itself | maintained |
+| `src/components/<Name>/<Name>.svelte` | The component itself | maintained |
+| `src/components/<Name>/<Name>.client.ts` | The script a component whose `browser` is `enhance` runs in the browser | maintained |
 | `src/lib/generateTokens.ts` | The generator | maintained |
-| `src/lib/Render.astro` | The shared renderer: draws components given as data, hydrating those that respond to input | maintained |
+| `src/lib/Render.svelte`, `Child.svelte`, `Island.svelte` | The shared renderer: draws components given as data, and draws as islands those that run in the browser | maintained |
+| `src/lib/render-server.ts`, `server.ts`, `render-client.ts`, `intl.ts`, `console.ts`, `highlight.ts`, `islands.ts` | Drawing a page on the server, and the loader that makes islands live in the browser ([building a site](#site)) | maintained |
 | `src/site/site.json` | The demo site: every page as wacss components given as data | maintained |
-| `scripts/generate-tokens.ts` | The build that runs it | maintained |
+| `scripts/generate-tokens.ts` | The build that runs the generator | maintained |
+| `scripts/build-site.ts` | The build that compiles the components for the binary | maintained |
+| `cli/` | The wacss binary, in Rust ([building a site](#site)) | maintained |
 | `dist/wacss.css` | The complete stylesheet | generated |
 | `dist/fonts/` | The bundled fonts, beside the stylesheet that points to them | generated |
 | `dist/tokens.css` | Every token on `:root` | generated |
 | `dist/tokens.json` | Every token with its references, the color configuration, the vocabulary, and each component's metadata | generated |
-| `public/tokens.json` | A copy of `dist/tokens.json`, served beside the demo site for the TokenGraph | generated |
+| `dist/site/` | Every component compiled for the server and for the browser, which the binary embeds | generated |
 
 The maintained styles are SCSS; what is built and distributed is CSS.
 Generated files begin with a comment saying so and are never edited.
@@ -57,3 +61,9 @@ no test suite: what the library should do is stated in this book, and is
 verified by looking at the demo site. The complete
 procedure is specified in [generation](#generation) and
 [the stylesheet](#stylesheet).
+
+`bun run build:site` then compiles every component for the wacss binary,
+which builds a website from a site file ([building a site](#site)). The
+binary checks a site file before building it; its check is the schemas'
+own arguments, applied to the data the site gives
+([checks](#site:checks)), not a test of the library.

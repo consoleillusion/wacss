@@ -23,9 +23,9 @@ in  { title = "Page"
     , related = [ "Card", "NavBar" ]
     , usage =
       [ ''
-        <html lang="en" data-palette="aizome">
-          <head>…</head>
-          <Page>…</Page>
-        </html>''
+        {
+          "component": "Page",
+          "children": [{"component": "Prose", "data": {"level": "1", "heading": "Welcome"}}]
+        }''
       ]
     }

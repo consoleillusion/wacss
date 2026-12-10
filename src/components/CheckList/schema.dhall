@@ -75,6 +75,11 @@ in  { title = "CheckList"
     , related = [ "Icon", "MediaBlock", "Table" ]
     , usage =
       [ ''
-        <CheckList items={["Relieves muscle tension", "Improves blood circulation", "Promotes better sleep"]} />''
+        {
+          "component": "CheckList",
+          "data": {
+            "items": ["Relieves muscle tension", "Improves blood circulation", "Promotes better sleep"]
+          }
+        }''
       ]
     }

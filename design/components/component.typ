@@ -85,6 +85,9 @@
   }
 
   par[Level: #s.level. Function: #s.function.]
+  if "browser" in s {
+    par[In the browser: #raw(s.browser). #vocabulary.browser.find(b => b.name == s.browser).description]
+  }
   par[Categories: #s.categories.join(", ", last: " and ").]
 
   [#heading(depth: 2, "Variants and states")#label(name + ":states")]
@@ -122,7 +125,11 @@
   }
 
   [#heading(depth: 2, "Themable properties")#label(name + ":properties")]
-  par(s.themeableProperties.map(raw).join(", ") + ".")
+  if s.themeableProperties.len() > 0 {
+    par(s.themeableProperties.map(raw).join(", ") + ".")
+  } else {
+    par[It has no themable properties.]
+  }
   for (pseudo, p) in s.at("pseudoElements", default: (:)).pairs().filter(((k, p)) => p.themeableProperties.len() > 0).to-dict() {
     par[On #raw(pseudo)#if "on" in p [, drawn when the element matches #raw(p.on)]: #p.themeableProperties.map(raw).join(", ").]
   }
@@ -141,7 +148,7 @@
   }
 
   [#heading(depth: 2, "Example")#label(name + ":example")]
-  for u in at("usage") { raw(u, block: true, lang: "astro") }
+  for u in at("usage") { raw(u, block: true, lang: "json") }
 
   for p in at("planned") { par[#emph[Planned:] #p] }
   if at("related").len() > 0 {

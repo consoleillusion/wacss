@@ -1,8 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro",
-  "installCommand": "bun install",
-  "buildCommand": "bun run build",
-  "outputDirectory": "demo-dist",
-  "redirects": [{ "source": "/", "destination": "/component", "permanent": true }]
+  "git": { "deploymentEnabled": false }
 }

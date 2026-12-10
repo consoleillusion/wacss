@@ -86,6 +86,9 @@ in  { title = "Brand"
     , related = [ "NavBar", "Footer", "Link" ]
     , usage =
       [ ''
-        <Brand href="/" logo="/logo.svg" name="Soulful Beauty" subtitle="Mobile spa" />''
+        {
+          "component": "Brand",
+          "data": {"href": "/", "logo": "/logo.svg", "name": "Soulful Beauty", "subtitle": "Mobile spa"}
+        }''
       ]
     }

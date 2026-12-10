@@ -34,9 +34,14 @@ in  { title = "Stat"
     , related = [ "Progress", "Table" ]
     , usage =
       [ ''
-        <div class="cluster">
-          <Stat value={123} label="answers" />
-          <Stat value="80%" label="correct" />
-        </div>''
+        {
+          "component": "Grid",
+          "data": {
+            "items": [
+              {"component": "Stat", "data": {"value": "123", "label": "answers"}},
+              {"component": "Stat", "data": {"value": "80%", "label": "correct"}}
+            ]
+          }
+        }''
       ]
     }

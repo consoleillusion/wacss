@@ -12,6 +12,8 @@ table headings to the start and cells to the top, makes links take the
 color of the text around them, sets code in `--font-family-code` and lets
 a `pre` scroll sideways, removes the default
 frame of a fieldset, keeps `hidden` content hidden whatever display a component gives it,
+gives an island's wrapper, `wacss-island`, `display: contents`, so that it takes no part in
+layout ([islands](#site:browser)),
 colors selected text with `--selection` and `--selection-ink` (the pop,
 with near-black or near-white text), leaves a button that no component styles plain,
 makes media
@@ -23,6 +25,13 @@ every component does ([the color hierarchy](#foundations:color)). One rule, insi
 `@media (prefers-reduced-motion: reduce)`, shortens every transition and
 animation to an instant. It and the rule that keeps `hidden` content
 hidden are the only rules in wacss that use `!important`.
+
+Outside the layers, one rule, inside
+`@media (prefers-reduced-motion: no-preference)`, opts every page into
+view transitions between documents, `@view-transition { navigation: auto; }`:
+moving from one page of a site to another fades between them where the
+browser supports it, and changes at once where it does not or where motion
+is reduced.
 
 ## Layout helpers
 <!--raw-typst <helpers:layout> -->

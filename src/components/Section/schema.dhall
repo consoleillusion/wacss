@@ -107,8 +107,19 @@ in  { title = "Section"
     , related = [ "Hero", "Card", "Button", "Notice" ]
     , usage =
       [ ''
-        <Section centered title="Ready to Book Your Treatment?"
-          text="Contact us today to schedule your personalised spa experience."
-          actions={[{ component: "Button", data: { variant: "primary", label: "Book Now", href: "/contact" } }]} />''
+        {
+          "component": "Section",
+          "data": {
+            "centered": true,
+            "title": "Ready to Book Your Treatment?",
+            "text": "Contact us today to schedule your personalised spa experience.",
+            "actions": [
+              {
+                "component": "Button",
+                "data": {"variant": "primary", "label": "Book Now", "href": "/contact"}
+              }
+            ]
+          }
+        }''
       ]
     }

@@ -64,6 +64,14 @@ in  { title = "Prose"
     , related = [ "Section", "Link", "Table" ]
     , usage =
       [ ''
-        <Prose level="1" heading="Button" paragraphs={["An action."]} links={[{ href: "/component/link", label: "Link" }]} />''
+        {
+          "component": "Prose",
+          "data": {
+            "level": "1",
+            "heading": "Button",
+            "paragraphs": ["An action."],
+            "links": [{"href": "/component/link", "label": "Link"}]
+          }
+        }''
       ]
     }

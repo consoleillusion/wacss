@@ -54,6 +54,11 @@ in  { title = "TextInput"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<TextInput label=\"Email\" type=\"email\" name=\"email\" required />"
+    , usage =
+      [ ''
+        {
+          "component": "TextInput",
+          "data": {"label": "Email", "type": "email", "name": "email", "required": true}
+        }''
       ]
     }

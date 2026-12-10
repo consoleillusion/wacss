@@ -116,12 +116,30 @@ in  { title = "MediaBlock"
     , related = [ "Section", "Image", "Icon", "CheckList", "Card" ]
     , usage =
       [ ''
-        <MediaBlock figure={{ component: "Icon", data: { name: "sparkles" } }}
-          title="Premium Products" text="We use only the finest natural and professional-grade beauty products." />''
+        {
+          "component": "MediaBlock",
+          "data": {
+            "figure": {"component": "Icon", "data": {"name": "sparkles"}},
+            "title": "Premium Products",
+            "text": "We use only the finest natural and professional-grade beauty products."
+          }
+        }''
       , ''
-        <MediaBlock placement="start" figure={{ component: "Image", data: { src: "/studio.jpg", alt: "The treatment room" } }}
-          eyebrow="About us" title="A spa that comes to you"
-          text="Christina has brought treatments to clients' homes across Auckland for ten years."
-          actions={[{ component: "Button", data: { variant: "primary", label: "Book now", href: "/contact" } }]} />''
+        {
+          "component": "MediaBlock",
+          "data": {
+            "placement": "start",
+            "figure": {"component": "Image", "data": {"src": "/studio.jpg", "alt": "The treatment room"}},
+            "eyebrow": "About us",
+            "title": "A spa that comes to you",
+            "text": "Christina has brought treatments to clients' homes across Auckland for ten years.",
+            "actions": [
+              {
+                "component": "Button",
+                "data": {"variant": "primary", "label": "Book now", "href": "/contact"}
+              }
+            ]
+          }
+        }''
       ]
     }

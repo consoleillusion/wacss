@@ -6,6 +6,7 @@ in  { title = "Toolbar"
     , categories = [ "Action" ]
     , level = "composite"
     , function = "action"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -23,9 +24,13 @@ in  { title = "Toolbar"
     , related = [ "Button", "Select" ]
     , usage =
       [ ''
-        <Toolbar label="Question navigation">
-          <Button variant="tertiary">Previous</Button>
-          <Button variant="tertiary">Next</Button>
-        </Toolbar>''
+        {
+          "component": "Toolbar",
+          "data": {"label": "Question navigation"},
+          "children": [
+            {"component": "Button", "data": {"variant": "tertiary", "label": "Previous"}},
+            {"component": "Button", "data": {"variant": "tertiary", "label": "Next"}}
+          ]
+        }''
       ]
     }

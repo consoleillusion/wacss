@@ -46,6 +46,11 @@ in  { title = "Checkbox"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<Checkbox label=\"Send me updates\" name=\"updates\" checked />"
+    , usage =
+      [ ''
+        {
+          "component": "Checkbox",
+          "data": {"label": "Send me updates", "name": "updates", "checked": true}
+        }''
       ]
     }

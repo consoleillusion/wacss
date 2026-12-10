@@ -1,7 +1,7 @@
 {
   "name": "wacss",
   "version": "0.4.0",
-  "description": "A semantic, token-driven, class-light CSS system and Astro component library inspired by Wabi-Sabi and editorial minimalism.",
+  "description": "A semantic, token-driven, class-light CSS system and Svelte component library inspired by Wabi-Sabi and editorial minimalism, with a binary that builds a website from JSON.",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -9,18 +9,17 @@
   "exports": {},
   "scripts": {
     "generate:tokens": "bun scripts/generate-tokens.ts",
-    "build": "bun run generate:tokens && astro build",
-    "dev": "bun run generate:tokens && astro dev",
-    "preview": "astro preview",
+    "build:site": "bun run generate:tokens && bun scripts/build-site.ts",
+    "build:cli": "bun run build:site && cargo build --release --manifest-path cli/Cargo.toml",
+    "build": "bun run build:cli && cli/target/release/wacss build src/site/site.json demo-dist",
+    "dev": "bun run build:cli && cli/target/release/wacss serve src/site/site.json",
     "build:book": "bun run generate:tokens && bun run palette-swatches && typst compile --root . --font-path design/fonts --input mode=dark design/index.typ design/wacss-spec.pdf && typst compile --root . --font-path design/fonts --input mode=light design/index.typ design/wacss-spec-light.pdf",
     "palette-swatches": "bun scripts/palette-swatches.ts",
     "globe-relief": "bun scripts/globe-relief.ts"
   },
   "devDependencies": {
-    "@astrojs/svelte": "9.1.6",
     "@types/bun": "latest",
     "@types/ramda": "^0.32.0",
-    "astro": "7.4.13",
     "cssnano": "^9.9.0",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.32",
@@ -31,18 +30,15 @@
     "svelte": "^5.57.3"
   },
   "peerDependencies": {
-    "astro": "",
     "svelte": "^4.0.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {
-    "astro": {
-      "optional": true
-    },
     "svelte": {
       "optional": true
     }
   },
   "dependencies": {
+    "@shikijs/langs": "^4.6.1",
     "@xyflow/svelte": "^1.7.1",
     "bits-ui": "^2.20.6",
     "change-case": "^5.4.4",
@@ -52,6 +48,7 @@
     "layerchart": "^2.11.0",
     "leaflet": "^1.9.4",
     "load-object": "github:consoleillusion/js-load-object",
+    "shiki": "^4.6.1",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

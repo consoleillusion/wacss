@@ -38,6 +38,6 @@ in  { title = "Rating"
     , related = [ "Testimonial", "Stat" ]
     , usage =
       [ ''
-        <Rating value={5} label="5.0 · 115 Google reviews" />''
+        {"component": "Rating", "data": {"value": 5, "label": "5.0 · 115 Google reviews"}}''
       ]
     }

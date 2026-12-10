@@ -66,12 +66,20 @@ in  { title = "Form"
       [ "Button", "Checkbox", "ColorInput", "DateInput", "NumberInput", "Select", "TextArea", "TextInput" ]
     , usage =
       [ ''
-        <Form action="/subscribe" submitLabel="Subscribe" schema={{
-          type: "object", required: ["email"],
-          properties: {
-            email: { type: "string", format: "email", title: "Email" },
-            updates: { type: "boolean", title: "Send me updates" },
-          },
-        }} />''
+        {
+          "component": "Form",
+          "data": {
+            "action": "/subscribe",
+            "submitLabel": "Subscribe",
+            "schema": {
+              "type": "object",
+              "required": ["email"],
+              "properties": {
+                "email": {"type": "string", "format": "email", "title": "Email"},
+                "updates": {"type": "boolean", "title": "Send me updates"}
+              }
+            }
+          }
+        }''
       ]
     }

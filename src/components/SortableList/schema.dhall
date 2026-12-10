@@ -6,6 +6,7 @@ in  { title = "SortableList"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties = [ "gap", "opacity" ]
@@ -78,6 +79,16 @@ in  { title = "SortableList"
     , related = [ "Button" ]
     , usage =
       [ ''
-        <SortableList label="Put these in order" bind:items={steps} />''
+        {
+          "component": "SortableList",
+          "data": {
+            "label": "Put these in order",
+            "items": [
+              {"id": "plan", "label": "Plan"},
+              {"id": "build", "label": "Build"},
+              {"id": "check", "label": "Check"}
+            ]
+          }
+        }''
       ]
     }

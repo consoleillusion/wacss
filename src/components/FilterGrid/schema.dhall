@@ -6,6 +6,7 @@ in  { title = "FilterGrid"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "enhance"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -72,8 +73,19 @@ in  { title = "FilterGrid"
     , related = [ "Grid", "SegmentedControl", "Chip" ]
     , usage =
       [ ''
-        <FilterGrid
-          filters={[{ name: "level", label: "Level", values: ["primitive", "composite"] }]}
-          items={[{ label: "Button", tags: { level: "primitive" }, component: "Button", data: { label: "Button" } }]} />''
+        {
+          "component": "FilterGrid",
+          "data": {
+            "filters": [{"name": "level", "label": "Level", "values": ["primitive", "composite"]}],
+            "items": [
+              {
+                "label": "Button",
+                "tags": {"level": "primitive"},
+                "component": "Button",
+                "data": {"label": "Button"}
+              }
+            ]
+          }
+        }''
       ]
     }

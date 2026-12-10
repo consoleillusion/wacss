@@ -36,7 +36,9 @@ in  { title = "Badge"
     , related = [ "Chip", "Notice", "Table" ]
     , usage =
       [ ''
-        <Badge label="New" />
-        <Badge label="4/5" variant="positive" />''
+        [
+          {"component": "Badge", "data": {"label": "New"}},
+          {"component": "Badge", "data": {"label": "4/5", "variant": "positive"}}
+        ]''
       ]
     }

@@ -33,8 +33,23 @@ in  { title = "Notice"
     , related = [ "Badge" ]
     , usage =
       [ ''
-        <Notice variant="positive" heading="Correct." text="NETCONF uses port 830 by default." />''
+        {
+          "component": "Notice",
+          "data": {
+            "variant": "positive",
+            "heading": "Correct.",
+            "text": "NETCONF uses port 830 by default."
+          }
+        }''
       , ''
-        <Notice variant="danger" role="alert" heading="Couldn't log in" text="Check your username and password." />''
+        {
+          "component": "Notice",
+          "data": {
+            "variant": "danger",
+            "role": "alert",
+            "heading": "Couldn't log in",
+            "text": "Check your username and password."
+          }
+        }''
       ]
     }

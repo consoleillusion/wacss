@@ -49,6 +49,11 @@ in  { title = "ColorInput"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<ColorInput label=\"Color\" name=\"color\" value=\"#c23a22\" />"
+    , usage =
+      [ ''
+        {
+          "component": "ColorInput",
+          "data": {"label": "Color", "name": "color", "value": "#c23a22"}
+        }''
       ]
     }

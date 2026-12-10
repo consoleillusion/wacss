@@ -104,10 +104,14 @@ in  { title = "Footer"
     , related = [ "Brand", "NavBar", "Link" ]
     , usage =
       [ ''
-        <Footer
-          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "Mobile spa" } }}
-          description="Beauty treatments in the comfort of your own space."
-          columns={[{ heading: "Services", links: [{ href: "/services", label: "Massage" }] }]}
-          copyright="© 2026 Soulful Beauty. All rights reserved." />''
+        {
+          "component": "Footer",
+          "data": {
+            "brand": {"component": "Brand", "data": {"name": "Soulful Beauty", "subtitle": "Mobile spa"}},
+            "description": "Beauty treatments in the comfort of your own space.",
+            "columns": [{"heading": "Services", "links": [{"href": "/services", "label": "Massage"}]}],
+            "copyright": "© 2026 Soulful Beauty. All rights reserved."
+          }
+        }''
       ]
     }

@@ -8,8 +8,9 @@ component's title in PascalCase. It contains:
 | File | Purpose |
 | --- | --- |
 | `schema.dhall` | Required. The component's contract: how it may be styled and what data it takes. |
-| `<Name>.svelte` | The component, when it wraps a bits-ui component or needs reactivity. At most one per folder. |
-| `<Name>.astro` | The component, when it is structure only. |
+| `<Name>.svelte` | Required. The component, in Svelte, which draws it on the server and, if it runs in the browser, there too. |
+| `<Name>.client.ts` | The script that binds behaviour to the component's markup in the browser, when its `browser` is `enhance`. |
+| Other files | Files the component loads at run time from beside its module, such as Globe's `relief.webp`. |
 
 
 ## Fields
@@ -25,6 +26,7 @@ helpers for writing the `arguments` field.
 | `categories` | yes | What the component is for, from the categories defined in `src/components/vocabulary.dhall` ([categories](#using:categories)). A component may be in more than one. |
 | `level` | yes | How much the component contains: `primitive`, `composite` or `block`, from the vocabulary ([level](#using:level)). One value per component; the demo's level chips filter by it. |
 | `function` | yes | What the component is for at its simplest: `display`, `input` or `action`, from the vocabulary ([function](#using:function)). One value per component; the demo's function chips filter by it. |
+| `browser` | no | What runs in the browser: `hydrate`, `render` or `enhance`, from the vocabulary ([in the browser](#site:browser)). Without it, the component is drawn on the server and runs nothing in the browser. |
 | `element` | no | A list of element selectors. If present, the component is an element component selected by them; if absent, it is a class component selected by `.<name>`. A component that renders a native element that expresses it selects that element; a class is used only when none does ([selection](#philosophy:selector)). |
 | `variants` | yes | An array of variant names ([variants](#variants)), including `tertiary`, in vocabulary order. A variant styles the component through its channel; the schema chooses which variants are available. |
 | `states` | yes | An array of state names ([states](#states)), including `static`. |
@@ -40,7 +42,7 @@ helpers for writing the `arguments` field.
 | `stateEffects` | yes, for each state but `static` | A record mapping each state to one sentence: what changes in it. |
 | `stateNotes` | no | Paragraphs of plain text that follow the states. |
 | `sections` | no | Further sections of the chapter, each `{ heading, text, columns, rows, notes }`: paragraphs, then a table when `columns` is not empty, then paragraphs. |
-| `usage` | yes | Examples of use, each a block of Astro code. |
+| `usage` | yes | Examples of use, each a JSON item, `{ component, data, children }`, or a list of items, as a site file gives them ([the site file](#site:file)). |
 | `planned` | no | Sentences on what is planned and not yet done. |
 | `related` | no | The titles of other components the chapter refers to. |
 
@@ -129,8 +131,12 @@ A component that shows another component receives it as data:
 ```
 
 `component` is the other component's title and `data` the arguments it
-receives. The containing component loads it by title and renders it,
-without importing it. Card's `figure` and `footer` and an accordion
+receives. The containing component draws it with `src/lib/Child.svelte`,
+which draws it with Render, finding it by title in the registry,
+`wacss:components`; the containing component imports none of them. An
+argument declared to take a child is an object whose properties include
+`component`, as the prelude's `child` is; a site file's check finds
+children by that declaration ([checks](#site:checks)). Card's `figure` and `footer` and an accordion
 item's `content` are children of this kind.
 
 Everything else inside a component is plain HTML: headings, paragraphs,

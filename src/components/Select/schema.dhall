@@ -81,7 +81,22 @@ in  { title = "Select"
       }
     , usage =
       [ ''
-        <Select label="Palette" options={["kinari", "matcha", "aizome", "sakura"]} value="kinari" />
-        <Select label="Size" options={[{ value: "s", label: "Small" }, { value: "m", label: "Medium" }]} />''
+        [
+          {
+            "component": "Select",
+            "data": {
+              "label": "Palette",
+              "options": ["kinari", "matcha", "aizome", "sakura"],
+              "value": "kinari"
+            }
+          },
+          {
+            "component": "Select",
+            "data": {
+              "label": "Size",
+              "options": [{"value": "s", "label": "Small"}, {"value": "m", "label": "Medium"}]
+            }
+          }
+        ]''
       ]
     }

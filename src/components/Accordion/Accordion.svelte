@@ -5,11 +5,11 @@
   // component given as data: { component, data }.
   import { Accordion } from "bits-ui";
   import type { Snippet } from "svelte";
+  import ChildView from "../../lib/Child.svelte";
 
   type Child = { component: string; data?: Record<string, unknown> };
   type Item = { value: string; title: string; content?: string | Child; disabled?: boolean };
 
-  const modules = import.meta.glob<{ default: any }>(["../*/*.svelte", "!./Accordion.svelte"], { eager: true });
 
   let {
     items = [],
@@ -43,26 +43,20 @@
   /** Whether an item is open, so its body can be taken out of reach while closed. */
   const isOpen = (item: Item) =>
     Array.isArray(open) ? open.includes(item.value) : open === item.value;
-  const childOf = (content: Item["content"]) => {
-    /** The component a body names, or undefined when the body is text. */
-    if (!content || typeof content === "string") return undefined;
-    return modules[`../${content.component}/${content.component}.svelte`]?.default;
-  };
-  /** The snippet given for an item's body, if any (an Astro named slot). */
+  /** The snippet given for an item's body, if any, passed under the item's value. */
   const body = (item: Item) =>
     slots[item.value] as Snippet | undefined;
 </script>
 
 <Accordion.Root {id} type={type as any} bind:value={open} {disabled} {loop} {orientation} class={className || undefined}>
   {#each items as item (item.value)}
-    {@const Child = childOf(item.content)}
     <Accordion.Item value={item.value} disabled={item.disabled} class="accordion">
       <Accordion.Header class="stack">
         <Accordion.Trigger class="tertiary">{item.title}</Accordion.Trigger>
       </Accordion.Header>
       <Accordion.Content class="box" forceMount inert={!isOpen(item)}>
         {#if body(item)}{@render body(item)!()}
-        {:else if Child}<Child {...(item.content as Child).data ?? {}} />
+        {:else if typeof item.content === "object"}<ChildView child={item.content} />
         {:else if item.content}<p>{item.content}</p>{/if}
       </Accordion.Content>
     </Accordion.Item>

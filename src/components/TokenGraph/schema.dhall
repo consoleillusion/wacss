@@ -10,6 +10,7 @@ in  { title = "TokenGraph"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "render"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -171,6 +172,9 @@ in  { title = "TokenGraph"
     , related = [ "Specimen", "Select" ]
     , usage =
       [ ''
-        <TokenGraph client:only="svelte" component="Button" tokens="/tokens.json" />''
+        {
+          "component": "TokenGraph",
+          "data": {"component": "Button", "tokens": "/wacss/tokens.json"}
+        }''
       ]
     }

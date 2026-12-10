@@ -6,6 +6,7 @@ in  { title = "Slider"
     , categories = [ "Input" ]
     , level = "primitive"
     , function = "input"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "disabled" ]
     , themeableProperties =
@@ -72,8 +73,17 @@ in  { title = "Slider"
     , related = [ "NumberInput" ]
     , usage =
       [ ''
-        <Slider label="Volume" bind:value={volume} />''
+        {"component": "Slider", "data": {"label": "Volume", "value": [40]}}''
       , ''
-        <Slider label="Time range" min={first} max={last} bind:value={range} text={rangeText} />''
+        {
+          "component": "Slider",
+          "data": {
+            "label": "Time range",
+            "min": 0,
+            "max": 24,
+            "value": [8, 17],
+            "text": "08:00 to 17:00"
+          }
+        }''
       ]
     }

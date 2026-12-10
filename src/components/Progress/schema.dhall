@@ -29,6 +29,9 @@ in  { title = "Progress"
     , related = [ "Stat" ]
     , usage =
       [ ''
-        <Progress label="Quiz" value={9} max={20} text="7 correct of 9 answered" />''
+        {
+          "component": "Progress",
+          "data": {"label": "Quiz", "value": 9, "max": 20, "text": "7 correct of 9 answered"}
+        }''
       ]
     }

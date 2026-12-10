@@ -1,6 +1,6 @@
 # The component grid
 <!--raw-typst <page-component> -->
-`/component` shows every component at a glance. Its `main` is a Prose,
+`/component` shows every component at a glance. Its Main holds a Prose,
 the page's title and one line of description, and a FilterGrid.
 
 ## The filter
@@ -26,5 +26,5 @@ variant, `tertiary`, with the data its item in `src/site/site.json` gives it.
 The instance is drawn at its own size: nothing is scaled or cropped to fit.
 A component that holds controls, such as a Toolbar or a Fieldset, is shown
 holding the children its sample gives it. A Page is the document's body
-and cannot be shown inside another page, so its frame holds a line of
-Prose saying so.
+and a Main its one main landmark, and neither can be shown inside another
+page, so each one's frame holds a line of Prose saying so.

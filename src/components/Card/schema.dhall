@@ -43,7 +43,7 @@ in  { title = "Card"
               P.child // { description = "The component shown at the foot of the body, typically a Button." }
           }
     , details =
-      [ "Card is structure only, written in Astro. Its shape is a portrait of three by four, divided into two rows in the ratio three to four. The figure, above, has the frame layout helper: it spans the full width with no padding and centres its component. The body, below, is padded by the box layout helper and arranged by the stack layout helper, with the footer pushed to its foot by the push layout helper, so footers line up across a row of cards."
+      [ "Card is structure only. Its shape is a portrait of three by four, divided into two rows in the ratio three to four. The figure, above, has the frame layout helper: it spans the full width with no padding and centres its component. The body, below, is padded by the box layout helper and arranged by the stack layout helper, with the footer pushed to its foot by the push layout helper, so footers line up across a row of cards."
       ]
     , argumentNotes =
       [ "The default slot adds content to the body after the text; the slot named figure adds content to the figure."
@@ -53,11 +53,17 @@ in  { title = "Card"
       ]
     , usage =
       [ ''
-        <Card
-          header="Button"
-          text="An action, in five variants."
-          figure={{ component: "Button", data: { variant: "primary", label: "Save" } }}
-          footer={{ component: "Button", data: { label: "Open component", href: "/component/button" } }}
-        />''
+        {
+          "component": "Card",
+          "data": {
+            "header": "Button",
+            "text": "An action, in five variants.",
+            "figure": {"component": "Button", "data": {"variant": "primary", "label": "Save"}},
+            "footer": {
+              "component": "Button",
+              "data": {"label": "Open component", "href": "/component/button"}
+            }
+          }
+        }''
       ]
     }

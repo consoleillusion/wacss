@@ -50,6 +50,11 @@ in  { title = "NumberInput"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<NumberInput label=\"Quantity\" name=\"quantity\" value={3} min={1} max={9} />"
+    , usage =
+      [ ''
+        {
+          "component": "NumberInput",
+          "data": {"label": "Quantity", "name": "quantity", "value": "3", "min": 1, "max": 9}
+        }''
       ]
     }

@@ -78,20 +78,24 @@ it holds a Button, and a newsletter signup is a Form, an action.
 
 ## Passing data
 <!--raw-typst <using:data> -->
-In an Astro page, import the component from its folder and pass its
-arguments as attributes. Svelte components that are interactive need a
-client directive:
+A component is given its arguments as data, as an item of a site file
+([the site file](#site:file)): its title, its arguments as `data`, and the
+items it holds as `children`.
 
-```astro
----
-import Button from "wacss/components/Button/Button.svelte";
-import Accordion from "wacss/components/Accordion/Accordion.svelte";
-import Card from "wacss/components/Card/Card.astro";
----
-<Button variant="primary" label="Save" />
-<Accordion client:load items={[{ value: "a", title: "Shipping", content: "Two to four days." }]} />
-<Card header="Button" text="An action." figure={{ component: "Button", data: { label: "Try me" } }} />
+```json
+[ { "component": "Button", "data": { "variant": "primary", "label": "Save" } },
+  { "component": "Accordion", "data": { "items": [ { "value": "a", "title": "Shipping", "content": "Two to four days." } ] } },
+  { "component": "Card", "data": { "header": "Button", "text": "An action.",
+      "figure": { "component": "Button", "data": { "label": "Try me" } } } } ]
 ```
+
+The wacss binary builds a website from such a file
+([building a site](#site)). A component that runs in the browser, such as
+the Accordion, is made live there without anything further in the data.
+The components are Svelte, but those that show other components find them
+through `wacss:components` and `wacss:render`, modules that wacss's own
+build provides; using the components in another Svelte project is planned
+([build](#build:planned)).
 
 Every component also accepts `id` and `class`. A `class` is added to the
 component's root and is meant for layout helpers; a non-default variant's

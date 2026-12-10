@@ -6,6 +6,7 @@ in  { title = "SegmentedControl"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
@@ -103,21 +104,24 @@ in  { title = "SegmentedControl"
     , required = [ "groups" ]
     , details =
       [ "Each group contains Chips, so one option in it is pressed at a time. Choosing another releases the first; the groups do not affect one another. The whole control and each group name themselves for assistive technology."
-      , "It needs its script: in an Astro page, hydrate it (client:load or client:visible). Choosing an option calls onchange with its group's name and value, and dispatches a bubbling segmentedchange event with the same detail, so either can drive a filter or a view."
+      , "It needs its script, which runs once the page loads. Choosing an option calls onchange with its group's name and value, and dispatches a bubbling segmentedchange event with the same detail, so either can drive a filter or a view."
       , "The left and right arrow keys, Home and End, move within a group and choose the option they move to; Tab moves between groups."
       ]
     , related = [ "Chip", "Radio", "Toolbar" ]
     , usage =
       [ ''
-        <SegmentedControl
-          label="Filter components"
-          groups={[
-            { name: "level", label: "Level", options: [
-              { label: "All", value: "all" },
-              { label: "Primitive", value: "primitive" }
-            ] }
-          ]}
-          onchange={({ name, value }) => filter(name, value)}
-        />''
+        {
+          "component": "SegmentedControl",
+          "data": {
+            "label": "Filter components",
+            "groups": [
+              {
+                "name": "level",
+                "label": "Level",
+                "options": [{"label": "All", "value": "all"}, {"label": "Primitive", "value": "primitive"}]
+              }
+            ]
+          }
+        }''
       ]
     }

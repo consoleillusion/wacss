@@ -6,6 +6,7 @@ in  { title = "Specimen"
     , categories = [ "Input" ]
     , level = "composite"
     , function = "input"
+    , browser = "enhance"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -65,6 +66,16 @@ in  { title = "Specimen"
     , related = [ "Select", "Table" ]
     , usage =
       [ ''
-        <Specimen component="Button" data={{ label: "Button" }} variants={["tertiary", "primary"]} states={["static", "hover"]} channels={{ hover: ["box-shadow"] }} selector="button" />''
+        {
+          "component": "Specimen",
+          "data": {
+            "component": "Button",
+            "data": {"label": "Button"},
+            "variants": ["tertiary", "primary"],
+            "states": ["static", "hover"],
+            "channels": {"hover": ["box-shadow"]},
+            "selector": "button"
+          }
+        }''
       ]
     }

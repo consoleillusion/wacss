@@ -6,6 +6,7 @@ in  { title = "ModeToggle"
     , categories = [ "Input" ]
     , level = "primitive"
     , function = "input"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties = [ "gap" ]
@@ -26,6 +27,6 @@ in  { title = "ModeToggle"
     , related = [ "Button", "NavBar" ]
     , usage =
       [ ''
-        <ModeToggle client:load />''
+        {"component": "ModeToggle"}''
       ]
     }

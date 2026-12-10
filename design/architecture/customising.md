@@ -133,17 +133,23 @@ the tokens, the demo and the Palettes chapter follow.
    unless the default variant's channel or a derived color gives it. If no
    L2 default fits a new kind of use, add one to `semantic.scss`, named for
    its meaning, not for the property.
-1. Write the component: a Svelte wrapper around bits-ui if it needs
-   behaviour, or an Astro file if it is structure only. Put the variant
+1. Write the component in Svelte, `<Name>.svelte`, wrapping a bits-ui
+   component if it needs behaviour that HTML lacks. Put the variant
    class on its root element, omitting it for the default variant,
    `tertiary`. Any other component it shows is passed to it as data,
-   `{ component, data }`, and loaded by title ([children](#schema:children));
-   inner elements that are not components are plain HTML, arranged with
-   layout helpers.
+   `{ component, data }`, and drawn by Child ([children](#schema:children));
+   one that runs in the browser is drawn by Render, so that it becomes an
+   island. Inner elements that are not components are plain HTML, arranged
+   with layout helpers.
+1. If it runs in the browser, declare `browser` in its schema: `hydrate`
+   if Svelte should make it live, `render` if it can only be drawn in the
+   browser, or `enhance` with a script, `<Name>.client.ts`, that binds
+   behaviour to its markup ([in the browser](#site:browser)).
 1. Run `bun run generate:tokens`. The component then appears in the book
-   and in every list of components the generator writes. To show it on the
-   demo site, add it to `src/site/site.json`: an item in the component
-   grid and a page of its own ([the site as data](#demo:data)).
+   and in every list of components the generator writes; `bun run
+   build:cli` builds it into the binary. To show it on the demo site, add
+   it to `src/site/site.json`: an item in the component grid and a page of
+   its own ([the site as data](#demo:data)).
 
 ## Adding a state
 <!--raw-typst <customising:state> -->

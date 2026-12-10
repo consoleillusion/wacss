@@ -77,7 +77,7 @@
 // "groups:components" lays out the component chapters under function and level headings.
 #let parts = (
   ("Introduction", ("introduction/what", "introduction/philosophy", "introduction/usability", "introduction/demo", "demo/component", "demo/component-single", "introduction/glossary")),
-  ("Architecture", ("architecture/overview", "architecture/tokens", "architecture/foundations", "architecture/channels", "architecture/variants", "architecture/states", "architecture/schema", "architecture/generation", "architecture/stylesheet", "architecture/helpers", "architecture/customising", "architecture/build", "architecture/reference")),
+  ("Architecture", ("architecture/overview", "architecture/tokens", "architecture/foundations", "architecture/channels", "architecture/variants", "architecture/states", "architecture/schema", "architecture/generation", "architecture/stylesheet", "architecture/helpers", "architecture/customising", "architecture/build", "architecture/site", "architecture/reference")),
   ("Aesthetics", ("aesthetics/intent", "aesthetics/palettes", "aesthetics/themes", "aesthetics/animation", "aesthetics/form")),
   ("Components", ("components/using", "groups:components")),
 )

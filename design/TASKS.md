@@ -17,8 +17,8 @@
 - [x] Create generator for state tokens (L4: from channels)
 - [x] Create generator for CSS that consumes the tokens
 - [x] Generate tokens for Button, Card, Accordion (`bun run generate:tokens`)
-- [x] Button wraps bits-ui Button; Accordion wraps bits-ui Accordion; Card is Astro structure
-- [x] Demo site as data: one maintained JSON document, `src/site/site.json`, drawn by one route with wacss components only
+- [x] Button wraps bits-ui Button; Accordion wraps bits-ui Accordion; Card is structure only
+- [x] Demo site as data: one maintained site file, `src/site/site.json`, built by the wacss binary with wacss components only
 - [x] Token graph per component page, live editing, copy and reset
 - [x] Palettes chapter: one page per palette, drawn in that palette from rendered colors (`bun run palette-swatches`); square corners
 - [x] Spec rewritten in four parts — Introduction, Architecture, Aesthetics, Components — describing the intended library, with unbuilt parts marked Planned
@@ -104,7 +104,7 @@
 - [x] Text is near-black or near-white at 0.9 opacity, whichever contrasts more with the component's background; accent tones were moved to lightness 0.72 light and 0.4 dark so every fill meets WCAG AAA, and `palette-swatches` fails below 7:1.
 - [x] Intent colors keep fixed hues, mixed in oklch with `intent.mix` percent of the prima's complement; all tokens now sit in a `wacss.tokens` layer, so a plain `:root` override of a decor or intent color wins in every mode.
 - [x] The token graph sits on each component's page before its arguments; the graph's component Select navigates to the chosen component's page.
-- [x] The demo uses Astro's `ClientRouter` for smooth navigation; its page controls are bound again on `astro:page-load`.
+- [x] Moving between pages fades with cross-document view transitions where the browser supports them and motion is not reduced.
 - [x] `/design` is gone: its variants and token graph live on each component's page, and the navigation bar links only to `/component`.
 - [x] The component grid has a 144 rem centred measure, twice the demo's usual width, and a 16 rem gap between figures; the level and function filters are separate, centred, content-sized controls.
 - [x] Each component's demo data is given in `src/site/site.json`, with the rest of the site.
@@ -119,7 +119,7 @@
 - [ ] Bring back a Design Tokens Format export of the resolved tokens, if there is a use for it ([planned](#build:planned))
 - [ ] Decide whether variants need more than their `background-color` channel by default (today: one channel each, remappable in `channel.scss`)
 - [ ] Package exports for stylesheet, tokens, schemas and components
-- [ ] Card figure: hydrate interactive figure components (figures are server-rendered only)
+- [x] Components given as data, such as a Card's figure, are drawn by Render, so one that runs in the browser is an island and is made live
 - [ ] Minified stylesheet with mangled L3 names (L4 channel names stay readable)
 - [ ] Remaining layout helpers if needed (sidebar, cover, reel)
 - [ ] Next components, each with a schema.dhall and a bits-ui wrapper
@@ -140,7 +140,7 @@
 - [ ] A display font token
 - [ ] A quieter band than the surface, so neighbouring Sections can alternate base and surface, and one shared band padding
 - [ ] Card: make its 3 : 4 shape optional, so longer text is never cropped
-- [ ] One shared child loader instead of a copy of `load` in each Astro component
+- [x] One shared renderer for components given as data, `src/lib/Child.svelte`, through the registry `wacss:components`
 - [x] Blocks and composites are borderless by default, through the L2 token `--border-width-container`
 - [ ] `palettes.dhall`: optional `decor` and `intent` colors in a palette's entry, per mode, replacing the colors derived from its hue; written into its `data-palette` rule and checked by `palette-swatches` like any other color
 - [x] Themes: `themes.dhall` with a default palette, levers and bundled fonts per theme, chosen with `data-theme`; the default theme, Wa, uses system fonts, and Maru, Hon and Kaku bundle OFL fonts (Nunito, Fraunces, Source Serif 4, Space Grotesk)
@@ -167,3 +167,9 @@
 - [x] Helper options are registered as not inheriting, so nested helpers keep their own defaults
 - [x] Chart series take the accent first, the intent colors next and the pop last, so neighbouring series differ in hue
 - [x] Grid is a block component that lays out the components given to it as data; it owns the class `grid`, so the grid layout helper is retired
+- [x] Every component is written in Svelte and drawn by Svelte's server renderer
+- [x] The wacss binary, in Rust with QuickJS, checks a site file against the schemas and builds it into a website, or serves it while it is written ([building a site](#site))
+- [x] Each schema that runs in the browser declares `browser`: `hydrate`, `render` or `enhance`, from the vocabulary
+- [x] Usage examples are JSON items, as a site file gives them
+- [x] Main component: the page's main landmark, laid out by the layout helpers given as its class
+- [x] Releases attach the binary for Linux, macOS and Windows; the demo site is built by the binary in a GitHub Action and uploaded to Vercel prebuilt

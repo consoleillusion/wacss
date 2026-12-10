@@ -52,6 +52,11 @@ in  { title = "DateInput"
       , focus = "The focus outline appears."
       , disabled = "It fades to half opacity; the pointer shows that it is not allowed."
       }
-    , usage = [ "<DateInput label=\"Arrival\" type=\"date\" name=\"arrival\" />"
+    , usage =
+      [ ''
+        {
+          "component": "DateInput",
+          "data": {"label": "Arrival", "type": "date", "name": "arrival"}
+        }''
       ]
     }

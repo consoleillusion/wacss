@@ -11,6 +11,8 @@
 --                text; a border is the background moved 15% of the way to its inverse.
 --   levels     — how much a component contains, from a leaf to a full-width band
 --   functions  — what a component is for, reduced to display, input and action
+--   browser    — what runs in the browser for a component whose schema declares `browser`; a
+--                component without it is drawn on the server and runs nothing in the browser
 --   categories — the kinds of component a schema's categories are chosen from, each with what
 --                makes a component one of them
 --
@@ -62,6 +64,17 @@
         }
       , { name = "action"
         , description = "Executes or submits something. A form is an action, even when it contains inputs."
+        }
+      ]
+    , browser =
+      [ { name = "hydrate"
+        , description = "Drawn on the server, then made live in the browser by Svelte, with the same data. The components it holds arrive drawn; any of them that runs in the browser is made live on its own."
+        }
+      , { name = "render"
+        , description = "Drawn only in the browser: the server leaves its place empty. For a component that needs the browser to draw anything at all."
+        }
+      , { name = "enhance"
+        , description = "Drawn on the server; a script beside the component, <Name>.client.ts, binds behaviour to its markup. The components it holds stay as they are, each live if it runs in the browser itself."
         }
       ]
     , categories =

@@ -45,12 +45,37 @@ in  { title = "NavBar"
     , related = [ "Link", "Brand", "MobileNav" ]
     , usage =
       [ ''
-        <NavBar title="wacss" href="/" current="/component/button"
-          links={[{ href: "/component", label: "Component" }]}
-          end={[{ component: "Select", data: { label: "Palette", options: ["kinari", "sakura"] } }]} />
-        <NavBar current="/services"
-          brand={{ component: "Brand", data: { name: "Soulful Beauty", subtitle: "Mobile spa" } }}
-          links={[{ href: "/services", label: "Services" }]}
-          mobile={{ component: "MobileNav", data: { label: "Toggle menu", links: [{ href: "/services", label: "Services" }] } }} />''
+        [
+          {
+            "component": "NavBar",
+            "data": {
+              "title": "wacss",
+              "href": "/",
+              "current": "/component/button",
+              "links": [{"href": "/component", "label": "Component"}],
+              "end": [
+                {
+                  "component": "Select",
+                  "data": {"label": "Palette", "options": ["kinari", "sakura"]}
+                }
+              ]
+            }
+          },
+          {
+            "component": "NavBar",
+            "data": {
+              "current": "/services",
+              "brand": {
+                "component": "Brand",
+                "data": {"name": "Soulful Beauty", "subtitle": "Mobile spa"}
+              },
+              "links": [{"href": "/services", "label": "Services"}],
+              "mobile": {
+                "component": "MobileNav",
+                "data": {"label": "Toggle menu", "links": [{"href": "/services", "label": "Services"}]}
+              }
+            }
+          }
+        ]''
       ]
     }

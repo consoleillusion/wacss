@@ -69,7 +69,14 @@ in  { title = "Testimonial"
     , related = [ "Card", "Icon", "Notice" ]
     , usage =
       [ ''
-        <Testimonial quote="Christina's treatments are absolutely divine."
-          rating={5} name="Sarah M." location="Auckland CBD" />''
+        {
+          "component": "Testimonial",
+          "data": {
+            "quote": "Christina's treatments are absolutely divine.",
+            "rating": 5,
+            "name": "Sarah M.",
+            "location": "Auckland CBD"
+          }
+        }''
       ]
     }

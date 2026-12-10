@@ -59,6 +59,9 @@ in  { title = "Image"
     , related = [ "Card", "Hero" ]
     , usage =
       [ ''
-        <Image src="/massage.jpg" alt="A massage treatment in progress" />''
+        {
+          "component": "Image",
+          "data": {"src": "/massage.jpg", "alt": "A massage treatment in progress"}
+        }''
       ]
     }

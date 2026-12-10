@@ -1,6 +1,6 @@
 # wacss
 
-`wacss` is a semantic, token-driven, class-light CSS system and Astro/Svelte
+`wacss` is a semantic, token-driven, class-light CSS system and Svelte
 component library inspired by wabi-sabi and Western editorial minimalism. The
 name comes from 和 (*wa*) — harmony, balance and belonging: harmony between
 users, developers and web standards.
@@ -11,6 +11,16 @@ per component. Everything else — component tokens and the CSS that applies
 them — is generated. Components take data and render accessible UI, relying on
 native HTML and CSS wherever possible and using JavaScript only where the
 platform needs it.
+
+A whole website is one JSON file of components given as data. The `wacss`
+binary checks it against the component schemas and builds it into a static
+site, with the stylesheet, fonts and browser code built in:
+
+```sh
+wacss check site.json         # report every problem
+wacss build site.json out/    # write the site to out/
+wacss serve site.json         # serve it at http://127.0.0.1:4321/, rebuilt on change
+```
 
 ## Status
 
@@ -55,38 +65,43 @@ with cascade layers, and palette and mode are chosen on `<html>` with
 ```text
 design/                 Specification (Markdown chapters compiled to PDF by Typst)
 src/styles/             L1, L2, channel and helper SCSS
-src/components/<Name>/  schema.dhall, plus <Name>.svelte (bits-ui) or <Name>.astro
-src/lib/                The token generator and the shared renderer
+src/components/<Name>/  schema.dhall and <Name>.svelte, plus <Name>.client.ts for an enhanced component
+src/lib/                The token generator, the shared renderer and the server and browser halves of drawing a page
 scripts/                Build scripts
-src/site/site.json      The demo site as data, drawn by the Astro build
-dist/                   Built CSS and tokens (generated, not committed)
+cli/                    The wacss binary (Rust, with QuickJS)
+src/site/site.json      The demo site, as a site file
+dist/                   Built CSS, tokens and component bundles (generated, not committed)
 ```
 
 ## Working on it
 
-You need [Bun](https://bun.sh/). Typst is needed only to rebuild the book; the book uses the
+You need [Bun](https://bun.sh/) and [Rust](https://rustup.rs/). Typst is needed only to rebuild the book; the book uses the
 bundled Noto CJK font subsets in `design/fonts`, so Japanese glyphs do not depend on installed
 fonts.
 
 ```sh
 bun install
-bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json, public/tokens.json
-bun run dev               # demo site: /component and /component/<name>
+bun run generate:tokens   # dist/wacss.css, dist/tokens.css, dist/tokens.json
+bun run build:site        # dist/site/: the components compiled for the binary
+bun run build:cli         # cli/target/release/wacss
+bun run dev               # serve the demo site: /component and /component/<name>
 bun run build             # demo site to demo-dist/
 bun run build:book        # design/wacss-spec.pdf and design/wacss-spec-light.pdf
 ```
 
 ## Deploying the demo to Vercel
 
-The demo is a static Astro site. Import the repository in Vercel and keep the settings
-already recorded in `vercel.json`:
-
-- framework preset: Astro
-- install command: `bun install` (the repository has a `bun.lock`)
-- build command: `bun run build` (generates `dist/` before `astro build`)
-- output directory: `demo-dist`
+The demo is built by the binary in a GitHub Action (`.github/workflows/deploy-demo.yml`) on
+every push to `main`, and uploaded to Vercel prebuilt; Vercel builds nothing itself, and
+`vercel.json` turns off its builds from Git. The action needs three repository secrets:
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
 
 `/` redirects to `/component`. The site needs no environment variables or server functions.
+
+## Releases
+
+Pushing a version tag attaches the binary for Linux (x86-64), macOS (Apple silicon) and
+Windows (x86-64) to the release (`.github/workflows/release-binaries.yml`).
 
 ## License
 

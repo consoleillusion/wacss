@@ -39,8 +39,10 @@ in  { title = "Fieldset"
     , related = [ "Radio", "Checkbox", "Form" ]
     , usage =
       [ ''
-        <Fieldset legend="Choose one" disabled={answered}>
-          <Checkbox label="Send me updates" />
-        </Fieldset>''
+        {
+          "component": "Fieldset",
+          "data": {"legend": "Choose one"},
+          "children": [{"component": "Checkbox", "data": {"label": "Send me updates"}}]
+        }''
       ]
     }

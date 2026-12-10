@@ -6,6 +6,7 @@ in  { title = "CodeBlock"
     , categories = [ "Display" ]
     , level = "composite"
     , function = "display"
+    , browser = "enhance"
     , variants = [ "tertiary" ]
     , states = [ "static" ]
     , themeableProperties =
@@ -48,18 +49,22 @@ in  { title = "CodeBlock"
           P.commonAttributes
       //  { code = P.described "The code shown."
           , lang =
-              P.stringWith "astro" // { description = "The language it is written in, which decides its highlighting: any language Shiki knows, such as astro, svelte, ts, css, json or dhall." }
+                  P.choice [ "css", "html", "js", "json", "sh", "ts" ] "json"
+              //  { description = "The language it is written in, which decides its highlighting." }
           , label = P.described "A short name shown above the code. Without it, the language is shown."
           , copy =
               P.booleanWith True // { description = "Whether a button copies the code." }
           }
     , required = [ "code" ]
     , details =
-      [ "CodeBlock is structure only, written in Astro. Its code is highlighted on the server by Shiki, so the colors are in the page before any JavaScript runs. Shiki's css-variables theme marks each part of the code with one of its variables, such as --syntax-token-keyword. CodeBlock sets these on its own root, from the palette's colors and its own text, so the highlighting follows the palette and the mode."
-      , "Above the code, the spread layout helper places the label at one end and the copy button, a tertiary Button, at the other. Pressing the button copies the code as it was given and says Copied for a moment; this, and only this, needs JavaScript."
+      [ "Its code is highlighted on the server by Shiki, with its JavaScript regular-expression engine, so the colors are in the page before any JavaScript runs. Shiki's css-variables theme marks each part of the code with one of its variables, such as --syntax-token-keyword. CodeBlock sets these on its own root, from the palette's colors and its own text, so the highlighting follows the palette and the mode."
+      , "Above the code, the spread layout helper places the label at one end and the copy button, a tertiary Button, at the other. Pressing the button copies the code as it was given and says Copied for a moment; this, and only this, needs JavaScript, and CodeBlock.client.ts provides it. Shiki itself never reaches the browser."
       ]
     , usage =
       [ ''
-        <CodeBlock lang="ts" code={`const greeting = "Hello";`} />''
+        {
+          "component": "CodeBlock",
+          "data": {"lang": "ts", "code": "const greeting = \"Hello\";"}
+        }''
       ]
     }

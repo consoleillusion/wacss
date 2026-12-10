@@ -46,6 +46,11 @@ group as a whole.
   ("Component", "Condition", "State", [A condition a component can be in, such as `hover`. The default state is `static`; pairs such as open and closed are one state.]),
   ("Component", "Condition", "Channel", [One condition — a variant or a state — and the single CSS property it owns, defined by its L4 channel token. Conditions that can be true at the same time must own different properties, so hover uses `box-shadow` and focus `outline` and both rings show together.]),
   ("Component", "Condition", "Derived color", [A text, underline or border color, which a component makes from its own background by a template in `vocabulary.dhall`. There are no derived-color tokens above components.]),
+  ("Site", "", "Site file", [One JSON file that is a whole website: its language, its pages, each a title, a description and a list of items, and its redirects (#link(<site:file>)[the site file]).]),
+  ("Site", "", "Item", [A component given as data in a site file, `{ component, data, children }`: its title, its arguments and the items it holds.]),
+  ("Site", "", "Binary", [`wacss`, the program that checks a site file and builds it into a website, with everything it needs built in (#link(<site>)[building a site]).]),
+  ("Site", "", "Browser", [What a component runs in the browser, declared by its schema's `browser`: #listed(vocabulary.browser.map(b => b.name)). A component without it runs nothing there (#link(<site:browser>)[in the browser]).]),
+  ("Site", "", "Island", [A component that runs in the browser, drawn on its own inside a `wacss-island` element, which the loader makes live with the props it was drawn with.]),
 )
 -->
 

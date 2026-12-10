@@ -44,7 +44,9 @@ in  { title = "Icon"
     , related = [ "MediaBlock", "CheckList", "Button" ]
     , usage =
       [ ''
-        <Icon name="sparkles" />
-        <Icon name="phone" label="Phone" />''
+        [
+          {"component": "Icon", "data": {"name": "sparkles"}},
+          {"component": "Icon", "data": {"name": "phone", "label": "Phone"}}
+        ]''
       ]
     }

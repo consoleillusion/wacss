@@ -109,8 +109,16 @@ in  { title = "Button"
       }
     , usage =
       [ ''
-        <Button label="Cancel" />
-        <Button variant="primary" type="submit" label="Save" loading={saving} />
-        <Button variant="tertiary" href="/help" label="Help" />''
+        [
+          {"component": "Button", "data": {"label": "Cancel"}},
+          {
+            "component": "Button",
+            "data": {"variant": "primary", "type": "submit", "label": "Save"}
+          },
+          {
+            "component": "Button",
+            "data": {"variant": "tertiary", "href": "/help", "label": "Help"}
+          }
+        ]''
       ]
     }

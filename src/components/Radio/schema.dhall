@@ -67,7 +67,13 @@ in  { title = "Radio"
     , related = [ "Fieldset", "Checkbox" ]
     , usage =
       [ ''
-        <Radio legend="Choose one" name="answer"
-          options={[{ value: "a", label: "NETCONF" }, { value: "b", label: "RESTCONF" }]} />''
+        {
+          "component": "Radio",
+          "data": {
+            "legend": "Choose one",
+            "name": "answer",
+            "options": [{"value": "a", "label": "NETCONF"}, {"value": "b", "label": "RESTCONF"}]
+          }
+        }''
       ]
     }

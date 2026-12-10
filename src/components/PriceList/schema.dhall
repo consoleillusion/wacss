@@ -77,6 +77,11 @@ in  { title = "PriceList"
     , related = [ "Table", "Badge", "Stat" ]
     , usage =
       [ ''
-        <PriceList items={[{ label: "60 min", value: "$120" }, { label: "90 min", value: "$160" }]} />''
+        {
+          "component": "PriceList",
+          "data": {
+            "items": [{"label": "60 min", "value": "$120"}, {"label": "90 min", "value": "$160"}]
+          }
+        }''
       ]
     }

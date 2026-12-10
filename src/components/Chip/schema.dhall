@@ -6,6 +6,7 @@ in  { title = "Chip"
     , categories = [ "Input" ]
     , level = "primitive"
     , function = "input"
+    , browser = "hydrate"
     , variants = [ "tertiary" ]
     , states = [ "static", "hover", "focus", "disabled" ]
     , themeableProperties =
@@ -60,7 +61,7 @@ in  { title = "Chip"
     , required = [ "label" ]
     , details =
       [ "A chip is a button carrying aria-pressed, which says whether it is pressed; pressing it toggles it. No native element expresses a chip, so it is selected by its class, and Button's element rules exclude buttons with the chip class, so a chip is styled by Chip alone."
-      , "Pressing it needs its script: in an Astro page, hydrate it (client:load or client:visible). Rendered without it, as a server-side snapshot, it shows its state but cannot change it."
+      , "Pressing it needs its script, which runs once the page loads. Until then, as drawn on the server, it shows its state but cannot change it."
       ]
     , stateEffects =
       { hover = "A box-shadow ring appears."
@@ -70,6 +71,6 @@ in  { title = "Chip"
     , related = [ "Badge", "Button" ]
     , usage =
       [ ''
-        <Chip label="Input" value="input" bind:pressed={showInputs} />''
+        {"component": "Chip", "data": {"label": "Input", "value": "input", "pressed": true}}''
       ]
     }
